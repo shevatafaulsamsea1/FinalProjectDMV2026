@@ -247,8 +247,8 @@ with tab3:
     
     # Tabel dengan gradient warna agar angka menonjol mudah dibaca
     st.dataframe(
-        profile_mean.style.background_gradient(cmap="Blues", subset=feature_cols).format("{:,.2f}"),
-        use_container_width=True
+    profile_mean.style.highlight_max(axis=0, color="#dbeafe", subset=feature_cols).format("{:,.2f}"),
+    use_container_width=True
     )
     
     st.markdown("---")
