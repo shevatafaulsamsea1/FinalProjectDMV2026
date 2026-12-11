@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+from datetime import datetime
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
@@ -68,6 +69,45 @@ hr {
     font-weight: 400;
     color: #8C8578;
     margin-top: 3px;
+}
+
+/* Intro Guide Card at Top */
+.intro-banner {
+    background-color: #141310;
+    border: 1px solid #26231D;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+.intro-header {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #C9A24D;
+    margin-bottom: 6px;
+}
+.intro-body {
+    font-size: 12.5px;
+    color: #F5F2EB;
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    border-top: 1px solid #1F1D18;
+    padding-top: 10px;
+}
+.intro-item {
+    font-size: 11.5px;
+    color: #8C8578;
+    line-height: 1.45;
+}
+.intro-item strong {
+    color: #F5F2EB;
+    font-weight: 600;
 }
 
 .obsidian-card {
@@ -301,9 +341,18 @@ table.obsidian-table tbody td {
     border-radius: 4px;
 }
 
+/* Form Container Styling */
+div[data-testid="stForm"] {
+    background-color: #141310 !important;
+    border: 1px solid #26231D !important;
+    border-radius: 8px !important;
+    padding: 18px 20px !important;
+}
+
+/* Streamlit Inputs & Buttons Overrides */
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
-    background-color: #141310 !important;
+    background-color: #0C0B09 !important;
     border: 1px solid #26231D !important;
     border-radius: 6px !important;
     color: #F5F2EB !important;
@@ -319,6 +368,12 @@ input {
     font-family: 'JetBrains Mono', monospace !important;
     font-variant-numeric: tabular-nums !important;
 }
+label[data-testid="stWidgetLabel"] p {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 12px !important;
+    color: #8C8578 !important;
+}
+
 div[role="radiogroup"] {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -346,20 +401,21 @@ div[role="radiogroup"] label > div:first-child {
     display: none !important;
 }
 
-.stDownloadButton button, .stButton button {
-    background-color: #141310 !important;
+.stDownloadButton button, .stButton button, div[data-testid="stFormSubmitButton"] button {
+    background-color: #1C1912 !important;
     color: #C9A24D !important;
     border: 1px solid #4A3E24 !important;
     border-radius: 6px !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 12px !important;
     font-weight: 600 !important;
-    padding: 6px 14px !important;
-    transition: background-color 0.15s ease;
+    padding: 8px 16px !important;
+    transition: all 0.15s ease;
 }
-.stDownloadButton button:hover, .stButton button:hover {
+.stDownloadButton button:hover, .stButton button:hover, div[data-testid="stFormSubmitButton"] button:hover {
     background-color: #2A2418 !important;
     border-color: #C9A24D !important;
+    color: #F5F2EB !important;
 }
 
 button[data-baseweb="tab"] {
@@ -401,6 +457,12 @@ TEXT = {
     "EN": {
         "title": "Credit Card Usage &amp; Risk Intelligence",
         "subtitle": "Behavioral Portfolio Telemetry &middot; <span class='mono-num'>8,950</span> Active Cardholders",
+        "intro_tag": "EXECUTIVE OVERVIEW &amp; CONTROL GUIDE",
+        "intro_desc": "Designed for <strong>Credit Risk Analysts &amp; Bank Portfolio Managers</strong> to monitor cardholder spending behavior, detect high-risk cash advance dependency, and evaluate credit limit eligibility across 8,950 accounts.",
+        "intro_c1": "<strong>Time Horizon (7D / 30D / Cycle / YTD):</strong> Switches metric &amp; chart windows across 7-day, 30-day, 45-day billing cycle, or annual views.",
+        "intro_c2": "<strong>Segment Filter:</strong> Isolates KPIs, expenditure trends, and recommended bank policies for each behavioral customer persona.",
+        "intro_c3": "<strong>Account Directory &amp; Export:</strong> Search specific cardholder IDs, filter high-risk accounts, and download targeted CSV lists.",
+        "intro_c4": "<strong>Credit Screening Tab:</strong> Evaluate individual or batch cardholder profiles to determine limit increases or risk holds.",
         "all_segments": "All Cardholders (Portfolio)",
         "rec_action_prefix": "RECOMMENDED ACTION",
         "accounts_label": "Accounts",
@@ -451,18 +513,22 @@ TEXT = {
         "th_avgpurch": "Avg Purchases",
         "th_avgcash": "Avg Cash Advance",
         "th_fullpay": "Full Pay %",
-        "screen_desc": "Evaluate existing cardholders after their initial 3–6 month usage period to determine credit limit eligibility or risk containment.",
-        "single_title": "Single Account Behavioral Assessment",
+        "screen_desc": "Enter a cardholder's identity and 3–6 month behavioral figures below, then click <strong>Run Credit Screening</strong> to generate a credit limit &amp; risk recommendation.",
+        "single_title": "SINGLE ACCOUNT BEHAVIORAL ASSESSMENT",
+        "in_name": "Cardholder Full Name",
+        "in_custid": "Customer / Account ID",
         "in_limit": "Credit Limit ($)",
         "in_bal": "Current Balance ($)",
         "in_oneoff": "One-Off Purchases ($)",
         "in_install": "Installment Purchases ($)",
         "in_cash": "Cash Advance ($)",
         "in_fullpay": "Full Payment Ratio (%)",
+        "btn_analyze": "Run Credit Screening",
         "screen_res_tag": "SCREENING RESULT",
         "policy_dec": "Policy Decision",
         "sim_util": "Simulated Utilization",
         "tot_purch": "Total Purchases",
+        "assessed_at": "Assessed at",
         "batch_title": "Batch Portfolio Screening (Upload CSV / Excel)",
         "batch_success": "Successfully screened",
         "batch_dl": "Download Screened Results (.csv)",
@@ -471,6 +537,12 @@ TEXT = {
     "ID": {
         "title": "Intelijen Penggunaan &amp; Risiko Kartu Kredit",
         "subtitle": "Telemetri Perilaku Portofolio &middot; <span class='mono-num'>8.950</span> Pemegang Kartu Aktif",
+        "intro_tag": "PANDUAN SINGKAT &amp; FUNGSI KONTROL DASHBOARD",
+        "intro_desc": "Dirancang untuk <strong>Analis Risiko Kredit &amp; Manajemen Portofolio Bank</strong> guna memantau pola belanja nasabah, mendeteksi risiko ketergantungan tarik tunai, serta menilai kelayakan limit kredit dari 8.950 akun.",
+        "intro_c1": "<strong>Rentang Waktu (7D / 30D / Cycle / YTD):</strong> Mengubah skala evaluasi ke 7 hari, 30 hari, siklus tagihan 45 hari, atau akumulasi tahunan (12 bulan).",
+        "intro_c2": "<strong>Filter Segmen Nasabah:</strong> Menyaring seluruh KPI, grafik tren, dan rekomendasi kebijakan bank sesuai persona perilaku nasabah.",
+        "intro_c3": "<strong>Direktori &amp; Ekspor CSV:</strong> Mencari ID nasabah tertentu, menyaring akun berisiko tinggi, dan mengunduh daftar target tindak lanjut.",
+        "intro_c4": "<strong>Tab Skrining Kredit:</strong> Menguji kelayakan kenaikan limit atau penahanan risiko untuk nasabah individu maupun unggahan massal.",
         "all_segments": "Semua Pemegang Kartu (Portofolio)",
         "rec_action_prefix": "REKOMENDASI TINDAKAN",
         "accounts_label": "Akun",
@@ -521,18 +593,22 @@ TEXT = {
         "th_avgpurch": "Rata-rata Belanja",
         "th_avgcash": "Rata-rata Tarik Tunai",
         "th_fullpay": "Bayar Penuh %",
-        "screen_desc": "Evaluasi pemegang kartu setelah masa pemakaian awal 3–6 bulan untuk menentukan kelayakan kenaikan limit atau pembatasan risiko.",
-        "single_title": "Penilaian Perilaku Nasabah Tunggal",
+        "screen_desc": "Masukkan identitas dan data transaksi 3–6 bulan nasabah di bawah ini, lalu klik tombol <strong>Analisis Kelayakan</strong> untuk memproses keputusan kredit.",
+        "single_title": "FORMULIR PENILAIAN KELAYAKAN NASABAH",
+        "in_name": "Nama Lengkap Nasabah",
+        "in_custid": "ID Nasabah / Nomor Akun",
         "in_limit": "Limit Kredit ($)",
         "in_bal": "Saldo Tagihan Saat Ini ($)",
         "in_oneoff": "Belanja Sekali Bayar ($)",
         "in_install": "Belanja Cicilan ($)",
         "in_cash": "Tarik Tunai ($)",
         "in_fullpay": "Rasio Pembayaran Penuh (%)",
+        "btn_analyze": "Analisis Kelayakan",
         "screen_res_tag": "HASIL SKRINING",
         "policy_dec": "Keputusan Kebijakan",
         "sim_util": "Simulasi Utilisasi",
         "tot_purch": "Total Belanja",
+        "assessed_at": "Dievaluasi pukul",
         "batch_title": "Skrining Portofolio Massal (Unggah CSV / Excel)",
         "batch_success": "Berhasil memproses skrining untuk",
         "batch_dl": "Unduh Hasil Skrining (.csv)",
@@ -652,7 +728,7 @@ def build_production_model(df_in):
 df_view, scaler, model, persona_map = build_production_model(df)
 
 # ==============================================================================
-# 4. HEADER BAR (JUDUL, FILTER PERIODE, FILTER SEGMEN, & TOGGLE BAHASA EN/ID)
+# 4. HEADER BAR & EXECUTIVE INTRO GUIDE
 # ==============================================================================
 h_left, h_period, h_seg, h_lang = st.columns([2.2, 1.35, 1.45, 0.65])
 
@@ -700,6 +776,21 @@ with h_seg:
 
 st.markdown("<hr>", unsafe_allow_html=True)
 
+# Kartu Intro & Panduan Fungsi Tombol di Bagian Paling Atas
+st.markdown(
+    f'<div class="intro-banner">'
+    f'<div class="intro-header">{T["intro_tag"]}</div>'
+    f'<div class="intro-body">{T["intro_desc"]}</div>'
+    f'<div class="intro-grid">'
+    f'<div class="intro-item">{T["intro_c1"]}</div>'
+    f'<div class="intro-item">{T["intro_c2"]}</div>'
+    f'<div class="intro-item">{T["intro_c3"]}</div>'
+    f'<div class="intro-item">{T["intro_c4"]}</div>'
+    f'</div>'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
 if selected_segment != T["all_segments"]:
     df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
     active_c = df_filtered['Cluster'].iloc[0]
@@ -715,7 +806,6 @@ if selected_segment != T["all_segments"]:
 else:
     df_filtered = df_view.copy()
 
-# Skala dinamis yang jelas berbeda untuk setiap filter periode (7D, 30D, Billing Cycle 45D, YTD 12M)
 period_cfg = {
     "7D":    {"spend_mult": 0.25, "bal_mult": 0.35, "bars": 7,  "freq": "D",  "fmt": "%a %d", "label": "7D"},
     "30D":   {"spend_mult": 1.00, "bal_mult": 1.00, "bars": 30, "freq": "D",  "fmt": "%b %d", "label": "30D"},
@@ -724,7 +814,7 @@ period_cfg = {
 }[period_filter]
 
 # ==============================================================================
-# 5. ROW 1 — 4 KPI CARDS (RESPONSIF TERHADAP FILTER PERIODE)
+# 5. ROW 1 — 4 KPI CARDS
 # ==============================================================================
 avg_balance = df_filtered['BALANCE'].mean() * period_cfg["bal_mult"]
 avg_limit = df_filtered['CREDIT_LIMIT'].mean()
@@ -795,7 +885,6 @@ with col_left:
         total_period_vol = (df_filtered['PURCHASES'].mean() + df_filtered['CASH_ADVANCE'].mean()) * period_cfg["spend_mult"]
         base_bar = total_period_vol / period_cfg["bars"]
 
-        # Pola ritme yang berbeda antara harian, siklus, dan bulanan
         weights = np.array([
             0.84 + 0.34 * ((i * 5 + 2) % 9) / 8.0
             for i in range(period_cfg["bars"])
@@ -960,7 +1049,7 @@ with col_right:
 st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
 # ==============================================================================
-# 7. ROW 3 — OPERATIONAL WORKSPACE TABS (BILINGUAL + TABULAR MONO NUMBERS)
+# 7. ROW 3 — OPERATIONAL WORKSPACE TABS
 # ==============================================================================
 t_ledger, t_strategy, t_screen = st.tabs([
     T["tab_dir"],
@@ -1084,56 +1173,92 @@ with t_screen:
         unsafe_allow_html=True
     )
 
-    scr_left, scr_right = st.columns([1.3, 1])
+    if "screen_state" not in st.session_state:
+        st.session_state.screen_state = {
+            "name": "Aditya Pratama",
+            "cust_id": "C9901",
+            "limit": 5000.0,
+            "balance": 1200.0,
+            "oneoff": 1800.0,
+            "install": 900.0,
+            "cash": 0.0,
+            "fullpay": 75,
+            "timestamp": datetime.now().strftime("%H:%M:%S")
+        }
+
+    scr_left, scr_right = st.columns([1.35, 1])
 
     with scr_left:
-        st.markdown('<div class="obsidian-card">', unsafe_allow_html=True)
-        st.markdown(f'<div class="section-title" style="margin-bottom:12px;">{T["single_title"]}</div>', unsafe_allow_html=True)
+        with st.form("screening_form", clear_on_submit=False):
+            st.markdown(f'<div class="section-title" style="margin-bottom:12px;">{T["single_title"]}</div>', unsafe_allow_html=True)
 
-        in1, in2, in3 = st.columns(3)
-        with in1:
-            in_limit = st.number_input(T["in_limit"], min_value=100.0, max_value=50000.0, value=5000.0, step=250.0)
-            in_balance = st.number_input(T["in_bal"], min_value=0.0, max_value=50000.0, value=1200.0, step=100.0)
-        with in2:
-            in_oneoff = st.number_input(T["in_oneoff"], min_value=0.0, max_value=50000.0, value=1800.0, step=100.0)
-            in_install = st.number_input(T["in_install"], min_value=0.0, max_value=50000.0, value=900.0, step=100.0)
-        with in3:
-            in_cash = st.number_input(T["in_cash"], min_value=0.0, max_value=50000.0, value=0.0, step=100.0)
-            in_fullpay = st.slider(T["in_fullpay"], min_value=0, max_value=100, value=75)
+            id_col1, id_col2 = st.columns([1.4, 1])
+            with id_col1:
+                f_name = st.text_input(T["in_name"], value=st.session_state.screen_state["name"])
+            with id_col2:
+                f_custid = st.text_input(T["in_custid"], value=st.session_state.screen_state["cust_id"])
 
-        median_vec = df[feature_cols].median().to_dict()
-        median_vec['CREDIT_LIMIT'] = in_limit
-        median_vec['BALANCE'] = in_balance
-        median_vec['ONEOFF_PURCHASES'] = in_oneoff
-        median_vec['INSTALLMENTS_PURCHASES'] = in_install
-        median_vec['PURCHASES'] = in_oneoff + in_install
-        median_vec['CASH_ADVANCE'] = in_cash
-        median_vec['PRC_FULL_PAYMENT'] = in_fullpay / 100.0
-        median_vec['PURCHASES_FREQUENCY'] = 0.85 if (in_oneoff + in_install) > 500 else 0.15
-        median_vec['ONEOFF_PURCHASES_FREQUENCY'] = 0.50 if in_oneoff > 200 else 0.05
-        median_vec['PURCHASES_INSTALLMENTS_FREQUENCY'] = 0.50 if in_install > 200 else 0.05
-        median_vec['CASH_ADVANCE_FREQUENCY'] = 0.45 if in_cash > 300 else 0.0
+            in1, in2, in3 = st.columns(3)
+            with in1:
+                f_limit = st.number_input(T["in_limit"], min_value=100.0, max_value=50000.0, value=st.session_state.screen_state["limit"], step=250.0)
+                f_balance = st.number_input(T["in_bal"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["balance"], step=100.0)
+            with in2:
+                f_oneoff = st.number_input(T["in_oneoff"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["oneoff"], step=100.0)
+                f_install = st.number_input(T["in_install"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["install"], step=100.0)
+            with in3:
+                f_cash = st.number_input(T["in_cash"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["cash"], step=100.0)
+                f_fullpay = st.slider(T["in_fullpay"], min_value=0, max_value=100, value=st.session_state.screen_state["fullpay"])
 
-        input_df = pd.DataFrame([median_vec])[feature_cols]
-        for col in skewed_cols:
-            input_df[col] = np.log1p(input_df[col])
-        input_scaled = scaler.transform(input_df)
-        pred_cluster = int(model.predict(input_scaled)[0])
-        pred_info = persona_map[pred_cluster][lang]
+            submitted = st.form_submit_button(T["btn_analyze"], use_container_width=True)
+            if submitted:
+                st.session_state.screen_state = {
+                    "name": f_name.strip() if f_name.strip() else "Unnamed Applicant",
+                    "cust_id": f_custid.strip() if f_custid.strip() else "C9999",
+                    "limit": f_limit,
+                    "balance": f_balance,
+                    "oneoff": f_oneoff,
+                    "install": f_install,
+                    "cash": f_cash,
+                    "fullpay": f_fullpay,
+                    "timestamp": datetime.now().strftime("%H:%M:%S")
+                }
 
-        st.markdown('</div>', unsafe_allow_html=True)
+    st_data = st.session_state.screen_state
+    median_vec = df[feature_cols].median().to_dict()
+    median_vec['CREDIT_LIMIT'] = st_data['limit']
+    median_vec['BALANCE'] = st_data['balance']
+    median_vec['ONEOFF_PURCHASES'] = st_data['oneoff']
+    median_vec['INSTALLMENTS_PURCHASES'] = st_data['install']
+    median_vec['PURCHASES'] = st_data['oneoff'] + st_data['install']
+    median_vec['CASH_ADVANCE'] = st_data['cash']
+    median_vec['PRC_FULL_PAYMENT'] = st_data['fullpay'] / 100.0
+    median_vec['PURCHASES_FREQUENCY'] = 0.85 if (st_data['oneoff'] + st_data['install']) > 500 else 0.15
+    median_vec['ONEOFF_PURCHASES_FREQUENCY'] = 0.50 if st_data['oneoff'] > 200 else 0.05
+    median_vec['PURCHASES_INSTALLMENTS_FREQUENCY'] = 0.50 if st_data['install'] > 200 else 0.05
+    median_vec['CASH_ADVANCE_FREQUENCY'] = 0.45 if st_data['cash'] > 300 else 0.0
+
+    input_df = pd.DataFrame([median_vec])[feature_cols]
+    for col in skewed_cols:
+        input_df[col] = np.log1p(input_df[col])
+    input_scaled = scaler.transform(input_df)
+    pred_cluster = int(model.predict(input_scaled)[0])
+    pred_info = persona_map[pred_cluster][lang]
 
     with scr_right:
-        util_sim = (in_balance / in_limit * 100) if in_limit > 0 else 0
+        util_sim = (st_data['balance'] / st_data['limit'] * 100) if st_data['limit'] > 0 else 0
         st.markdown(
             f'<div class="advisory-box" style="height: 100%; margin-bottom:0;">'
             f'<div class="advisory-tag">{T["screen_res_tag"]} &middot; {pred_info["tag"]}</div>'
-            f'<div class="advisory-title">{pred_info["name"]}</div>'
-            f'<div style="font-size:13px; color:#C9A24D; font-weight:600; margin-bottom:8px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
-            f'<div class="advisory-desc" style="margin-bottom:12px;">{pred_info["action"]}</div>'
-            f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#8C8578; display:flex; justify-content:space-between;">'
+            f'<div style="font-size:13px; color:#F5F2EB; font-weight:500; margin-bottom:2px;">'
+            f'{st_data["name"]} <span class="mono-num" style="color:#8C8578;">({st_data["cust_id"]})</span>'
+            f'</div>'
+            f'<div class="advisory-title" style="font-size:18px; margin-top:4px;">{pred_info["name"]}</div>'
+            f'<div style="font-size:13px; color:#C9A24D; font-weight:600; margin-bottom:10px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
+            f'<div class="advisory-desc" style="margin-bottom:14px;">{pred_info["action"]}</div>'
+            f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#8C8578; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">'
             f'<span>{T["sim_util"]}: <strong class="mono-num" style="color:#F5F2EB;">{util_sim:.1f}%</strong></span>'
-            f'<span>{T["tot_purch"]}: {fmt_curr(in_oneoff + in_install)}</span>'
+            f'<span>{T["tot_purch"]}: {fmt_curr(st_data["oneoff"] + st_data["install"])}</span>'
+            f'<span>{T["assessed_at"]} <strong class="mono-num" style="color:#F5F2EB;">{st_data["timestamp"]}</strong></span>'
             f'</div>'
             f'</div>',
             unsafe_allow_html=True
@@ -1141,8 +1266,7 @@ with t_screen:
 
     st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
 
-    st.markdown('<div class="obsidian-card">', unsafe_allow_html=True)
-    st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["batch_title"]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="section-title" style="margin: 6px 0 8px 2px;">{T["batch_title"]}</div>', unsafe_allow_html=True)
     uploaded_file = st.file_uploader(
         "Upload new cardholder dataset",
         type=["csv", "xlsx"],
@@ -1173,4 +1297,3 @@ with t_screen:
                 )
         except Exception as e:
             st.error(f"Error: {e}")
-    st.markdown('</div>', unsafe_allow_html=True)
