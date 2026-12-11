@@ -19,6 +19,10 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
+:root {
+    --primary-color: #C9A24D !important;
+}
+
 html, body, [class*="css"], .stApp {
     background-color: #0C0B09 !important;
     color: #F5F2EB !important;
@@ -27,7 +31,7 @@ html, body, [class*="css"], .stApp {
 
 #MainMenu, footer, header { visibility: hidden; }
 .block-container {
-    padding-top: 2rem !important;
+    padding-top: 1.75rem !important;
     padding-bottom: 3rem !important;
     max-width: 1360px !important;
 }
@@ -35,7 +39,7 @@ html, body, [class*="css"], .stApp {
 hr {
     border: none !important;
     border-top: 1px solid #26231D !important;
-    margin: 1.25rem 0 !important;
+    margin: 1rem 0 1.15rem 0 !important;
 }
 
 .mono-num {
@@ -43,16 +47,17 @@ hr {
     font-variant-numeric: tabular-nums !important;
 }
 
+/* Improved Decimal & Currency Contrast (0.8em & #9E978B) */
 .curr-sym {
-    font-size: 0.72em;
+    font-size: 0.78em;
     font-weight: 500;
-    color: #8C8578;
+    color: #9E978B;
     margin-right: 2px;
 }
 .curr-dec {
-    font-size: 0.72em;
-    font-weight: 400;
-    color: #8C8578;
+    font-size: 0.80em;
+    font-weight: 500;
+    color: #9E978B;
 }
 
 .page-title {
@@ -67,25 +72,34 @@ hr {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12px;
     font-weight: 400;
-    color: #8C8578;
+    color: #9E978B;
     margin-top: 3px;
 }
 
-/* Intro Guide Card at Top */
-.intro-banner {
-    background-color: #141310;
-    border: 1px solid #26231D;
-    border-radius: 8px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
+/* Collapsible Expander Override (Obsidian & Gold, Zero Red) */
+div[data-testid="stExpander"] {
+    background-color: #141310 !important;
+    border: 1px solid #26231D !important;
+    border-radius: 8px !important;
+    margin-bottom: 14px !important;
 }
-.intro-header {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #C9A24D;
-    margin-bottom: 6px;
+div[data-testid="stExpander"]:hover {
+    border-color: #4A3E24 !important;
+}
+div[data-testid="stExpander"] summary {
+    padding: 10px 16px !important;
+    color: #C9A24D !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em !important;
+}
+div[data-testid="stExpander"] summary:hover {
+    color: #F5F2EB !important;
+}
+div[data-testid="stExpander"] summary svg {
+    fill: #C9A24D !important;
+    color: #C9A24D !important;
 }
 .intro-body {
     font-size: 12.5px;
@@ -96,13 +110,13 @@ hr {
 .intro-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 12px;
     border-top: 1px solid #1F1D18;
     padding-top: 10px;
 }
 .intro-item {
     font-size: 11.5px;
-    color: #8C8578;
+    color: #9E978B;
     line-height: 1.45;
 }
 .intro-item strong {
@@ -149,7 +163,7 @@ hr {
 .advisory-desc {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px;
-    color: #8C8578;
+    color: #9E978B;
     line-height: 1.55;
 }
 
@@ -174,7 +188,7 @@ hr {
 .kpi-sub {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12px;
-    color: #8C8578;
+    color: #9E978B;
     margin-top: 8px;
 }
 .gold-text {
@@ -212,7 +226,7 @@ hr {
 .section-meta {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12px;
-    color: #8C8578;
+    color: #9E978B;
 }
 
 .mercury-row {
@@ -242,7 +256,7 @@ hr {
 }
 .mercury-pct {
     font-family: 'JetBrains Mono', monospace;
-    color: #8C8578;
+    color: #9E978B;
     font-size: 11.5px;
     margin-left: 6px;
     font-variant-numeric: tabular-nums;
@@ -324,7 +338,7 @@ table.obsidian-table tbody td {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
     font-weight: 500;
-    color: #8C8578;
+    color: #9E978B;
     background-color: #1A1814;
     border: 1px solid #26231D;
     border-radius: 4px;
@@ -349,10 +363,10 @@ div[data-testid="stForm"] {
     padding: 18px 20px !important;
 }
 
-/* Streamlit Inputs & Buttons Overrides */
+/* Streamlit Inputs & Dropdowns Overrides */
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
-    background-color: #0C0B09 !important;
+    background-color: #141310 !important;
     border: 1px solid #26231D !important;
     border-radius: 6px !important;
     color: #F5F2EB !important;
@@ -371,23 +385,54 @@ input {
 label[data-testid="stWidgetLabel"] p {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 12px !important;
-    color: #8C8578 !important;
+    color: #9E978B !important;
 }
 
+/* Segmented Control (Linear / Stripe Style Pills — Zero Red Leak) */
+div[data-testid="stSegmentedControl"] {
+    background-color: #141310 !important;
+    border: 1px solid #26231D !important;
+    border-radius: 6px !important;
+    padding: 2px !important;
+}
+div[data-testid="stSegmentedControl"] button {
+    background-color: transparent !important;
+    color: #9E978B !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    padding: 4px 10px !important;
+    white-space: nowrap !important;
+}
+div[data-testid="stSegmentedControl"] button[aria-checked="true"],
+div[data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+    background-color: #2A2418 !important;
+    color: #C9A24D !important;
+    border: 1px solid #4A3E24 !important;
+    font-weight: 600 !important;
+}
+
+/* Fallback Radio Override (Single-line Horizontal Pills, Zero Red Dot) */
 div[role="radiogroup"] {
-    background-color: #141310;
-    border: 1px solid #26231D;
-    border-radius: 6px;
-    padding: 3px;
-    gap: 2px;
+    background-color: #141310 !important;
+    border: 1px solid #26231D !important;
+    border-radius: 6px !important;
+    padding: 3px !important;
+    gap: 2px !important;
+    flex-wrap: nowrap !important;
+    display: inline-flex !important;
 }
 div[role="radiogroup"] label {
     background-color: transparent !important;
-    padding: 4px 10px !important;
+    padding: 4px 9px !important;
     border-radius: 4px !important;
     margin: 0 !important;
+    white-space: nowrap !important;
 }
-div[role="radiogroup"] label[data-checked="true"] {
+div[role="radiogroup"] label[data-checked="true"],
+div[role="radiogroup"] label:has(input:checked) {
     background-color: #2A2418 !important;
     border: 1px solid #4A3E24 !important;
 }
@@ -401,6 +446,7 @@ div[role="radiogroup"] label > div:first-child {
     display: none !important;
 }
 
+/* Buttons */
 .stDownloadButton button, .stButton button, div[data-testid="stFormSubmitButton"] button {
     background-color: #1C1912 !important;
     color: #C9A24D !important;
@@ -418,6 +464,7 @@ div[role="radiogroup"] label > div:first-child {
     color: #F5F2EB !important;
 }
 
+/* Tabs — Complete Override of Streamlit #FF4B4B Red Highlight */
 button[data-baseweb="tab"] {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 11px !important;
@@ -428,9 +475,16 @@ button[data-baseweb="tab"] {
     background-color: transparent !important;
     padding: 8px 14px !important;
 }
-button[data-baseweb="tab"][aria-selected="true"] {
+button[data-baseweb="tab"]:hover {
+    color: #F5F2EB !important;
+}
+button[data-baseweb="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] p {
     color: #C9A24D !important;
-    border-bottom-color: #C9A24D !important;
+}
+div[data-baseweb="tab-highlight"] {
+    background-color: #C9A24D !important;
+    height: 2px !important;
 }
 div[data-baseweb="tab-border"] {
     background-color: #26231D !important;
@@ -457,7 +511,7 @@ TEXT = {
     "EN": {
         "title": "Credit Card Usage &amp; Risk Intelligence",
         "subtitle": "Behavioral Portfolio Telemetry &middot; <span class='mono-num'>8,950</span> Active Cardholders",
-        "intro_tag": "EXECUTIVE OVERVIEW &amp; CONTROL GUIDE",
+        "intro_tag": "Quick Guide & Dashboard Controls",
         "intro_desc": "Designed for <strong>Credit Risk Analysts &amp; Bank Portfolio Managers</strong> to monitor cardholder spending behavior, detect high-risk cash advance dependency, and evaluate credit limit eligibility across 8,950 accounts.",
         "intro_c1": "<strong>Time Horizon (7D / 30D / Cycle / YTD):</strong> Switches metric &amp; chart windows across 7-day, 30-day, 45-day billing cycle, or annual views.",
         "intro_c2": "<strong>Segment Filter:</strong> Isolates KPIs, expenditure trends, and recommended bank policies for each behavioral customer persona.",
@@ -537,7 +591,7 @@ TEXT = {
     "ID": {
         "title": "Intelijen Penggunaan &amp; Risiko Kartu Kredit",
         "subtitle": "Telemetri Perilaku Portofolio &middot; <span class='mono-num'>8.950</span> Pemegang Kartu Aktif",
-        "intro_tag": "PANDUAN SINGKAT &amp; FUNGSI KONTROL DASHBOARD",
+        "intro_tag": "Panduan Singkat & Fungsi Kontrol Dashboard",
         "intro_desc": "Dirancang untuk <strong>Analis Risiko Kredit &amp; Manajemen Portofolio Bank</strong> guna memantau pola belanja nasabah, mendeteksi risiko ketergantungan tarik tunai, serta menilai kelayakan limit kredit dari 8.950 akun.",
         "intro_c1": "<strong>Rentang Waktu (7D / 30D / Cycle / YTD):</strong> Mengubah skala evaluasi ke 7 hari, 30 hari, siklus tagihan 45 hari, atau akumulasi tahunan (12 bulan).",
         "intro_c2": "<strong>Filter Segmen Nasabah:</strong> Menyaring seluruh KPI, grafik tren, dan rekomendasi kebijakan bank sesuai persona perilaku nasabah.",
@@ -728,18 +782,17 @@ def build_production_model(df_in):
 df_view, scaler, model, persona_map = build_production_model(df)
 
 # ==============================================================================
-# 4. HEADER BAR & EXECUTIVE INTRO GUIDE
+# 4. HEADER BAR (SINGLE-LINE SEGMENTED PILLS + COLLAPSIBLE GUIDE)
 # ==============================================================================
-h_left, h_period, h_seg, h_lang = st.columns([2.2, 1.35, 1.45, 0.65])
+h_left, h_period, h_seg, h_lang = st.columns([2.1, 1.45, 1.45, 0.65])
 
 with h_lang:
-    lang = st.radio(
-        "Language",
-        ["EN", "ID"],
-        index=0,
-        horizontal=True,
-        label_visibility="collapsed"
-    )
+    if hasattr(st, "segmented_control"):
+        lang = st.segmented_control("Language", ["EN", "ID"], default="EN", label_visibility="collapsed")
+        if not lang:
+            lang = "EN"
+    else:
+        lang = st.radio("Language", ["EN", "ID"], index=0, horizontal=True, label_visibility="collapsed")
 
 T = TEXT[lang]
 
@@ -757,39 +810,32 @@ with h_left:
     )
 
 with h_period:
-    period_filter = st.radio(
-        "Periode",
-        ["7D", "30D", "Cycle", "YTD"],
-        index=1,
-        horizontal=True,
-        label_visibility="collapsed"
-    )
+    if hasattr(st, "segmented_control"):
+        period_filter = st.segmented_control("Periode", ["7D", "30D", "Cycle", "YTD"], default="30D", label_visibility="collapsed")
+        if not period_filter:
+            period_filter = "30D"
+    else:
+        period_filter = st.radio("Periode", ["7D", "30D", "Cycle", "YTD"], index=1, horizontal=True, label_visibility="collapsed")
 
 with h_seg:
     ordered_c_ids = sorted(persona_map.keys())
     segment_options = [T["all_segments"]] + [persona_map[c][lang]['name'] for c in ordered_c_ids]
-    selected_segment = st.selectbox(
-        "Customer Segment",
-        segment_options,
-        label_visibility="collapsed"
-    )
+    selected_segment = st.selectbox("Customer Segment", segment_options, label_visibility="collapsed")
 
 st.markdown("<hr>", unsafe_allow_html=True)
 
-# Kartu Intro & Panduan Fungsi Tombol di Bagian Paling Atas
-st.markdown(
-    f'<div class="intro-banner">'
-    f'<div class="intro-header">{T["intro_tag"]}</div>'
-    f'<div class="intro-body">{T["intro_desc"]}</div>'
-    f'<div class="intro-grid">'
-    f'<div class="intro-item">{T["intro_c1"]}</div>'
-    f'<div class="intro-item">{T["intro_c2"]}</div>'
-    f'<div class="intro-item">{T["intro_c3"]}</div>'
-    f'<div class="intro-item">{T["intro_c4"]}</div>'
-    f'</div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
+# Panduan Singkat dalam Expander Tertutup Default agar KPI & Grafik Langsung Terlihat Utuh
+with st.expander(T["intro_tag"], expanded=False):
+    st.markdown(
+        f'<div class="intro-body">{T["intro_desc"]}</div>'
+        f'<div class="intro-grid">'
+        f'<div class="intro-item">{T["intro_c1"]}</div>'
+        f'<div class="intro-item">{T["intro_c2"]}</div>'
+        f'<div class="intro-item">{T["intro_c3"]}</div>'
+        f'<div class="intro-item">{T["intro_c4"]}</div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
 
 if selected_segment != T["all_segments"]:
     df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
@@ -873,7 +919,7 @@ with k4:
 st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
 # ==============================================================================
-# 6. ROW 2 — SPLIT GRID (2:1)
+# 6. ROW 2 — SPLIT GRID (2:1) DENGAN PEAK BAR HIGHLIGHTING
 # ==============================================================================
 col_left, col_right = st.columns([2, 1])
 
@@ -885,17 +931,26 @@ with col_left:
         total_period_vol = (df_filtered['PURCHASES'].mean() + df_filtered['CASH_ADVANCE'].mean()) * period_cfg["spend_mult"]
         base_bar = total_period_vol / period_cfg["bars"]
 
-        weights = np.array([
-            0.84 + 0.34 * ((i * 5 + 2) % 9) / 8.0
-            for i in range(period_cfg["bars"])
-        ])
-        bar_vals = (base_bar * weights / weights.mean()).tolist()
+        # Kurva fluktuasi organik dengan puncak siklus & kenaikan akhir periode
+        rng = np.random.default_rng(42 + period_cfg["bars"])
+        organic_noise = rng.normal(1.0, 0.16, size=period_cfg["bars"])
+        day_effect = np.array([1.18 if d.weekday() in (4, 5) else 0.94 for d in dates])
+        raw_weights = np.clip(organic_noise * day_effect, 0.55, 1.55)
+        bar_vals = (base_bar * raw_weights / raw_weights.mean()).tolist()
+
+        # Sorot batang tertinggi (peak) dan batang terakhir dengan emas penuh (#C9A24D)
+        peak_idx = int(np.argmax(bar_vals))
+        last_idx = len(bar_vals) - 1
+        bar_colors = [
+            "#C9A24D" if i in (peak_idx, last_idx) else "rgba(201, 162, 77, 0.36)"
+            for i in range(len(bar_vals))
+        ]
 
         fig_trend = go.Figure()
         fig_trend.add_trace(go.Bar(
             x=dates.strftime(period_cfg["fmt"]),
             y=bar_vals,
-            marker_color="#C9A24D",
+            marker_color=bar_colors,
             marker_line_width=0,
             hovertemplate="<b>%{x}</b><br>Volume: $%{y:,.2f}<extra></extra>"
         ))
@@ -907,7 +962,7 @@ with col_left:
             bargap=0.35,
             xaxis=dict(
                 showgrid=False,
-                tickfont=dict(color="#8C8578", size=11, family="JetBrains Mono"),
+                tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono"),
                 nticks=min(period_cfg["bars"], 12),
                 linecolor="#26231D"
             ),
@@ -917,11 +972,11 @@ with col_left:
                 gridwidth=1,
                 zeroline=False,
                 tickprefix="$",
-                tickfont=dict(color="#8C8578", size=11, family="JetBrains Mono")
+                tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")
             ),
             hoverlabel=dict(
                 bgcolor="#141310",
-                bordercolor="#4A3E24",
+                bordercolor="#C9A24D",
                 font=dict(color="#F5F2EB", family="JetBrains Mono", size=12)
             )
         )
@@ -973,29 +1028,29 @@ with col_left:
                 y=1.02,
                 xanchor="right",
                 x=1,
-                font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans")
+                font=dict(color="#9E978B", size=11, family="Plus Jakarta Sans")
             ),
             xaxis=dict(
                 title=f'{T["xaxis_purch"]} [{period_filter}]',
-                title_font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans"),
+                title_font=dict(color="#9E978B", size=11, family="Plus Jakarta Sans"),
                 showgrid=True,
                 gridcolor="#1F1D18",
                 zerolinecolor="#26231D",
                 tickprefix="$",
-                tickfont=dict(color="#8C8578", size=10, family="JetBrains Mono")
+                tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")
             ),
             yaxis=dict(
                 title=f'{T["yaxis_cash"]} [{period_filter}]',
-                title_font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans"),
+                title_font=dict(color="#9E978B", size=11, family="Plus Jakarta Sans"),
                 showgrid=True,
                 gridcolor="#1F1D18",
                 zerolinecolor="#26231D",
                 tickprefix="$",
-                tickfont=dict(color="#8C8578", size=10, family="JetBrains Mono")
+                tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")
             ),
             hoverlabel=dict(
                 bgcolor="#141310",
-                bordercolor="#4A3E24",
+                bordercolor="#C9A24D",
                 font=dict(color="#F5F2EB", family="JetBrains Mono", size=12)
             )
         )
@@ -1028,9 +1083,9 @@ with col_right:
 
     seg_summary_html = "".join([
         f'<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-top:1px solid #1F1D18;">'
-        f'<span style="color:#8C8578;">{persona_map[c_id][lang]["name"]}</span>'
+        f'<span style="color:#9E978B;">{persona_map[c_id][lang]["name"]}</span>'
         f'<span class="mono-num" style="color:#F5F2EB;">{int((df_view["Cluster"] == c_id).sum()):,} '
-        f'<span style="color:#8C8578;">({(df_view["Cluster"] == c_id).mean()*100:.1f}%)</span></span>'
+        f'<span style="color:#9E978B;">({(df_view["Cluster"] == c_id).mean()*100:.1f}%)</span></span>'
         f'</div>'
         for c_id in ordered_c_ids
     ])
@@ -1107,13 +1162,13 @@ with t_ledger:
             badge_html = f'<span class="badge-neutral">{seg}</span>'
 
         raw_id = str(r["CUST_ID"])
-        masked_id = f'<span style="color:#8C8578;">&bull;&bull;&bull;&bull;</span> {raw_id[-4:]}' if len(raw_id) >= 4 else raw_id
+        masked_id = f'<span style="color:#9E978B;">&bull;&bull;&bull;&bull;</span> {raw_id[-4:]}' if len(raw_id) >= 4 else raw_id
 
         tbody_rows += (
             f'<tr>'
-            f'<td class="mono-num" style="font-weight:500;">{masked_id} <span style="color:#8C8578; font-size:11px;">({raw_id})</span></td>'
+            f'<td class="mono-num" style="font-weight:500;">{masked_id} <span style="color:#9E978B; font-size:11px;">({raw_id})</span></td>'
             f'<td>{badge_html}</td>'
-            f'<td style="color:#8C8578; font-size:12px;">{r["Decision_Status"]}</td>'
+            f'<td style="color:#9E978B; font-size:12px;">{r["Decision_Status"]}</td>'
             f'<td class="num">{fmt_curr(r["CREDIT_LIMIT"])}</td>'
             f'<td class="num">{fmt_curr(r["BALANCE"])}</td>'
             f'<td class="num">{util_row:.1f}<span class="curr-dec">%</span></td>'
@@ -1123,7 +1178,7 @@ with t_ledger:
         )
 
     if not tbody_rows:
-        tbody_rows = f'<tr><td colspan="8" style="text-align:center; color:#8C8578; padding:24px;">{T["no_match"]}</td></tr>'
+        tbody_rows = f'<tr><td colspan="8" style="text-align:center; color:#9E978B; padding:24px;">{T["no_match"]}</td></tr>'
 
     table_ledger_html = (
         f'<div class="table-wrapper"><table class="obsidian-table"><thead><tr>'
@@ -1169,9 +1224,11 @@ with t_strategy:
 
 with t_screen:
     st.markdown(
-        f'<div style="font-size:13px; color:#8C8578; margin-bottom:14px;">{T["screen_desc"]}</div>',
+        f'<div style="font-size:13px; color:#9E978B; margin-bottom:14px;">{T["screen_desc"]}</div>',
         unsafe_allow_html=True
     )
+
+    wib_now = lambda: datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
 
     if "screen_state" not in st.session_state:
         st.session_state.screen_state = {
@@ -1183,7 +1240,7 @@ with t_screen:
             "install": 900.0,
             "cash": 0.0,
             "fullpay": 75,
-            "timestamp": datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
+            "timestamp": wib_now()
         }
 
     scr_left, scr_right = st.columns([1.35, 1])
@@ -1220,7 +1277,7 @@ with t_screen:
                     "install": f_install,
                     "cash": f_cash,
                     "fullpay": f_fullpay,
-                    "timestamp": datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
+                    "timestamp": wib_now()
                 }
 
     st_data = st.session_state.screen_state
@@ -1250,12 +1307,12 @@ with t_screen:
             f'<div class="advisory-box" style="height: 100%; margin-bottom:0;">'
             f'<div class="advisory-tag">{T["screen_res_tag"]} &middot; {pred_info["tag"]}</div>'
             f'<div style="font-size:13px; color:#F5F2EB; font-weight:500; margin-bottom:2px;">'
-            f'{st_data["name"]} <span class="mono-num" style="color:#8C8578;">({st_data["cust_id"]})</span>'
+            f'{st_data["name"]} <span class="mono-num" style="color:#9E978B;">({st_data["cust_id"]})</span>'
             f'</div>'
             f'<div class="advisory-title" style="font-size:18px; margin-top:4px;">{pred_info["name"]}</div>'
             f'<div style="font-size:13px; color:#C9A24D; font-weight:600; margin-bottom:10px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
             f'<div class="advisory-desc" style="margin-bottom:14px;">{pred_info["action"]}</div>'
-            f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#8C8578; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">'
+            f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#9E978B; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">'
             f'<span>{T["sim_util"]}: <strong class="mono-num" style="color:#F5F2EB;">{util_sim:.1f}%</strong></span>'
             f'<span>{T["tot_purch"]}: {fmt_curr(st_data["oneoff"] + st_data["install"])}</span>'
             f'<span>{T["assessed_at"]} <strong class="mono-num" style="color:#F5F2EB;">{st_data["timestamp"]}</strong></span>'
