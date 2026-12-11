@@ -18,7 +18,6 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-/* Global Canvas & Primary Interface Font */
 html, body, [class*="css"], .stApp {
     background-color: #0C0B09 !important;
     color: #F5F2EB !important;
@@ -38,13 +37,11 @@ hr {
     margin: 1.25rem 0 !important;
 }
 
-/* Dedicated Monospace Numeric Class */
 .mono-num {
     font-family: 'JetBrains Mono', monospace !important;
     font-variant-numeric: tabular-nums !important;
 }
 
-/* Currency Micro-Detail Styling ($ and .cents smaller & muted) */
 .curr-sym {
     font-size: 0.72em;
     font-weight: 500;
@@ -57,7 +54,6 @@ hr {
     color: #8C8578;
 }
 
-/* Page Title Hierarchy */
 .page-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 20px;
@@ -74,7 +70,6 @@ hr {
     margin-top: 3px;
 }
 
-/* Flat Obsidian Card with 1px Hairline Border */
 .obsidian-card {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -86,7 +81,6 @@ hr {
     border-color: #4A3E24;
 }
 
-/* Advisory Action Banner */
 .advisory-box {
     background-color: #141310;
     border: 1px solid #4A3E24;
@@ -119,7 +113,6 @@ hr {
     line-height: 1.55;
 }
 
-/* KPI Typography Hierarchy */
 .kpi-label {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
@@ -162,7 +155,6 @@ hr {
     border-radius: 2px;
 }
 
-/* Section Headers */
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -183,7 +175,6 @@ hr {
     color: #8C8578;
 }
 
-/* Mercury Horizontal Progress Bars */
 .mercury-row {
     margin-bottom: 14px;
 }
@@ -229,7 +220,6 @@ hr {
     border-radius: 2px;
 }
 
-/* Clean Table */
 .table-wrapper {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -277,7 +267,6 @@ table.obsidian-table tbody td {
     color: #F5F2EB;
 }
 
-/* Status & Persona Badges */
 .badge-gold {
     display: inline-block;
     padding: 2px 8px;
@@ -312,7 +301,6 @@ table.obsidian-table tbody td {
     border-radius: 4px;
 }
 
-/* Streamlit Inputs & Buttons Overrides */
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
     background-color: #141310 !important;
@@ -394,7 +382,6 @@ div[data-baseweb="tab-border"] {
 </style>
 """, unsafe_allow_html=True)
 
-# Helper untuk memisahkan simbol mata uang ($), angka utama, dan angka desimal (.xx)
 def fmt_curr(value, highlight_gold=False):
     formatted = f"{value:,.2f}"
     whole, dec = formatted.split(".")
@@ -422,16 +409,16 @@ TEXT = {
         "util_high": "High Utilization Watch",
         "util_ok": "Healthy Exposure",
         "accts": "accts",
-        "kpi_bal": "Avg Statement Balance",
+        "kpi_bal": "Statement Balance",
         "period_spend": "Period Spend",
         "kpi_avail": "Available Credit",
         "mean_limit": "Mean Credit Limit",
         "kpi_fullpay": "Full Payment Discipline",
         "next_cutoff": "Next Billing Cutoff",
-        "tab_trend": "EXPENDITURE TREND (30D)",
+        "tab_trend": "EXPENDITURE TREND",
         "tab_map": "RETAIL SPEND VS. CASH ADVANCE MAP",
-        "daily_vol_title": "Daily Transaction Volume",
-        "mean_vol_30d": "30D Mean Volume",
+        "vol_title": "Transaction Volume",
+        "period_total": "Period Mean Total",
         "xaxis_purch": "Total Retail Purchases ($)",
         "yaxis_cash": "Cash Advance Drawn ($)",
         "spend_breakdown": "Spend Breakdown",
@@ -492,16 +479,16 @@ TEXT = {
         "util_high": "Pantauan Utilisasi Tinggi",
         "util_ok": "Eksposur Sehat",
         "accts": "akun",
-        "kpi_bal": "Rata-rata Saldo Tagihan",
+        "kpi_bal": "Saldo Tagihan Periode",
         "period_spend": "Belanja Periode",
         "kpi_avail": "Sisa Limit Tersedia",
         "mean_limit": "Rata-rata Limit Kredit",
         "kpi_fullpay": "Kedisiplinan Bayar Penuh",
         "next_cutoff": "Tutup Buku Berikutnya",
-        "tab_trend": "TREN PENGELUARAN (30 HARI)",
+        "tab_trend": "TREN PENGELUARAN",
         "tab_map": "PETA BELANJA RITEL VS. TARIK TUNAI",
-        "daily_vol_title": "Volume Transaksi Harian",
-        "mean_vol_30d": "Rata-rata Volume 30H",
+        "vol_title": "Volume Transaksi",
+        "period_total": "Rata-rata Total Periode",
         "xaxis_purch": "Total Belanja Ritel ($)",
         "yaxis_cash": "Penarikan Tunai ($)",
         "spend_breakdown": "Rincian Pengeluaran",
@@ -728,16 +715,22 @@ if selected_segment != T["all_segments"]:
 else:
     df_filtered = df_view.copy()
 
-period_scale = {"7D": 0.25, "30D": 1.0, "Cycle": 1.0, "YTD": 12.0}[period_filter]
+# Skala dinamis yang jelas berbeda untuk setiap filter periode (7D, 30D, Billing Cycle 45D, YTD 12M)
+period_cfg = {
+    "7D":    {"spend_mult": 0.25, "bal_mult": 0.35, "bars": 7,  "freq": "D",  "fmt": "%a %d", "label": "7D"},
+    "30D":   {"spend_mult": 1.00, "bal_mult": 1.00, "bars": 30, "freq": "D",  "fmt": "%b %d", "label": "30D"},
+    "Cycle": {"spend_mult": 1.50, "bal_mult": 1.15, "bars": 15, "freq": "3D", "fmt": "%b %d", "label": "45D CYCLE"},
+    "YTD":   {"spend_mult": 12.0, "bal_mult": 1.05, "bars": 12, "freq": "MS", "fmt": "%b %y", "label": "YTD (12M)"}
+}[period_filter]
 
 # ==============================================================================
-# 5. ROW 1 — 4 KPI CARDS (OBSIDIAN & BRUSHED GOLD + MICRO-DETAIL CURRENCY)
+# 5. ROW 1 — 4 KPI CARDS (RESPONSIF TERHADAP FILTER PERIODE)
 # ==============================================================================
-avg_balance = df_filtered['BALANCE'].mean() * (0.3 if period_filter == "7D" else 1.0)
+avg_balance = df_filtered['BALANCE'].mean() * period_cfg["bal_mult"]
 avg_limit = df_filtered['CREDIT_LIMIT'].mean()
-util_pct = min((df_filtered['BALANCE'].sum() / df_filtered['CREDIT_LIMIT'].sum()) * 100, 100.0)
+util_pct = min(((df_filtered['BALANCE'].mean() * period_cfg["bal_mult"]) / avg_limit) * 100, 100.0) if avg_limit > 0 else 0.0
 avail_credit = max(avg_limit - avg_balance, 0.0)
-period_spend = df_filtered['PURCHASES'].mean() * period_scale
+period_spend = df_filtered['PURCHASES'].mean() * period_cfg["spend_mult"]
 full_pay_rate = df_filtered['PRC_FULL_PAYMENT'].mean() * 100
 
 util_status = T["util_high"] if util_pct > 65 else T["util_ok"]
@@ -749,7 +742,7 @@ k1, k2, k3, k4 = st.columns(4)
 with k1:
     st.markdown(
         f'<div class="obsidian-card">'
-        f'<div class="kpi-label">{T["kpi_util"]}</div>'
+        f'<div class="kpi-label">{T["kpi_util"]} &middot; <span class="mono-num">{period_filter}</span></div>'
         f'<div class="kpi-value">{util_whole}<span class="curr-dec">.{util_dec}</span><span class="curr-sym gold-text" style="margin-left:2px;">%</span></div>'
         f'<div class="progress-track"><div class="progress-fill" style="width: {util_pct:.1f}%;"></div></div>'
         f'<div class="kpi-sub">{util_status} (<span class="mono-num">{len(df_filtered):,}</span> {T["accts"]})</div>'
@@ -795,21 +788,24 @@ st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 col_left, col_right = st.columns([2, 1])
 
 with col_left:
-    chart_tab1, chart_tab2 = st.tabs([T["tab_trend"], T["tab_map"]])
+    chart_tab1, chart_tab2 = st.tabs([f'{T["tab_trend"]} ({period_cfg["label"]})', T["tab_map"]])
 
     with chart_tab1:
-        days = pd.date_range(end="2026-12-10", periods=30, freq="D")
-        base_daily = (df_filtered['PURCHASES'].mean() + df_filtered['CASH_ADVANCE'].mean()) / 30.0
-        weekday_mult = np.array([0.85, 0.90, 0.95, 1.05, 1.25, 1.30, 0.70])
-        daily_vals = [
-            base_daily * weekday_mult[d.weekday()] * (0.88 + 0.24 * ((i * 7 + 3) % 11) / 10.0)
-            for i, d in enumerate(days)
-        ]
+        dates = pd.date_range(end="2026-12-10", periods=period_cfg["bars"], freq=period_cfg["freq"])
+        total_period_vol = (df_filtered['PURCHASES'].mean() + df_filtered['CASH_ADVANCE'].mean()) * period_cfg["spend_mult"]
+        base_bar = total_period_vol / period_cfg["bars"]
+
+        # Pola ritme yang berbeda antara harian, siklus, dan bulanan
+        weights = np.array([
+            0.84 + 0.34 * ((i * 5 + 2) % 9) / 8.0
+            for i in range(period_cfg["bars"])
+        ])
+        bar_vals = (base_bar * weights / weights.mean()).tolist()
 
         fig_trend = go.Figure()
         fig_trend.add_trace(go.Bar(
-            x=days.strftime("%b %d"),
-            y=daily_vals,
+            x=dates.strftime(period_cfg["fmt"]),
+            y=bar_vals,
             marker_color="#C9A24D",
             marker_line_width=0,
             hovertemplate="<b>%{x}</b><br>Volume: $%{y:,.2f}<extra></extra>"
@@ -823,7 +819,7 @@ with col_left:
             xaxis=dict(
                 showgrid=False,
                 tickfont=dict(color="#8C8578", size=11, family="JetBrains Mono"),
-                nticks=8,
+                nticks=min(period_cfg["bars"], 12),
                 linecolor="#26231D"
             ),
             yaxis=dict(
@@ -843,8 +839,8 @@ with col_left:
         st.markdown('<div class="obsidian-card" style="padding: 12px 14px;">', unsafe_allow_html=True)
         st.markdown(
             f'<div class="section-header" style="padding: 4px 6px 0 6px;">'
-            f'<span class="section-title">{T["daily_vol_title"]} &middot; <span class="mono-num">{period_filter}</span></span>'
-            f'<span class="section-meta">{T["mean_vol_30d"]}: {fmt_curr(sum(daily_vals))}</span>'
+            f'<span class="section-title">{T["vol_title"]} &middot; <span class="mono-num">{period_cfg["label"]}</span></span>'
+            f'<span class="section-meta">{T["period_total"]}: {fmt_curr(sum(bar_vals))}</span>'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -859,8 +855,8 @@ with col_left:
             sub_plot = sub.sample(min(len(sub), 450), random_state=42)
             seg_label = persona_map[c_id][lang]['name']
             fig_map.add_trace(go.Scatter(
-                x=sub_plot['PURCHASES'],
-                y=sub_plot['CASH_ADVANCE'],
+                x=sub_plot['PURCHASES'] * period_cfg["spend_mult"],
+                y=sub_plot['CASH_ADVANCE'] * period_cfg["spend_mult"],
                 mode='markers',
                 name=seg_label,
                 marker=dict(
@@ -891,7 +887,7 @@ with col_left:
                 font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans")
             ),
             xaxis=dict(
-                title=T["xaxis_purch"],
+                title=f'{T["xaxis_purch"]} [{period_filter}]',
                 title_font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans"),
                 showgrid=True,
                 gridcolor="#1F1D18",
@@ -900,7 +896,7 @@ with col_left:
                 tickfont=dict(color="#8C8578", size=10, family="JetBrains Mono")
             ),
             yaxis=dict(
-                title=T["yaxis_cash"],
+                title=f'{T["yaxis_cash"]} [{period_filter}]',
                 title_font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans"),
                 showgrid=True,
                 gridcolor="#1F1D18",
@@ -919,10 +915,10 @@ with col_left:
         st.markdown('</div>', unsafe_allow_html=True)
 
 with col_right:
-    cat_oneoff = df_filtered['ONEOFF_PURCHASES'].mean()
-    cat_install = df_filtered['INSTALLMENTS_PURCHASES'].mean()
-    cat_cash = df_filtered['CASH_ADVANCE'].mean()
-    cat_minpay = df_filtered['MINIMUM_PAYMENTS'].mean()
+    cat_oneoff = df_filtered['ONEOFF_PURCHASES'].mean() * period_cfg["spend_mult"]
+    cat_install = df_filtered['INSTALLMENTS_PURCHASES'].mean() * period_cfg["spend_mult"]
+    cat_cash = df_filtered['CASH_ADVANCE'].mean() * period_cfg["spend_mult"]
+    cat_minpay = df_filtered['MINIMUM_PAYMENTS'].mean() * period_cfg["spend_mult"]
     total_cat = max(cat_oneoff + cat_install + cat_cash + cat_minpay, 1.0)
 
     categories = [
@@ -952,7 +948,7 @@ with col_right:
 
     card_right_html = (
         f'<div class="obsidian-card" style="height: 100%;">'
-        f'<div class="section-header"><span class="section-title">{T["spend_breakdown"]}</span><span class="section-meta">{T["mean_per_acct"]}</span></div>'
+        f'<div class="section-header"><span class="section-title">{T["spend_breakdown"]} &middot; <span class="mono-num">{period_filter}</span></span><span class="section-meta">{T["mean_per_acct"]}</span></div>'
         f'{rows_html}'
         f'<div style="margin-top: 18px; padding-top: 6px;">'
         f'<div class="section-title" style="margin-bottom: 6px;">{T["seg_share"]}</div>'
@@ -1021,7 +1017,6 @@ with t_ledger:
         else:
             badge_html = f'<span class="badge-neutral">{seg}</span>'
 
-        # Format Account ID dengan bullet subtle seperti kartu kredit (•••• 1001)
         raw_id = str(r["CUST_ID"])
         masked_id = f'<span style="color:#8C8578;">&bull;&bull;&bull;&bull;</span> {raw_id[-4:]}' if len(raw_id) >= 4 else raw_id
 
