@@ -6,7 +6,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
 # ==============================================================================
-# 1. KONFIGURASI HALAMAN & SISTEM DESAIN (OBSIDIAN & BRUSHED GOLD)
+# 1. KONFIGURASI HALAMAN & SISTEM TIPOGRAFI (PLUS JAKARTA SANS + JETBRAINS MONO)
 # ==============================================================================
 st.set_page_config(
     page_title="Credit Card Portfolio & Risk Intelligence",
@@ -16,13 +16,13 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
+/* Global Canvas & Primary Interface Font */
 html, body, [class*="css"], .stApp {
     background-color: #0C0B09 !important;
     color: #F5F2EB !important;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-variant-numeric: tabular-nums !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 #MainMenu, footer, header { visibility: hidden; }
@@ -38,6 +38,43 @@ hr {
     margin: 1.25rem 0 !important;
 }
 
+/* Dedicated Monospace Numeric Class */
+.mono-num {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Currency Micro-Detail Styling ($ and .cents smaller & muted) */
+.curr-sym {
+    font-size: 0.72em;
+    font-weight: 500;
+    color: #8C8578;
+    margin-right: 2px;
+}
+.curr-dec {
+    font-size: 0.72em;
+    font-weight: 400;
+    color: #8C8578;
+}
+
+/* Page Title Hierarchy */
+.page-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #F5F2EB;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+.page-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #8C8578;
+    margin-top: 3px;
+}
+
+/* Flat Obsidian Card with 1px Hairline Border */
 .obsidian-card {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -49,6 +86,7 @@ hr {
     border-color: #4A3E24;
 }
 
+/* Advisory Action Banner */
 .advisory-box {
     background-color: #141310;
     border: 1px solid #4A3E24;
@@ -58,45 +96,53 @@ hr {
     margin-bottom: 16px;
 }
 .advisory-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: #C9A24D;
     margin-bottom: 4px;
 }
 .advisory-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 15px;
     font-weight: 600;
+    letter-spacing: -0.01em;
     color: #F5F2EB;
     margin-bottom: 6px;
 }
 .advisory-desc {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px;
     color: #8C8578;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
+/* KPI Typography Hierarchy */
 .kpi-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: #8C8578;
     margin-bottom: 8px;
 }
 .kpi-value {
-    font-size: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px;
     font-weight: 600;
+    letter-spacing: -0.03em;
     color: #F5F2EB;
     line-height: 1.15;
     font-variant-numeric: tabular-nums;
 }
 .kpi-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12px;
     color: #8C8578;
     margin-top: 8px;
-    font-variant-numeric: tabular-nums;
 }
 .gold-text {
     color: #C9A24D;
@@ -116,6 +162,7 @@ hr {
     border-radius: 2px;
 }
 
+/* Section Headers */
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -123,18 +170,20 @@ hr {
     margin-bottom: 14px;
 }
 .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: #8C8578;
 }
 .section-meta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12px;
     color: #8C8578;
-    font-variant-numeric: tabular-nums;
 }
 
+/* Mercury Horizontal Progress Bars */
 .mercury-row {
     margin-bottom: 14px;
 }
@@ -149,18 +198,23 @@ hr {
     margin-bottom: 6px;
 }
 .mercury-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     color: #F5F2EB;
     font-weight: 400;
 }
 .mercury-val {
+    font-family: 'JetBrains Mono', monospace;
     color: #F5F2EB;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
 }
 .mercury-pct {
+    font-family: 'JetBrains Mono', monospace;
     color: #8C8578;
-    font-size: 12px;
+    font-size: 11.5px;
     margin-left: 6px;
+    font-variant-numeric: tabular-nums;
 }
 .mercury-track {
     width: 100%;
@@ -175,6 +229,7 @@ hr {
     border-radius: 2px;
 }
 
+/* Clean Table */
 .table-wrapper {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -185,14 +240,14 @@ table.obsidian-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
-    font-variant-numeric: tabular-nums;
 }
 table.obsidian-table thead th {
+    font-family: 'Plus Jakarta Sans', sans-serif;
     text-align: left;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: #8C8578;
     padding: 12px 16px;
     border-bottom: 1px solid #26231D;
@@ -201,6 +256,11 @@ table.obsidian-table thead th {
 table.obsidian-table thead th.num,
 table.obsidian-table tbody td.num {
     text-align: right;
+}
+table.obsidian-table tbody td.num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
 }
 table.obsidian-table tbody tr {
     border-bottom: 1px solid #1F1D18;
@@ -217,11 +277,13 @@ table.obsidian-table tbody td {
     color: #F5F2EB;
 }
 
+/* Status & Persona Badges */
 .badge-gold {
     display: inline-block;
     padding: 2px 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     color: #C9A24D;
     background-color: #1C1912;
     border: 1px solid #4A3E24;
@@ -230,6 +292,7 @@ table.obsidian-table tbody td {
 .badge-neutral {
     display: inline-block;
     padding: 2px 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
     font-weight: 500;
     color: #8C8578;
@@ -240,20 +303,23 @@ table.obsidian-table tbody td {
 .badge-risk {
     display: inline-block;
     padding: 2px 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     color: #E07A5F;
     background-color: #211512;
     border: 1px solid #4D2A22;
     border-radius: 4px;
 }
 
+/* Streamlit Inputs & Buttons Overrides */
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
     background-color: #141310 !important;
     border: 1px solid #26231D !important;
     border-radius: 6px !important;
     color: #F5F2EB !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 13px !important;
 }
 div[data-baseweb="select"] > div:hover,
@@ -262,6 +328,8 @@ div[data-baseweb="input"] > div:hover {
 }
 input {
     color: #F5F2EB !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-variant-numeric: tabular-nums !important;
 }
 div[role="radiogroup"] {
     background-color: #141310;
@@ -281,7 +349,9 @@ div[role="radiogroup"] label[data-checked="true"] {
     border: 1px solid #4A3E24 !important;
 }
 div[role="radiogroup"] label p {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 12px !important;
+    font-weight: 500 !important;
     color: #F5F2EB !important;
 }
 div[role="radiogroup"] label > div:first-child {
@@ -293,8 +363,9 @@ div[role="radiogroup"] label > div:first-child {
     color: #C9A24D !important;
     border: 1px solid #4A3E24 !important;
     border-radius: 6px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 12px !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
     padding: 6px 14px !important;
     transition: background-color 0.15s ease;
 }
@@ -304,10 +375,11 @@ div[role="radiogroup"] label > div:first-child {
 }
 
 button[data-baseweb="tab"] {
-    font-size: 12px !important;
-    font-weight: 500 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
+    letter-spacing: 0.08em !important;
     color: #8C8578 !important;
     background-color: transparent !important;
     padding: 8px 14px !important;
@@ -322,13 +394,26 @@ div[data-baseweb="tab-border"] {
 </style>
 """, unsafe_allow_html=True)
 
+# Helper untuk memisahkan simbol mata uang ($), angka utama, dan angka desimal (.xx)
+def fmt_curr(value, highlight_gold=False):
+    formatted = f"{value:,.2f}"
+    whole, dec = formatted.split(".")
+    main_cls = "gold-text" if highlight_gold else ""
+    return (
+        f'<span class="mono-num">'
+        f'<span class="curr-sym">$</span>'
+        f'<span class="{main_cls}">{whole}</span>'
+        f'<span class="curr-dec">.{dec}</span>'
+        f'</span>'
+    )
+
 # ==============================================================================
 # 2. KAMUS DWIBAHASA (EN / ID)
 # ==============================================================================
 TEXT = {
     "EN": {
         "title": "Credit Card Usage &amp; Risk Intelligence",
-        "subtitle": "Behavioral Portfolio Telemetry &middot; 8,950 Active Cardholders",
+        "subtitle": "Behavioral Portfolio Telemetry &middot; <span class='mono-num'>8,950</span> Active Cardholders",
         "all_segments": "All Cardholders (Portfolio)",
         "rec_action_prefix": "RECOMMENDED ACTION",
         "accounts_label": "Accounts",
@@ -398,7 +483,7 @@ TEXT = {
     },
     "ID": {
         "title": "Intelijen Penggunaan &amp; Risiko Kartu Kredit",
-        "subtitle": "Telemetri Perilaku Portofolio &middot; 8.950 Pemegang Kartu Aktif",
+        "subtitle": "Telemetri Perilaku Portofolio &middot; <span class='mono-num'>8.950</span> Pemegang Kartu Aktif",
         "all_segments": "Semua Pemegang Kartu (Portofolio)",
         "rec_action_prefix": "REKOMENDASI TINDAKAN",
         "accounts_label": "Akun",
@@ -504,7 +589,6 @@ def build_production_model(df_in):
     remaining = set(summary.index)
     persona_map = {}
 
-    # 1. Cash Advance tertinggi -> Cash Advance Seekers
     c_cash = summary.loc[list(remaining), 'CASH_ADVANCE'].idxmax()
     persona_map[c_cash] = {
         "key": "cash_seekers",
@@ -523,7 +607,6 @@ def build_production_model(df_in):
     }
     remaining.remove(c_cash)
 
-    # 2. Purchases tertinggi -> Active Retail Spenders
     c_retail = summary.loc[list(remaining), 'PURCHASES'].idxmax()
     persona_map[c_retail] = {
         "key": "active_retail",
@@ -542,7 +625,6 @@ def build_production_model(df_in):
     }
     remaining.remove(c_retail)
 
-    # 3. Balance tertinggi dari sisa -> High-Limit Revolvers
     c_revolver = summary.loc[list(remaining), 'BALANCE'].idxmax()
     persona_map[c_revolver] = {
         "key": "high_revolvers",
@@ -561,7 +643,6 @@ def build_production_model(df_in):
     }
     remaining.remove(c_revolver)
 
-    # 4. Sisa terakhir -> Low-Activity / Dormant
     c_dormant = list(remaining)[0]
     persona_map[c_dormant] = {
         "key": "dormant",
@@ -599,7 +680,6 @@ with h_lang:
 
 T = TEXT[lang]
 
-# Tambahkan kolom terjemahan dinamis sesuai bahasa aktif
 df_view['Segment_Key'] = df_view['Cluster'].map(lambda c: persona_map[c]['key'])
 df_view['Segment_Name'] = df_view['Cluster'].map(lambda c: persona_map[c][lang]['name'])
 df_view['Decision_Status'] = df_view['Cluster'].map(lambda c: persona_map[c][lang]['decision'])
@@ -607,8 +687,8 @@ df_view['Decision_Status'] = df_view['Cluster'].map(lambda c: persona_map[c][lan
 with h_left:
     st.markdown(
         f'<div style="padding-top: 2px;">'
-        f'<div style="font-size: 18px; font-weight: 600; color: #F5F2EB; letter-spacing: -0.01em;">{T["title"]}</div>'
-        f'<div style="font-size: 12px; color: #8C8578; margin-top: 2px;">{T["subtitle"]}</div>'
+        f'<div class="page-title">{T["title"]}</div>'
+        f'<div class="page-subtitle">{T["subtitle"]}</div>'
         f'</div>',
         unsafe_allow_html=True
     )
@@ -633,7 +713,6 @@ with h_seg:
 
 st.markdown("<hr>", unsafe_allow_html=True)
 
-# Filter Data berdasarkan Segmen Terpilih
 if selected_segment != T["all_segments"]:
     df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
     active_c = df_filtered['Cluster'].iloc[0]
@@ -641,7 +720,7 @@ if selected_segment != T["all_segments"]:
     st.markdown(
         f'<div class="advisory-box">'
         f'<div class="advisory-tag">{info["tag"]} &middot; {T["rec_action_prefix"]}: {info["decision"]}</div>'
-        f'<div class="advisory-title">{info["name"]} ({len(df_filtered):,} {T["accounts_label"]} &middot; {len(df_filtered)/len(df_view)*100:.1f}% {T["of_portfolio"]})</div>'
+        f'<div class="advisory-title">{info["name"]} (<span class="mono-num">{len(df_filtered):,}</span> {T["accounts_label"]} &middot; <span class="mono-num">{len(df_filtered)/len(df_view)*100:.1f}%</span> {T["of_portfolio"]})</div>'
         f'<div class="advisory-desc">{info["action"]}</div>'
         f'</div>',
         unsafe_allow_html=True
@@ -652,7 +731,7 @@ else:
 period_scale = {"7D": 0.25, "30D": 1.0, "Cycle": 1.0, "YTD": 12.0}[period_filter]
 
 # ==============================================================================
-# 5. ROW 1 — 4 KPI CARDS (OBSIDIAN & BRUSHED GOLD)
+# 5. ROW 1 — 4 KPI CARDS (OBSIDIAN & BRUSHED GOLD + MICRO-DETAIL CURRENCY)
 # ==============================================================================
 avg_balance = df_filtered['BALANCE'].mean() * (0.3 if period_filter == "7D" else 1.0)
 avg_limit = df_filtered['CREDIT_LIMIT'].mean()
@@ -662,6 +741,8 @@ period_spend = df_filtered['PURCHASES'].mean() * period_scale
 full_pay_rate = df_filtered['PRC_FULL_PAYMENT'].mean() * 100
 
 util_status = T["util_high"] if util_pct > 65 else T["util_ok"]
+util_whole, util_dec = f"{util_pct:.1f}".split(".")
+fp_whole, fp_dec = f"{full_pay_rate:.1f}".split(".")
 
 k1, k2, k3, k4 = st.columns(4)
 
@@ -669,9 +750,9 @@ with k1:
     st.markdown(
         f'<div class="obsidian-card">'
         f'<div class="kpi-label">{T["kpi_util"]}</div>'
-        f'<div class="kpi-value">{util_pct:.1f}<span class="gold-text">%</span></div>'
+        f'<div class="kpi-value">{util_whole}<span class="curr-dec">.{util_dec}</span><span class="curr-sym gold-text" style="margin-left:2px;">%</span></div>'
         f'<div class="progress-track"><div class="progress-fill" style="width: {util_pct:.1f}%;"></div></div>'
-        f'<div class="kpi-sub">{util_status} ({len(df_filtered):,} {T["accts"]})</div>'
+        f'<div class="kpi-sub">{util_status} (<span class="mono-num">{len(df_filtered):,}</span> {T["accts"]})</div>'
         f'</div>',
         unsafe_allow_html=True
     )
@@ -680,8 +761,8 @@ with k2:
     st.markdown(
         f'<div class="obsidian-card">'
         f'<div class="kpi-label">{T["kpi_bal"]}</div>'
-        f'<div class="kpi-value">${avg_balance:,.2f}</div>'
-        f'<div class="kpi-sub">{T["period_spend"]}: <span class="gold-text">${period_spend:,.2f}</span> ({period_filter})</div>'
+        f'<div class="kpi-value">{fmt_curr(avg_balance)}</div>'
+        f'<div class="kpi-sub">{T["period_spend"]}: {fmt_curr(period_spend, highlight_gold=True)} (<span class="mono-num">{period_filter}</span>)</div>'
         f'</div>',
         unsafe_allow_html=True
     )
@@ -690,8 +771,8 @@ with k3:
     st.markdown(
         f'<div class="obsidian-card">'
         f'<div class="kpi-label">{T["kpi_avail"]}</div>'
-        f'<div class="kpi-value">${avail_credit:,.2f}</div>'
-        f'<div class="kpi-sub">{T["mean_limit"]}: ${avg_limit:,.2f}</div>'
+        f'<div class="kpi-value">{fmt_curr(avail_credit)}</div>'
+        f'<div class="kpi-sub">{T["mean_limit"]}: {fmt_curr(avg_limit)}</div>'
         f'</div>',
         unsafe_allow_html=True
     )
@@ -700,8 +781,8 @@ with k4:
     st.markdown(
         f'<div class="obsidian-card">'
         f'<div class="kpi-label">{T["kpi_fullpay"]}</div>'
-        f'<div class="kpi-value">{full_pay_rate:.1f}%</div>'
-        f'<div class="kpi-sub">{T["next_cutoff"]}: <span style="color:#F5F2EB;">Dec 28, 2026</span></div>'
+        f'<div class="kpi-value">{fp_whole}<span class="curr-dec">.{fp_dec}</span><span class="curr-sym" style="margin-left:2px;">%</span></div>'
+        f'<div class="kpi-sub">{T["next_cutoff"]}: <span class="mono-num" style="color:#F5F2EB;">Dec 28, 2026</span></div>'
         f'</div>',
         unsafe_allow_html=True
     )
@@ -741,7 +822,7 @@ with col_left:
             bargap=0.35,
             xaxis=dict(
                 showgrid=False,
-                tickfont=dict(color="#8C8578", size=11, family="Inter"),
+                tickfont=dict(color="#8C8578", size=11, family="JetBrains Mono"),
                 nticks=8,
                 linecolor="#26231D"
             ),
@@ -751,19 +832,19 @@ with col_left:
                 gridwidth=1,
                 zeroline=False,
                 tickprefix="$",
-                tickfont=dict(color="#8C8578", size=11, family="Inter")
+                tickfont=dict(color="#8C8578", size=11, family="JetBrains Mono")
             ),
             hoverlabel=dict(
                 bgcolor="#141310",
                 bordercolor="#4A3E24",
-                font=dict(color="#F5F2EB", family="Inter", size=12)
+                font=dict(color="#F5F2EB", family="JetBrains Mono", size=12)
             )
         )
         st.markdown('<div class="obsidian-card" style="padding: 12px 14px;">', unsafe_allow_html=True)
         st.markdown(
             f'<div class="section-header" style="padding: 4px 6px 0 6px;">'
-            f'<span class="section-title">{T["daily_vol_title"]} &middot; {period_filter}</span>'
-            f'<span class="section-meta">{T["mean_vol_30d"]}: <strong style="color:#F5F2EB;">${sum(daily_vals):,.2f}</strong></span>'
+            f'<span class="section-title">{T["daily_vol_title"]} &middot; <span class="mono-num">{period_filter}</span></span>'
+            f'<span class="section-meta">{T["mean_vol_30d"]}: {fmt_curr(sum(daily_vals))}</span>'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -807,30 +888,30 @@ with col_left:
                 y=1.02,
                 xanchor="right",
                 x=1,
-                font=dict(color="#8C8578", size=11)
+                font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans")
             ),
             xaxis=dict(
                 title=T["xaxis_purch"],
-                title_font=dict(color="#8C8578", size=11),
+                title_font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans"),
                 showgrid=True,
                 gridcolor="#1F1D18",
                 zerolinecolor="#26231D",
                 tickprefix="$",
-                tickfont=dict(color="#8C8578", size=10)
+                tickfont=dict(color="#8C8578", size=10, family="JetBrains Mono")
             ),
             yaxis=dict(
                 title=T["yaxis_cash"],
-                title_font=dict(color="#8C8578", size=11),
+                title_font=dict(color="#8C8578", size=11, family="Plus Jakarta Sans"),
                 showgrid=True,
                 gridcolor="#1F1D18",
                 zerolinecolor="#26231D",
                 tickprefix="$",
-                tickfont=dict(color="#8C8578", size=10)
+                tickfont=dict(color="#8C8578", size=10, family="JetBrains Mono")
             ),
             hoverlabel=dict(
                 bgcolor="#141310",
                 bordercolor="#4A3E24",
-                font=dict(color="#F5F2EB", family="Inter", size=12)
+                font=dict(color="#F5F2EB", family="JetBrains Mono", size=12)
             )
         )
         st.markdown('<div class="obsidian-card" style="padding: 12px 14px;">', unsafe_allow_html=True)
@@ -854,7 +935,7 @@ with col_right:
     rows_html = "".join([
         f'<div class="mercury-row">'
         f'<div class="mercury-top"><span class="mercury-name">{name}</span>'
-        f'<span><span class="mercury-val">${val:,.2f}</span><span class="mercury-pct">{pct:.1f}%</span></span></div>'
+        f'<span><span class="mercury-val">{fmt_curr(val)}</span><span class="mercury-pct">{pct:.1f}%</span></span></div>'
         f'<div class="mercury-track"><div class="mercury-fill" style="width: {pct:.1f}%;"></div></div>'
         f'</div>'
         for name, val, pct in categories
@@ -863,7 +944,7 @@ with col_right:
     seg_summary_html = "".join([
         f'<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-top:1px solid #1F1D18;">'
         f'<span style="color:#8C8578;">{persona_map[c_id][lang]["name"]}</span>'
-        f'<span style="color:#F5F2EB; font-variant-numeric:tabular-nums;">{int((df_view["Cluster"] == c_id).sum()):,} '
+        f'<span class="mono-num" style="color:#F5F2EB;">{int((df_view["Cluster"] == c_id).sum()):,} '
         f'<span style="color:#8C8578;">({(df_view["Cluster"] == c_id).mean()*100:.1f}%)</span></span>'
         f'</div>'
         for c_id in ordered_c_ids
@@ -883,7 +964,7 @@ with col_right:
 st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
 # ==============================================================================
-# 7. ROW 3 — OPERATIONAL WORKSPACE TABS (BILINGUAL)
+# 7. ROW 3 — OPERATIONAL WORKSPACE TABS (BILINGUAL + TABULAR MONO NUMBERS)
 # ==============================================================================
 t_ledger, t_strategy, t_screen = st.tabs([
     T["tab_dir"],
@@ -940,16 +1021,20 @@ with t_ledger:
         else:
             badge_html = f'<span class="badge-neutral">{seg}</span>'
 
+        # Format Account ID dengan bullet subtle seperti kartu kredit (•••• 1001)
+        raw_id = str(r["CUST_ID"])
+        masked_id = f'<span style="color:#8C8578;">&bull;&bull;&bull;&bull;</span> {raw_id[-4:]}' if len(raw_id) >= 4 else raw_id
+
         tbody_rows += (
             f'<tr>'
-            f'<td style="font-weight:500;">{r["CUST_ID"]}</td>'
+            f'<td class="mono-num" style="font-weight:500;">{masked_id} <span style="color:#8C8578; font-size:11px;">({raw_id})</span></td>'
             f'<td>{badge_html}</td>'
             f'<td style="color:#8C8578; font-size:12px;">{r["Decision_Status"]}</td>'
-            f'<td class="num">${r["CREDIT_LIMIT"]:,.2f}</td>'
-            f'<td class="num">${r["BALANCE"]:,.2f}</td>'
-            f'<td class="num">{util_row:.1f}%</td>'
-            f'<td class="num">${r["CASH_ADVANCE"]:,.2f}</td>'
-            f'<td class="num" style="color:#C9A24D; font-weight:500;">${r["PURCHASES"]:,.2f}</td>'
+            f'<td class="num">{fmt_curr(r["CREDIT_LIMIT"])}</td>'
+            f'<td class="num">{fmt_curr(r["BALANCE"])}</td>'
+            f'<td class="num">{util_row:.1f}<span class="curr-dec">%</span></td>'
+            f'<td class="num">{fmt_curr(r["CASH_ADVANCE"])}</td>'
+            f'<td class="num" style="font-weight:500;">{fmt_curr(r["PURCHASES"], highlight_gold=True)}</td>'
             f'</tr>'
         )
 
@@ -981,11 +1066,11 @@ with t_strategy:
             f'<td><span class="{badge_cls}">{seg}</span></td>'
             f'<td style="color:#F5F2EB; font-size:12px;">{dec}</td>'
             f'<td class="num">{int(prof_counts[c_id]):,}</td>'
-            f'<td class="num">${row["CREDIT_LIMIT"]:,.2f}</td>'
-            f'<td class="num">${row["BALANCE"]:,.2f}</td>'
-            f'<td class="num">${row["PURCHASES"]:,.2f}</td>'
-            f'<td class="num">${row["CASH_ADVANCE"]:,.2f}</td>'
-            f'<td class="num">{row["PRC_FULL_PAYMENT"]*100:.1f}%</td>'
+            f'<td class="num">{fmt_curr(row["CREDIT_LIMIT"])}</td>'
+            f'<td class="num">{fmt_curr(row["BALANCE"])}</td>'
+            f'<td class="num">{fmt_curr(row["PURCHASES"])}</td>'
+            f'<td class="num">{fmt_curr(row["CASH_ADVANCE"])}</td>'
+            f'<td class="num">{row["PRC_FULL_PAYMENT"]*100:.1f}<span class="curr-dec">%</span></td>'
             f'</tr>'
         )
 
@@ -1049,11 +1134,11 @@ with t_screen:
             f'<div class="advisory-box" style="height: 100%; margin-bottom:0;">'
             f'<div class="advisory-tag">{T["screen_res_tag"]} &middot; {pred_info["tag"]}</div>'
             f'<div class="advisory-title">{pred_info["name"]}</div>'
-            f'<div style="font-size:13px; color:#C9A24D; font-weight:500; margin-bottom:8px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
+            f'<div style="font-size:13px; color:#C9A24D; font-weight:600; margin-bottom:8px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
             f'<div class="advisory-desc" style="margin-bottom:12px;">{pred_info["action"]}</div>'
             f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#8C8578; display:flex; justify-content:space-between;">'
-            f'<span>{T["sim_util"]}: <strong style="color:#F5F2EB;">{util_sim:.1f}%</strong></span>'
-            f'<span>{T["tot_purch"]}: <strong style="color:#F5F2EB;">${(in_oneoff+in_install):,.2f}</strong></span>'
+            f'<span>{T["sim_util"]}: <strong class="mono-num" style="color:#F5F2EB;">{util_sim:.1f}%</strong></span>'
+            f'<span>{T["tot_purch"]}: {fmt_curr(in_oneoff + in_install)}</span>'
             f'</div>'
             f'</div>',
             unsafe_allow_html=True
