@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
@@ -1183,7 +1183,7 @@ with t_screen:
             "install": 900.0,
             "cash": 0.0,
             "fullpay": 75,
-            "timestamp": datetime.now().strftime("%H:%M:%S")
+            "timestamp": datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
         }
 
     scr_left, scr_right = st.columns([1.35, 1])
@@ -1220,7 +1220,7 @@ with t_screen:
                     "install": f_install,
                     "cash": f_cash,
                     "fullpay": f_fullpay,
-                    "timestamp": datetime.now().strftime("%H:%M:%S")
+                    "timestamp": datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
                 }
 
     st_data = st.session_state.screen_state
