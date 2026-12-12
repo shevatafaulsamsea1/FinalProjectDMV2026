@@ -356,6 +356,12 @@ table.obsidian-table tbody td {
 }
 
 /* Form Container Styling */
+div[data-testid="stPlotlyChart"] {
+    background-color: #141310 !important;
+    border: 1px solid #26231D !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+}
 div[data-testid="stForm"] {
     background-color: #141310 !important;
     border: 1px solid #26231D !important;
@@ -980,7 +986,6 @@ with col_left:
                 font=dict(color="#F5F2EB", family="JetBrains Mono", size=12)
             )
         )
-        st.markdown('<div class="obsidian-card" style="padding: 12px 14px;">', unsafe_allow_html=True)
         st.markdown(
             f'<div class="section-header" style="padding: 4px 6px 0 6px;">'
             f'<span class="section-title">{T["vol_title"]} &middot; <span class="mono-num">{period_cfg["label"]}</span></span>'
@@ -989,7 +994,6 @@ with col_left:
             unsafe_allow_html=True
         )
         st.plotly_chart(fig_trend, use_container_width=True, config={"displayModeBar": False})
-        st.markdown('</div>', unsafe_allow_html=True)
 
     with chart_tab2:
         seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
@@ -1054,9 +1058,7 @@ with col_left:
                 font=dict(color="#F5F2EB", family="JetBrains Mono", size=12)
             )
         )
-        st.markdown('<div class="obsidian-card" style="padding: 12px 14px;">', unsafe_allow_html=True)
         st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
-        st.markdown('</div>', unsafe_allow_html=True)
 
 with col_right:
     cat_oneoff = df_filtered['ONEOFF_PURCHASES'].mean() * period_cfg["spend_mult"]
