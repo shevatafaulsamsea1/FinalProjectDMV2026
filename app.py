@@ -499,14 +499,31 @@ SHORT_LEGEND = {
 # ==============================================================================
 # 3. LOAD DATA, MODEL TERSTANDARDISASI (PCA + K-MEANS) & PEMETAAN PERSONA
 # ==============================================================================
-@st.cache_data
-def load_data():
-    for fname in ["CC_GENERAL_CLEAN_CLUSTERED.xlsx", "CC_GENERAL_Clean_Clustered.xlsx"]:
-        if os.path.exists(fname):
-            return pd.read_excel(fname)
-    raise FileNotFoundError("File Excel CC_GENERAL_Clean_Clustered.xlsx tidak ditemukan di direktori repo.")
+DATA_CANDIDATES = [
+    "CC GENERAL.csv",
+    "CC_GENERAL.csv",
+    "CC GENERAL.xlsx",
+    "CC_GENERAL.xlsx",
+    "CC_GENERAL_CLEAN_CLUSTERED.xlsx",
+    "CC_GENERAL_Clean_Clustered.xlsx"
+]
 
-df = load_data()
+def _file_signature():
+    for fname in DATA_CANDIDATES:
+        if os.path.exists(fname):
+            return f"{fname}:{os.path.getmtime(fname)}:{os.path.getsize(fname)}"
+    return "missing"
+
+@st.cache_data
+def load_data(_sig: str):
+    for fname in DATA_CANDIDATES:
+        if os.path.exists(fname):
+            if fname.lower().endswith(".csv"):
+                return pd.read_csv(fname)
+            return pd.read_excel(fname)
+    raise FileNotFoundError("File dataset CC GENERAL tidak ditemukan di direktori repo.")
+
+df = load_data(_file_signature())
 
 NON_FEATURE_COLS = [
     'CUST_ID', 'Cluster_KMeans', 'Cluster_Agglomerative',
@@ -515,10 +532,13 @@ NON_FEATURE_COLS = [
 feature_cols = [c for c in df.columns if c not in NON_FEATURE_COLS]
 
 @st.cache_resource
-def build_production_model(df_in):
-    raw_missing = int(df_in[feature_cols].isna().sum().sum())
+def build_production_model(df_in: pd.DataFrame, _sig: str):
     df_proc = df_in[feature_cols].copy()
-    skew_before = df_proc.skew()
+    raw_missing = int(df_proc.isna().sum().sum())
+    na_per_col = df_proc.isna().sum()
+    na_detail = ", ".join([f"{col}: {int(cnt)}" for col, cnt in na_per_col[na_per_col > 0].items()])
+
+    skew_before = df_proc.skew(numeric_only=True)
     skewed_cols = skew_before[skew_before > 1].index.tolist()
     for col in skewed_cols:
         df_proc[col] = np.log1p(df_proc[col].clip(lower=0))
@@ -602,13 +622,15 @@ def build_production_model(df_in):
         "cum_var": np.cumsum(pca_full.explained_variance_ratio_).tolist(),
         "n_pca": int(pca.n_components_),
         "raw_missing": raw_missing,
+        "na_detail": na_detail,
         "n_skewed": len(skewed_cols),
         "skew_map": skew_before.to_dict()
     }
 
     return df_labeled, skewed_cols, scaler, imputer, pca, model, persona_map, eval_metrics
 
-df_view, skewed_cols, scaler, imputer, pca, model, persona_map, eval_metrics = build_production_model(df)
+sig = _file_signature()
+df_view, skewed_cols, scaler, imputer, pca, model, persona_map, eval_metrics = build_production_model(df, sig)
 df_view['Segment_Key'] = df_view['Cluster'].map(lambda c: persona_map[c]['key'])
 df_view['Segment_Name'] = df_view['Cluster'].map(lambda c: persona_map[c]['name'])
 df_view['Decision_Status'] = df_view['Cluster'].map(lambda c: persona_map[c]['decision'])
@@ -1315,7 +1337,7 @@ with main_tab2:
 
         df_table = df_filtered_tab2.copy()
         if search_id.strip():
-            df_table = df_table[df_table['CUST_ID'].str.contains(search_id.strip(), case=False, na=False)]
+            df_table = df_table[df_table['CUST_ID'].astype(str).str.contains(search_id.strip(), case=False, na=False)]
         if risk_idx == 1:
             df_table = df_table[df_table['Segment_Key'] == "cash_seekers"]
         elif risk_idx == 2:
@@ -1496,11 +1518,12 @@ with main_tab3:
             unsafe_allow_html=True
         )
     with e2:
+        na_sub = eval_metrics["na_detail"] if eval_metrics["na_detail"] else "Diimputasi dengan KNNImputer (k=5)"
         st.markdown(
             f'<div class="obsidian-card">'
             f'<div class="kpi-label">MISSING VALUE AWAL</div>'
             f'<div class="kpi-value"><span class="mono-num">{eval_metrics["raw_missing"]:,}</span></div>'
-            f'<div class="kpi-sub">Diimputasi dengan <span class="mono-num" style="color:#C9A24D;">KNNImputer (k=5)</span></div>'
+            f'<div class="kpi-sub">{na_sub} &middot; <span class="mono-num" style="color:#C9A24D;">KNNImputer (k=5)</span></div>'
             f'</div>',
             unsafe_allow_html=True
         )
