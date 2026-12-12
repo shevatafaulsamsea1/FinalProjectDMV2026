@@ -1,5 +1,7 @@
 import os
+import json
 import streamlit as st
+import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
@@ -40,7 +42,7 @@ html, body, [class*="css"], .stApp {
 
 #MainMenu, footer, header { visibility: hidden; }
 .block-container {
-    padding-top: 1.5rem !important;
+    padding-top: 1.25rem !important;
     padding-bottom: 3.5rem !important;
     max-width: 1360px !important;
 }
@@ -65,181 +67,9 @@ html, body, [class*="css"], .stApp {
     color: #C9A24D;
 }
 
-/* Top Navbar ala Landing Page */
-.lp-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 18px;
-    background-color: #141310;
-    border: 1px solid #26231D;
-    border-radius: 999px;
-    margin-bottom: 22px;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-.lp-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #F5F2EB;
-}
-.lp-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: #C9A24D;
-    box-shadow: 0 0 10px rgba(201, 162, 77, 0.7);
-}
-.lp-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 12px;
-    font-weight: 500;
-}
-.lp-links a {
-    color: #9E978B;
-    text-decoration: none;
-    transition: color 0.15s ease;
-}
-.lp-links a:hover {
-    color: #C9A24D;
-}
-.lp-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: #C9A24D;
-    background-color: #1C1912;
-    border: 1px solid #4A3E24;
-    padding: 4px 12px;
-    border-radius: 999px;
-}
-
-/* Hero Landing Section */
-.hero-box {
-    background: radial-gradient(circle at 82% 25%, rgba(201, 162, 77, 0.14), rgba(20, 19, 16, 0.92) 55%), #141310;
-    border: 1px solid #26231D;
-    border-radius: 14px;
-    padding: 32px 34px;
-    margin-bottom: 24px;
-}
-.hero-kicker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #C9A24D;
-    margin-bottom: 10px;
-}
-.hero-title {
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
-    color: #F5F2EB;
-    margin-bottom: 12px;
-}
-.hero-title span {
-    color: #C9A24D;
-}
-.hero-desc {
-    font-size: 14px;
-    color: #9E978B;
-    line-height: 1.65;
-    max-width: 560px;
-    margin-bottom: 20px;
-}
-.hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-.hero-btn-primary {
-    display: inline-block;
-    background-color: #C9A24D;
-    color: #0C0B09 !important;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-}
-.hero-btn-secondary {
-    display: inline-block;
-    background-color: #1C1912;
-    color: #F5F2EB !important;
-    border: 1px solid #3A3224;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 10px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-}
-.hero-btn-secondary:hover {
-    border-color: #C9A24D;
-}
-.hero-foot {
-    margin-top: 22px;
-    padding-top: 14px;
-    border-top: 1px solid #221F19;
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    color: #8C8578;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-/* Kartu Kredit Utama di Hero */
-.hero-cc {
-    border-radius: 16px;
-    padding: 22px 24px;
-    background: linear-gradient(135deg, #2B2314 0%, #14120E 48%, #241D11 100%);
-    border: 1px solid #6B572B;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    min-height: 224px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.hero-cc-chip {
-    width: 38px;
-    height: 28px;
-    border-radius: 6px;
-    border: 1px solid rgba(201, 162, 77, 0.7);
-    background: linear-gradient(135deg, rgba(201, 162, 77, 0.35), rgba(201, 162, 77, 0.08));
-}
-.hero-cc-pan {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 16px;
-    letter-spacing: 0.18em;
-    color: #F5F2EB;
-    margin: 18px 0 6px 0;
-    font-variant-numeric: tabular-nums;
-}
-.hero-cc-holder {
-    font-size: 14px;
-    font-weight: 600;
-    color: #C9A24D;
-    letter-spacing: 0.04em;
-}
-.hero-cc-stats {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid rgba(245, 242, 235, 0.12);
-    padding-top: 12px;
-    margin-top: 14px;
-}
-
 /* Section Divider Landing */
 .lp-sec-head {
-    margin: 26px 0 14px 0;
+    margin: 22px 0 14px 0;
     padding-bottom: 8px;
     border-bottom: 1px solid #26231D;
     display: flex;
@@ -262,7 +92,12 @@ html, body, [class*="css"], .stApp {
     color: #F5F2EB;
 }
 
-/* Kartu Kredit Segmen (4 Kolom) */
+/* Kartu Kredit Segmen (4 Kolom dengan Hover Lift & Shimmer) */
+@keyframes floatSubtle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
 .cc-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -270,6 +105,8 @@ html, body, [class*="css"], .stApp {
     margin-bottom: 18px;
 }
 .cc-card {
+    position: relative;
+    overflow: hidden;
     border-radius: 12px;
     padding: 16px 18px;
     background: linear-gradient(135deg, #1B1812 0%, #11100D 58%, #1F190E 100%);
@@ -278,15 +115,33 @@ html, body, [class*="css"], .stApp {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.cc-card::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 77, 0.14), transparent);
+    transform: rotate(24deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
 }
 .cc-card:hover {
-    border-color: #6B572B;
-    transform: translateY(-2px);
+    border-color: #C9A24D;
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+.cc-card:hover::after {
+    left: 135%;
 }
 .cc-card-active {
-    background: linear-gradient(135deg, #262014 0%, #15130E 55%, #2B2212 100%);
+    background: linear-gradient(135deg, #282114 0%, #15130E 55%, #2D2312 100%);
     border: 1.5px solid #C9A24D;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 162, 77, 0.25);
+    animation: floatSubtle 4.2s ease-in-out infinite;
 }
 .cc-top {
     display: flex;
@@ -340,6 +195,11 @@ html, body, [class*="css"], .stApp {
     border: 1px solid #26231D;
     border-radius: 8px;
     padding: 18px 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.obsidian-card:hover {
+    border-color: #4A3E24;
+    transform: translateY(-2px);
 }
 .advisory-box {
     background-color: #141310;
@@ -543,6 +403,11 @@ table.obsidian-table tbody td {
     border: 1px solid #26231D;
     border-radius: 8px;
     padding: 14px 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.analysis-step:hover {
+    border-color: #4A3E24;
+    transform: translateY(-2px);
 }
 .analysis-step-num {
     font-family: 'JetBrains Mono', monospace;
@@ -646,18 +511,6 @@ def fmt_curr(value, highlight_gold=False):
 # 2. KAMUS TEKS BAHASA INDONESIA
 # ==============================================================================
 T = {
-    "brand": "CARD ATLAS · 6M",
-    "nav_cards": "Kartu & KPI",
-    "nav_telemetry": "Telemetri",
-    "nav_screening": "Skrining",
-    "nav_methods": "Analisis PCA & K-Means",
-    "hero_kicker": "TELEMETRI RISIKO & SEGMENTASI KARTU KREDIT",
-    "hero_title": "Baca Pola Kartu Kredit. <span>Kelola Risiko Lebih Tajam.</span>",
-    "hero_desc": "Halaman eksplorasi interaktif berbasis 8.950 nasabah kartu kredit aktif (jendela 6 bulan) menggunakan transformasi log1p, standardisasi Z-Score, KNNImputer, reduksi dimensi PCA, dan klasterisasi K-Means.",
-    "hero_cta_main": "Jelajahi Kartu & KPI ↓",
-    "hero_cta_sec": "Lihat Metodologi PCA",
-    "hero_foot_l": "8.950 Akun Aktif · 4 Persona Perilaku",
-    "hero_foot_r": "Gulir ke bawah untuk telemetri, direktori, skrining & analisis statistik",
     "sec1_kicker": "01 · PORTOFOLIO & KARTU SEGMEN",
     "sec1_title": "Kartu Segmen Nasabah & Ringkasan KPI",
     "sec2_kicker": "02 · POLA TRANSAKSI & OPERASIONAL",
@@ -873,67 +726,505 @@ if "active_segment" not in st.session_state:
     st.session_state.active_segment = T["all_segments"]
 
 # ==============================================================================
-# 4. NAVBAR & HERO LANDING SECTION (KARTU KREDIT UNGGULAN)
+# 4. INTERACTIVE MOTION HERO LANDING (3D TILT + CLICK TO FLIP + MOTION TOGGLE)
 # ==============================================================================
-st.markdown(
-    f'<div class="lp-nav">'
-    f'<div class="lp-brand"><span class="lp-dot"></span>{T["brand"]}</div>'
-    f'<div class="lp-links">'
-    f'<a href="#kartu-kpi">{T["nav_cards"]}</a>'
-    f'<a href="#telemetri-operasional">{T["nav_telemetry"]}</a>'
-    f'<a href="#telemetri-operasional">{T["nav_screening"]}</a>'
-    f'<a href="#analisis-metodologi">{T["nav_methods"]}</a>'
-    f'</div>'
-    f'<div class="lp-pill">8.950 AKUN · K=4</div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
+cards_payload = []
+for idx, c_id in enumerate(ordered_c_ids):
+    sub_c = df_view[df_view['Cluster'] == c_id]
+    c_lim = float(sub_c['CREDIT_LIMIT'].mean())
+    c_bal = float(sub_c['BALANCE'].mean())
+    c_util = min((c_bal / c_lim) * 100, 100.0) if c_lim > 0 else 0.0
+    cards_payload.append({
+        "name": persona_map[c_id]['name'],
+        "tag": persona_map[c_id]['tag'],
+        "decision": persona_map[c_id]['decision'],
+        "limit": f"${c_lim:,.0f}",
+        "balance": f"${c_bal:,.0f}",
+        "util": f"{c_util:.1f}%",
+        "share": f"{len(sub_c)/len(df_view)*100:.1f}%",
+        "pan": f"•••• •••• •••• {4001 + idx}",
+        "cvv": f"{810 + idx * 17}"
+    })
 
-hero_l, hero_r = st.columns([1.35, 1])
+hero_html = f"""
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: transparent;
+    color: #F5F2EB;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow: hidden;
+  }}
 
-with hero_l:
-    st.markdown(
-        f'<div class="hero-box">'
-        f'<div class="hero-kicker">{T["hero_kicker"]}</div>'
-        f'<div class="hero-title">{T["hero_title"]}</div>'
-        f'<div class="hero-desc">{T["hero_desc"]}</div>'
-        f'<div class="hero-actions">'
-        f'<a class="hero-btn-primary" href="#kartu-kpi">{T["hero_cta_main"]}</a>'
-        f'<a class="hero-btn-secondary" href="#analisis-metodologi">{T["hero_cta_sec"]}</a>'
-        f'</div>'
-        f'<div class="hero-foot">'
-        f'<span>{T["hero_foot_l"]}</span>'
-        f'<span>{T["hero_foot_r"]}</span>'
-        f'</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
+  /* Navbar pill */
+  .nav {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 18px;
+    background: #141310;
+    border: 1px solid #26231D;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }}
+  .brand {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }}
+  .dot {{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #C9A24D;
+    box-shadow: 0 0 10px rgba(201, 162, 77, 0.8);
+  }}
+  .nav-mid {{
+    display: flex;
+    gap: 22px;
+    font-size: 12px;
+    color: #9E978B;
+  }}
+  .nav-mid span {{
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }}
+  .nav-mid span:hover {{
+    color: #C9A24D;
+  }}
+  .motion-btn {{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #1C1912;
+    border: 1px solid #4A3E24;
+    color: #C9A24D;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }}
+  .motion-btn:hover {{
+    background: #2A2418;
+    color: #F5F2EB;
+  }}
+  .pulse {{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #C9A24D;
+    animation: pulseAnim 1.6s infinite;
+  }}
+  .paused .pulse {{
+    animation: none;
+    opacity: 0.4;
+  }}
+  @keyframes pulseAnim {{
+    0%, 100% {{ transform: scale(1); opacity: 1; }}
+    50% {{ transform: scale(1.45); opacity: 0.45; }}
+  }}
 
-with hero_r:
-    port_lim = df_view['CREDIT_LIMIT'].mean()
-    port_bal = df_view['BALANCE'].mean()
-    port_util = min((port_bal / port_lim) * 100, 100.0) if port_lim > 0 else 0.0
-    st.markdown(
-        f'<div class="hero-cc">'
-        f'<div style="display:flex; justify-content:space-between; align-items:center;">'
-        f'<div style="display:flex; align-items:center; gap:10px;">'
-        f'<div class="hero-cc-chip"></div>'
-        f'<span class="badge-gold">PORTOFOLIO UTAMA</span>'
-        f'</div>'
-        f'<span class="mono-num" style="font-size:11px; color:#9E978B;">6M TELEMETRY</span>'
-        f'</div>'
-        f'<div>'
-        f'<div class="hero-cc-pan">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 8950</div>'
-        f'<div class="hero-cc-holder">SEMUA PEMEGANG KARTU AKTIF</div>'
-        f'</div>'
-        f'<div class="hero-cc-stats">'
-        f'<div><div class="cc-meta-lbl">LIMIT RATA-RATA</div><div class="cc-meta-val" style="color:#C9A24D;">${port_lim:,.0f}</div></div>'
-        f'<div><div class="cc-meta-lbl">SALDO RATA-RATA</div><div class="cc-meta-val">${port_bal:,.0f}</div></div>'
-        f'<div style="text-align:right;"><div class="cc-meta-lbl">UTILISASI</div><div class="cc-meta-val">{port_util:.1f}%</div></div>'
-        f'</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
+  /* Hero Stage */
+  .hero {{
+    position: relative;
+    border-radius: 16px;
+    padding: 34px 36px;
+    background:
+      radial-gradient(circle at 78% 35%, rgba(201, 162, 77, 0.16), transparent 52%),
+      radial-gradient(circle at 18% 85%, rgba(201, 162, 77, 0.08), transparent 45%),
+      #141310;
+    border: 1px solid #26231D;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }}
+  .kicker {{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #C9A24D;
+    margin-bottom: 10px;
+  }}
+  h1 {{
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }}
+  h1 span {{
+    color: #C9A24D;
+  }}
+  .sub {{
+    font-size: 13.5px;
+    color: #9E978B;
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: 20px;
+  }}
+  .cta-row {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }}
+  .btn-gold {{
+    background: #C9A24D;
+    color: #0C0B09;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }}
+  .btn-gold:hover {{
+    transform: translateY(-2px);
+  }}
+  .btn-ghost {{
+    background: #1C1912;
+    color: #F5F2EB;
+    border: 1px solid #3A3224;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }}
+  .btn-ghost:hover {{
+    border-color: #C9A24D;
+  }}
+  .hero-foot {{
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid #221F19;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #8C8578;
+  }}
+
+  /* Right Stage: Floating 3D Flip Card + Orbiting Tag */
+  .stage {{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+    min-height: 290px;
+  }}
+  @keyframes floatCard {{
+    0%, 100% {{ transform: translateY(0px) rotate(-1.5deg); }}
+    50% {{ transform: translateY(-10px) rotate(1.2deg); }}
+  }}
+  @keyframes floatBadge {{
+    0%, 100% {{ transform: translateY(0px) rotate(3deg); }}
+    50% {{ transform: translateY(-6px) rotate(-2deg); }}
+  }}
+  .float-wrap {{
+    animation: floatCard 4.6s ease-in-out infinite;
+  }}
+  .paused .float-wrap,
+  .paused .orbit-tag {{
+    animation: none !important;
+  }}
+  .orbit-tag {{
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    background: #1C1912;
+    border: 1px solid #4A3E24;
+    color: #C9A24D;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    animation: floatBadge 3.8s ease-in-out infinite;
+    z-index: 5;
+  }}
+  .orbit-bottom {{
+    position: absolute;
+    bottom: 8px;
+    left: 14px;
+    background: #141310;
+    border: 1px solid #2A251C;
+    color: #9E978B;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    z-index: 5;
+  }}
+
+  .card-3d {{
+    width: 370px;
+    height: 226px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }}
+  .card-3d.flipped {{
+    transform: rotateY(180deg) !important;
+  }}
+  .face {{
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 20px 22px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #6B572B;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+  }}
+  .front {{
+    background: linear-gradient(135deg, #2D2414 0%, #14120E 52%, #261E11 100%);
+  }}
+  .back {{
+    background: linear-gradient(135deg, #181510 0%, #0F0E0B 100%);
+    transform: rotateY(180deg);
+  }}
+  .glare {{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(201, 162, 77, 0.24), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }}
+  .chip {{
+    width: 36px;
+    height: 26px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 162, 77, 0.7);
+    background: linear-gradient(135deg, rgba(201, 162, 77, 0.36), rgba(201, 162, 77, 0.08));
+  }}
+  .tag-pill {{
+    font-size: 10px;
+    font-weight: 700;
+    color: #C9A24D;
+    background: rgba(28, 25, 18, 0.9);
+    border: 1px solid #4A3E24;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+  }}
+  .pan {{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15.5px;
+    letter-spacing: 0.17em;
+    color: #F5F2EB;
+    margin-bottom: 4px;
+  }}
+  .holder {{
+    font-size: 14px;
+    font-weight: 700;
+    color: #C9A24D;
+  }}
+  .stats {{
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(245, 242, 235, 0.12);
+    padding-top: 10px;
+  }}
+  .lbl {{
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: #9E978B;
+    text-transform: uppercase;
+  }}
+  .val {{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #F5F2EB;
+  }}
+  .magstripe {{
+    height: 36px;
+    margin: 0 -22px;
+    background: #080706;
+    border-top: 1px solid #2A251C;
+    border-bottom: 1px solid #2A251C;
+  }}
+  .cvv-strip {{
+    background: #1F1C16;
+    border: 1px solid #3A3224;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }}
+</style>
+</head>
+<body id="rootBody">
+  <div class="nav">
+    <div class="brand"><span class="dot"></span>CARD ATLAS &middot; 6M</div>
+    <div class="nav-mid">
+      <span onclick="scrollParent('kartu-kpi')">Kartu &amp; KPI</span>
+      <span onclick="scrollParent('telemetri-operasional')">Telemetri</span>
+      <span onclick="scrollParent('telemetri-operasional')">Skrining</span>
+      <span onclick="scrollParent('analisis-metodologi')">Analisis PCA</span>
+    </div>
+    <button class="motion-btn" id="motionToggle" onclick="toggleMotion()">
+      <span class="pulse"></span>
+      <span id="motionLabel">Motion on</span>
+    </button>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="kicker">TELEMETRI RISIKO &amp; SEGMENTASI KARTU KREDIT</div>
+      <h1>Baca Pola Kartu Kredit. <span>Kelola Risiko Lebih Tajam.</span></h1>
+      <div class="sub">
+        Eksplorasi interaktif 8.950 nasabah kartu kredit aktif (periode 6 bulan) berbasis
+        <strong>log1p + Z-Score + KNNImputer + PCA + K-Means</strong>. Arahkan kursor atau klik kartu di samping untuk membalik &amp; mengganti persona.
+      </div>
+      <div class="cta-row">
+        <button class="btn-gold" onclick="scrollParent('kartu-kpi')">Eksplorasi Portofolio &darr;</button>
+        <button class="btn-ghost" onclick="nextPersona()">Ganti Kartu Segmen &#8635;</button>
+        <button class="btn-ghost" onclick="flipCard()">Balik Kartu &#8644;</button>
+      </div>
+      <div class="hero-foot">
+        <span>8.950 Akun Aktif &middot; 4 Segmen Perilaku</span>
+        <span>Gulir ke bawah untuk grafik, direktori &amp; skrining</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="orbit-tag" id="orbitShare">PORSI: 30.8%</div>
+      <div class="float-wrap">
+        <div class="card-3d" id="card3d" onclick="flipCard()">
+          <div class="face front">
+            <div class="glare" id="glare"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="chip"></div>
+              <span class="tag-pill" id="cTag">RISIKO KREDIT TINGGI</span>
+            </div>
+            <div>
+              <div class="pan" id="cPan">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4001</div>
+              <div class="holder" id="cName">Pemburu Tarik Tunai</div>
+            </div>
+            <div class="stats">
+              <div><div class="lbl">LIMIT RATA-RATA</div><div class="val" style="color:#C9A24D;" id="cLimit">$0</div></div>
+              <div><div class="lbl">SALDO RATA-RATA</div><div class="val" id="cBal">$0</div></div>
+              <div style="text-align:right;"><div class="lbl">UTILISASI</div><div class="val" id="cUtil">0%</div></div>
+            </div>
+          </div>
+
+          <div class="face back">
+            <div class="magstripe"></div>
+            <div class="cvv-strip">
+              <span style="color:#9E978B;">KEBIJAKAN SEGMEN</span>
+              <span style="color:#C9A24D; font-weight:700;" id="cCvv">CVV 810</span>
+            </div>
+            <div style="font-size:12px; color:#F5F2EB; font-weight:600;" id="cDecision">Tahan Limit &amp; Batasi Tarik Tunai</div>
+            <div style="font-size:10.5px; color:#9E978B;">Klik kartu untuk kembali ke tampilan depan</div>
+          </div>
+        </div>
+      </div>
+      <div class="orbit-bottom">HOVER 3D TILT &middot; KLIK UNTUK BALIK</div>
+    </div>
+  </div>
+
+<script>
+  const cards = {json.dumps(cards_payload)};
+  let idx = 0;
+  let motionOn = true;
+  let isFlipped = false;
+
+  const cardEl = document.getElementById('card3d');
+  const stageEl = document.getElementById('stage');
+  const glareEl = document.getElementById('glare');
+
+  function renderCard() {{
+    const c = cards[idx];
+    document.getElementById('cTag').textContent = c.tag;
+    document.getElementById('cPan').textContent = c.pan;
+    document.getElementById('cName').textContent = c.name;
+    document.getElementById('cLimit').textContent = c.limit;
+    document.getElementById('cBal').textContent = c.balance;
+    document.getElementById('cUtil').textContent = c.util;
+    document.getElementById('cCvv').textContent = 'CVV ' + c.cvv;
+    document.getElementById('cDecision').textContent = c.decision;
+    document.getElementById('orbitShare').textContent = 'PORSI: ' + c.share;
+  }}
+
+  function nextPersona() {{
+    idx = (idx + 1) % cards.length;
+    renderCard();
+  }}
+
+  function flipCard() {{
+    isFlipped = !isFlipped;
+    cardEl.classList.toggle('flipped', isFlipped);
+  }}
+
+  function toggleMotion() {{
+    motionOn = !motionOn;
+    document.getElementById('rootBody').classList.toggle('paused', !motionOn);
+    document.getElementById('motionLabel').textContent = motionOn ? 'Motion on' : 'Motion off';
+    if (!motionOn) {{
+      cardEl.style.transform = isFlipped ? 'rotateY(180deg)' : 'rotateX(0deg) rotateY(0deg)';
+      glareEl.style.opacity = 0;
+    }}
+  }}
+
+  stageEl.addEventListener('mousemove', (e) => {{
+    if (!motionOn || isFlipped) return;
+    const rect = stageEl.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotY = x * 24;
+    const rotX = -y * 20;
+    cardEl.style.transform = `rotateX(${{rotX}}deg) rotateY(${{rotY}}deg)`;
+    glareEl.style.opacity = 1;
+    glareEl.style.background = `radial-gradient(circle at ${{(x + 0.5)*100}}% ${{(y + 0.5)*100}}%, rgba(201, 162, 77, 0.28), transparent 62%)`;
+  }});
+
+  stageEl.addEventListener('mouseleave', () => {{
+    if (!isFlipped) {{
+      cardEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }}
+    glareEl.style.opacity = 0;
+  }});
+
+  function scrollParent(targetId) {{
+    try {{
+      const el = window.parent.document.getElementById(targetId);
+      if (el) el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }} catch (err) {{}}
+  }}
+
+  renderCard();
+</script>
+</body>
+</html>
+"""
+
+components.html(hero_html, height=430, scrolling=False)
 
 # ==============================================================================
 # 5. BAGIAN 1 (SCROLL): KARTU SEGMEN & RINGKASAN KPI
@@ -1372,7 +1663,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# ROW 1: 2 Grafik Utama Sejajar
 an_left, an_right = st.columns([1.15, 1])
 
 with an_left:
@@ -1461,7 +1751,6 @@ with an_right:
         )
         st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
 
-# ROW 2: 4 Tahapan Analisis Sejajar 1 Baris
 st.markdown(
     f'<div class="analysis-grid">'
     f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s1_num"]}</div><div class="analysis-step-title">{T["an_s1_title"]}</div><div class="analysis-step-body">{T["an_s1_body"]}</div></div>'
