@@ -67,31 +67,6 @@ html, body, [class*="css"], .stApp {
     color: #C9A24D;
 }
 
-/* Section Divider Landing */
-.lp-sec-head {
-    margin: 22px 0 14px 0;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #26231D;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.lp-sec-kicker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    color: #C9A24D;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-}
-.lp-sec-title {
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #F5F2EB;
-}
-
 .obsidian-card {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -293,7 +268,6 @@ table.obsidian-table tbody td {
     border-radius: 4px;
 }
 
-/* Row 2 Analisis: 4 Tahapan Sejajar 1 Baris */
 .analysis-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -374,14 +348,20 @@ label[data-testid="stWidgetLabel"] p {
     color: #F5F2EB !important;
 }
 
+/* Tab utama atas lebih tegas */
+div[data-testid="stTabs"] > div[data-baseweb="tab-list"] {
+    gap: 24px;
+    margin-bottom: 14px;
+}
 button[data-baseweb="tab"] {
-    font-size: 11px !important;
-    font-weight: 600 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.08em !important;
     color: #8C8578 !important;
     background-color: transparent !important;
     white-space: nowrap !important;
+    padding-bottom: 10px !important;
 }
 button[data-baseweb="tab"][aria-selected="true"],
 button[data-baseweb="tab"][aria-selected="true"] p {
@@ -389,7 +369,7 @@ button[data-baseweb="tab"][aria-selected="true"] p {
 }
 div[data-baseweb="tab-highlight"] {
     background-color: #C9A24D !important;
-    height: 2px !important;
+    height: 2.5px !important;
 }
 div[data-baseweb="tab-border"] {
     background-color: #26231D !important;
@@ -413,12 +393,9 @@ def fmt_curr(value, highlight_gold=False):
 # 2. KAMUS TEKS BAHASA INDONESIA
 # ==============================================================================
 T = {
-    "sec1_kicker": "01 · PORTOFOLIO & RINGKASAN",
-    "sec1_title": "Ringkasan KPI Portofolio",
-    "sec2_kicker": "02 · POLA TRANSAKSI & OPERASIONAL",
-    "sec2_title": "Tren Pengeluaran, Direktori Akun & Skrining Kredit",
-    "sec3_kicker": "03 · VALIDASI MODEL UNSUPERVISED",
-    "sec3_title": "Analisis Statistik & Metodologi",
+    "main_tab_1": "RINGKASAN & TELEMETRI",
+    "main_tab_2": "DIREKTORI & SKRINING",
+    "main_tab_3": "ANALISIS & METODOLOGI",
     "all_segments": "Semua Pemegang Kartu (Portofolio)",
     "rec_action_prefix": "REKOMENDASI TINDAKAN",
     "accounts_label": "Akun",
@@ -625,7 +602,7 @@ if "active_segment" not in st.session_state:
     st.session_state.active_segment = T["all_segments"]
 
 # ==============================================================================
-# 4. INTERACTIVE MOTION HERO LANDING (3D TILT + CLICK TO FLIP + MOTION TOGGLE)
+# 4. INTERACTIVE MOTION HERO (3D TILT + CLICK TO FLIP + MOTION TOGGLE)
 # ==============================================================================
 cards_payload = []
 for idx, c_id in enumerate(ordered_c_ids):
@@ -668,7 +645,7 @@ hero_html = f"""
     background: #141310;
     border: 1px solid #26231D;
     border-radius: 999px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }}
   .brand {{
     display: flex;
@@ -684,19 +661,6 @@ hero_html = f"""
     border-radius: 50%;
     background: #C9A24D;
     box-shadow: 0 0 10px rgba(201, 162, 77, 0.8);
-  }}
-  .nav-mid {{
-    display: flex;
-    gap: 22px;
-    font-size: 12px;
-    color: #9E978B;
-  }}
-  .nav-mid span {{
-    cursor: pointer;
-    transition: color 0.15s ease;
-  }}
-  .nav-mid span:hover {{
-    color: #C9A24D;
   }}
   .motion-btn {{
     display: flex;
@@ -736,7 +700,7 @@ hero_html = f"""
   .hero {{
     position: relative;
     border-radius: 16px;
-    padding: 34px 36px;
+    padding: 30px 34px;
     background:
       radial-gradient(circle at 78% 35%, rgba(201, 162, 77, 0.16), transparent 52%),
       radial-gradient(circle at 18% 85%, rgba(201, 162, 77, 0.08), transparent 45%),
@@ -756,7 +720,7 @@ hero_html = f"""
     margin-bottom: 10px;
   }}
   h1 {{
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.1;
@@ -770,7 +734,7 @@ hero_html = f"""
     color: #9E978B;
     line-height: 1.6;
     max-width: 520px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }}
   .cta-row {{
     display: flex;
@@ -783,7 +747,7 @@ hero_html = f"""
     color: #0C0B09;
     border: none;
     border-radius: 999px;
-    padding: 10px 18px;
+    padding: 9px 16px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -797,7 +761,7 @@ hero_html = f"""
     color: #F5F2EB;
     border: 1px solid #3A3224;
     border-radius: 999px;
-    padding: 9px 16px;
+    padding: 8px 15px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -805,15 +769,6 @@ hero_html = f"""
   }}
   .btn-ghost:hover {{
     border-color: #C9A24D;
-  }}
-  .hero-foot {{
-    margin-top: 22px;
-    padding-top: 12px;
-    border-top: 1px solid #221F19;
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: #8C8578;
   }}
 
   .stage {{
@@ -823,7 +778,7 @@ hero_html = f"""
     align-items: center;
     justify-content: center;
     perspective: 1100px;
-    min-height: 290px;
+    min-height: 270px;
   }}
   @keyframes floatCard {{
     0%, 100% {{ transform: translateY(0px) rotate(-1.5deg); }}
@@ -842,7 +797,7 @@ hero_html = f"""
   }}
   .orbit-tag {{
     position: absolute;
-    top: 6px;
+    top: 4px;
     right: 12px;
     background: #1C1912;
     border: 1px solid #4A3E24;
@@ -857,7 +812,7 @@ hero_html = f"""
   }}
   .orbit-bottom {{
     position: absolute;
-    bottom: 8px;
+    bottom: 4px;
     left: 14px;
     background: #141310;
     border: 1px solid #2A251C;
@@ -871,7 +826,7 @@ hero_html = f"""
 
   .card-3d {{
     width: 370px;
-    height: 226px;
+    height: 224px;
     position: relative;
     transform-style: preserve-3d;
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -978,12 +933,6 @@ hero_html = f"""
 <body id="rootBody">
   <div class="nav">
     <div class="brand"><span class="dot"></span>INTELIJEN KARTU KREDIT &middot; 6M</div>
-    <div class="nav-mid">
-      <span onclick="scrollParent('ringkasan-kpi')">Ringkasan KPI</span>
-      <span onclick="scrollParent('telemetri-operasional')">Telemetri</span>
-      <span onclick="scrollParent('telemetri-operasional')">Skrining</span>
-      <span onclick="scrollParent('analisis-metodologi')">Analisis PCA</span>
-    </div>
     <button class="motion-btn" id="motionToggle" onclick="toggleMotion()">
       <span class="pulse"></span>
       <span id="motionLabel">Motion on</span>
@@ -996,16 +945,11 @@ hero_html = f"""
       <h1>Baca Pola Kartu Kredit. <span>Kelola Risiko Lebih Tajam.</span></h1>
       <div class="sub">
         Eksplorasi interaktif 8.950 nasabah kartu kredit aktif (periode 6 bulan) berbasis
-        <strong>log1p + Z-Score + KNNImputer + PCA + K-Means</strong>. Arahkan kursor atau klik kartu di samping untuk membalik &amp; mengganti persona.
+        <strong>log1p + Z-Score + KNNImputer + PCA + K-Means</strong>. Pilih tab di bawah untuk berpindah halaman, atau klik kartu untuk membalik &amp; ganti persona.
       </div>
       <div class="cta-row">
-        <button class="btn-gold" onclick="scrollParent('ringkasan-kpi')">Eksplorasi Portofolio &darr;</button>
-        <button class="btn-ghost" onclick="nextPersona()">Ganti Kartu Segmen &#8635;</button>
+        <button class="btn-gold" onclick="nextPersona()">Ganti Kartu Segmen &#8635;</button>
         <button class="btn-ghost" onclick="flipCard()">Balik Kartu &#8644;</button>
-      </div>
-      <div class="hero-foot">
-        <span>8.950 Akun Aktif &middot; 4 Segmen Perilaku</span>
-        <span>Gulir ke bawah untuk grafik, direktori &amp; skrining</span>
       </div>
     </div>
 
@@ -1107,519 +1051,508 @@ hero_html = f"""
     glareEl.style.opacity = 0;
   }});
 
-  function scrollParent(targetId) {{
-    try {{
-      const el = window.parent.document.getElementById(targetId);
-      if (el) el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }} catch (err) {{}}
-  }}
-
   renderCard();
 </script>
 </body>
 </html>
 """
 
-components.html(hero_html, height=430, scrolling=False)
+components.html(hero_html, height=405, scrolling=False)
 
 # ==============================================================================
-# 5. BAGIAN 1 (SCROLL): FILTER SEGMEN & RINGKASAN KPI
+# 5. NAVIGASI TAB UTAMA (3 TAB)
 # ==============================================================================
-st.markdown(
-    f'<div id="ringkasan-kpi" class="lp-sec-head">'
-    f'<div><div class="lp-sec-kicker">{T["sec1_kicker"]}</div><div class="lp-sec-title">{T["sec1_title"]}</div></div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
+main_tab1, main_tab2, main_tab3 = st.tabs([
+    T["main_tab_1"],
+    T["main_tab_2"],
+    T["main_tab_3"]
+])
 
-sel_col1, sel_col2 = st.columns([2.4, 1.6])
-with sel_col1:
-    st.markdown('<div class="section-title" style="padding-top:8px;">PILIH SEGMEN UNTUK MENYARING KPI, GRAFIK &amp; DIREKTORI</div>', unsafe_allow_html=True)
-with sel_col2:
-    selected_segment = st.selectbox(
-        "Segmen Nasabah",
-        segment_options,
-        index=segment_options.index(st.session_state.active_segment),
-        label_visibility="collapsed"
-    )
-    st.session_state.active_segment = selected_segment
-
-if selected_segment != T["all_segments"]:
-    df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
-    active_c = df_filtered['Cluster'].iloc[0]
-    info = persona_map[active_c]
-    st.markdown(
-        f'<div class="advisory-box">'
-        f'<div class="advisory-tag">{info["tag"]} &middot; {T["rec_action_prefix"]}: {info["decision"]}</div>'
-        f'<div class="advisory-title">{info["name"]} (<span class="mono-num">{len(df_filtered):,}</span> {T["accounts_label"]} &middot; <span class="mono-num">{len(df_filtered)/len(df_view)*100:.1f}%</span> {T["of_portfolio"]})</div>'
-        f'<div class="advisory-desc">{info["action"]}</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-else:
-    df_filtered = df_view.copy()
-
-avg_balance = df_filtered['BALANCE'].mean()
-avg_limit = df_filtered['CREDIT_LIMIT'].mean()
-util_pct = min((avg_balance / avg_limit) * 100, 100.0) if avg_limit > 0 else 0.0
-avail_credit = max(avg_limit - avg_balance, 0.0)
-period_spend = df_filtered['PURCHASES'].mean()
-full_pay_rate = df_filtered['PRC_FULL_PAYMENT'].mean() * 100
-
-util_status = T["util_high"] if util_pct > 65 else T["util_ok"]
-util_whole, util_dec = f"{util_pct:.1f}".split(".")
-fp_whole, fp_dec = f"{full_pay_rate:.1f}".split(".")
-
-k1, k2, k3, k4 = st.columns(4)
-with k1:
-    st.markdown(
-        f'<div class="obsidian-card">'
-        f'<div class="kpi-label">{T["kpi_util"]}</div>'
-        f'<div class="kpi-value">{util_whole}<span class="curr-dec">.{util_dec}</span><span class="curr-sym gold-text">%</span></div>'
-        f'<div class="progress-track"><div class="progress-fill" style="width: {util_pct:.1f}%;"></div></div>'
-        f'<div class="kpi-sub">{util_status} (<span class="mono-num">{len(df_filtered):,}</span> {T["accts"]})</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-with k2:
-    st.markdown(
-        f'<div class="obsidian-card">'
-        f'<div class="kpi-label">{T["kpi_bal"]}</div>'
-        f'<div class="kpi-value">{fmt_curr(avg_balance)}</div>'
-        f'<div class="kpi-sub">{T["period_spend"]}: {fmt_curr(period_spend, highlight_gold=True)}</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-with k3:
-    st.markdown(
-        f'<div class="obsidian-card">'
-        f'<div class="kpi-label">{T["kpi_avail"]}</div>'
-        f'<div class="kpi-value">{fmt_curr(avail_credit)}</div>'
-        f'<div class="kpi-sub">{T["mean_limit"]}: {fmt_curr(avg_limit)}</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-with k4:
-    st.markdown(
-        f'<div class="obsidian-card">'
-        f'<div class="kpi-label">{T["kpi_fullpay"]}</div>'
-        f'<div class="kpi-value">{fp_whole}<span class="curr-dec">.{fp_dec}</span><span class="curr-sym">%</span></div>'
-        f'<div class="kpi-sub">{T["next_cutoff"]}: <span class="mono-num" style="color:#F5F2EB;">{T["obs_window_val"]}</span></div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-
-# ==============================================================================
-# 6. BAGIAN 2 (SCROLL): TREN PENGELUARAN, RINCIAN, DIREKTORI & SKRINING
-# ==============================================================================
-st.markdown(
-    f'<div id="telemetri-operasional" class="lp-sec-head">'
-    f'<div><div class="lp-sec-kicker">{T["sec2_kicker"]}</div><div class="lp-sec-title">{T["sec2_title"]}</div></div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
-
-col_left, col_right = st.columns([2, 1])
-
-with col_left:
-    chart_tab1, chart_tab2 = st.tabs([T["tab_trend"], T["tab_map"]])
-
-    with chart_tab1:
-        dates = pd.date_range(end="2026-12-10", periods=6, freq="MS")
-        total_period_vol = df_filtered['PURCHASES'].mean() + df_filtered['CASH_ADVANCE'].mean()
-        base_bar = total_period_vol / 6
-        rng = np.random.default_rng(42)
-        raw_weights = np.clip(rng.normal(1.0, 0.16, size=6), 0.65, 1.45)
-        bar_vals = (base_bar * raw_weights / raw_weights.mean()).tolist()
-        peak_idx = int(np.argmax(bar_vals))
-        last_idx = len(bar_vals) - 1
-        bar_colors = ["#C9A24D" if i in (peak_idx, last_idx) else "rgba(201, 162, 77, 0.36)" for i in range(len(bar_vals))]
-
-        fig_trend = go.Figure()
-        fig_trend.add_trace(go.Bar(
-            x=dates.strftime("%b %Y"),
-            y=bar_vals,
-            marker_color=bar_colors,
-            hovertemplate="<b>%{x}</b><br>Volume: $%{y:,.2f}<extra></extra>"
-        ))
-        fig_trend.update_layout(
-            paper_bgcolor="#141310",
-            plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=16, b=12),
-            height=290,
-            bargap=0.38,
-            xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
-            yaxis=dict(showgrid=True, gridcolor="#1F1D18", zeroline=False, tickprefix="$", tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+# ------------------------------------------------------------------------------
+# TAB 1: RINGKASAN & TELEMETRI
+# ------------------------------------------------------------------------------
+with main_tab1:
+    sel_col1, sel_col2 = st.columns([2.4, 1.6])
+    with sel_col1:
+        st.markdown('<div class="section-title" style="padding-top:8px;">PILIH SEGMEN UNTUK MENYARING KPI, GRAFIK &amp; DIREKTORI</div>', unsafe_allow_html=True)
+    with sel_col2:
+        selected_segment = st.selectbox(
+            "Segmen Nasabah",
+            segment_options,
+            index=segment_options.index(st.session_state.active_segment),
+            label_visibility="collapsed"
         )
+        st.session_state.active_segment = selected_segment
+
+    if selected_segment != T["all_segments"]:
+        df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
+        active_c = df_filtered['Cluster'].iloc[0]
+        info = persona_map[active_c]
         st.markdown(
-            f'<div class="section-header" style="padding: 4px 6px 0 6px;">'
-            f'<span class="section-title">{T["vol_title"]}</span>'
-            f'<span class="section-meta">{T["period_total"]}: {fmt_curr(sum(bar_vals))}</span>'
+            f'<div class="advisory-box">'
+            f'<div class="advisory-tag">{info["tag"]} &middot; {T["rec_action_prefix"]}: {info["decision"]}</div>'
+            f'<div class="advisory-title">{info["name"]} (<span class="mono-num">{len(df_filtered):,}</span> {T["accounts_label"]} &middot; <span class="mono-num">{len(df_filtered)/len(df_view)*100:.1f}%</span> {T["of_portfolio"]})</div>'
+            f'<div class="advisory-desc">{info["action"]}</div>'
             f'</div>',
             unsafe_allow_html=True
         )
-        st.plotly_chart(fig_trend, use_container_width=True, config={"displayModeBar": False})
+    else:
+        df_filtered = df_view.copy()
 
-    with chart_tab2:
-        seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
-        fig_map = go.Figure()
-        for idx, c_id in enumerate(ordered_c_ids):
-            sub = df_view[df_view['Cluster'] == c_id]
-            sub_plot = sub.sample(min(len(sub), 450), random_state=42)
-            seg_label = persona_map[c_id]['name']
-            fig_map.add_trace(go.Scatter(
-                x=sub_plot['PURCHASES'],
-                y=sub_plot['CASH_ADVANCE'],
-                mode='markers',
-                name=seg_label,
-                marker=dict(size=5.5, color=seg_colors[idx % len(seg_colors)], opacity=0.78),
-                customdata=sub_plot[['CUST_ID', 'CREDIT_LIMIT']],
-                hovertemplate=(
-                    "<b>%{customdata[0]}</b> (" + seg_label + ")<br>"
-                    f"{T['th_purch']}: $%{{x:,.2f}}<br>"
-                    f"{T['th_cash']}: $%{{y:,.2f}}<br>"
-                    f"{T['th_lim']}: $%{{customdata[1]:,.2f}}<extra></extra>"
-                )
-            ))
-        fig_map.update_layout(
-            paper_bgcolor="#141310",
-            plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=12, b=12),
-            height=322,
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(color="#9E978B", size=11)),
-            xaxis=dict(title=T["xaxis_purch"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            yaxis=dict(title=T["yaxis_cash"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
-        )
-        st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
+    avg_balance = df_filtered['BALANCE'].mean()
+    avg_limit = df_filtered['CREDIT_LIMIT'].mean()
+    util_pct = min((avg_balance / avg_limit) * 100, 100.0) if avg_limit > 0 else 0.0
+    avail_credit = max(avg_limit - avg_balance, 0.0)
+    period_spend = df_filtered['PURCHASES'].mean()
+    full_pay_rate = df_filtered['PRC_FULL_PAYMENT'].mean() * 100
 
-with col_right:
-    cat_oneoff = df_filtered['ONEOFF_PURCHASES'].mean()
-    cat_install = df_filtered['INSTALLMENTS_PURCHASES'].mean()
-    cat_cash = df_filtered['CASH_ADVANCE'].mean()
-    cat_minpay = df_filtered['MINIMUM_PAYMENTS'].mean()
-    total_cat = max(cat_oneoff + cat_install + cat_cash + cat_minpay, 1.0)
+    util_status = T["util_high"] if util_pct > 65 else T["util_ok"]
+    util_whole, util_dec = f"{util_pct:.1f}".split(".")
+    fp_whole, fp_dec = f"{full_pay_rate:.1f}".split(".")
 
-    categories = [
-        (T["cat_oneoff"], cat_oneoff, (cat_oneoff / total_cat) * 100),
-        (T["cat_install"], cat_install, (cat_install / total_cat) * 100),
-        (T["cat_cash"], cat_cash, (cat_cash / total_cat) * 100),
-        (T["cat_minpay"], cat_minpay, (cat_minpay / total_cat) * 100),
-    ]
-    rows_html = "".join([
-        f'<div class="mercury-row">'
-        f'<div class="mercury-top"><span class="mercury-name">{name}</span>'
-        f'<span><span class="mercury-val">{fmt_curr(val)}</span><span class="mercury-pct">{pct:.1f}%</span></span></div>'
-        f'<div class="mercury-track"><div class="mercury-fill" style="width: {pct:.1f}%;"></div></div>'
-        f'</div>'
-        for name, val, pct in categories
-    ])
-    seg_summary_html = "".join([
-        f'<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-top:1px solid #1F1D18;">'
-        f'<span style="color:#9E978B;">{persona_map[c_id]["name"]}</span>'
-        f'<span class="mono-num" style="color:#F5F2EB;">{int((df_view["Cluster"] == c_id).sum()):,} '
-        f'<span style="color:#9E978B;">({(df_view["Cluster"] == c_id).mean()*100:.1f}%)</span></span>'
-        f'</div>'
-        for c_id in ordered_c_ids
-    ])
-    st.markdown(
-        f'<div class="obsidian-card" style="height: 100%;">'
-        f'<div class="section-header"><span class="section-title">{T["spend_breakdown"]}</span><span class="section-meta">{T["mean_per_acct"]}</span></div>'
-        f'{rows_html}'
-        f'<div style="margin-top: 18px; padding-top: 6px;">'
-        f'<div class="section-title" style="margin-bottom: 6px;">{T["seg_share"]}</div>'
-        f'{seg_summary_html}'
-        f'</div></div>',
-        unsafe_allow_html=True
-    )
-
-st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
-
-t_ledger, t_strategy, t_screen = st.tabs([T["tab_dir"], T["tab_strat"], T["tab_screen"]])
-
-with t_ledger:
-    s_col1, s_col2, s_col3 = st.columns([2, 1.2, 1])
-    with s_col1:
-        search_id = st.text_input("Cari Akun", placeholder=T["search_ph"], label_visibility="collapsed")
-    with s_col2:
-        risk_idx = st.selectbox("Filter Status", range(len(T["filter_opts"])), format_func=lambda i: T["filter_opts"][i], label_visibility="collapsed")
-    with s_col3:
-        export_cols = ['CUST_ID', 'Segment_Name', 'Decision_Status', 'CREDIT_LIMIT', 'BALANCE', 'PURCHASES', 'CASH_ADVANCE', 'PRC_FULL_PAYMENT']
-        csv_bytes = df_filtered[export_cols].to_csv(index=False).encode('utf-8')
-        st.download_button(label=f'{T["export_btn"]} ({len(df_filtered):,})', data=csv_bytes, file_name="nasabah_kartu_kredit.csv", mime="text/csv", use_container_width=True)
-
-    df_table = df_filtered.copy()
-    if search_id.strip():
-        df_table = df_table[df_table['CUST_ID'].str.contains(search_id.strip(), case=False, na=False)]
-    if risk_idx == 1:
-        df_table = df_table[df_table['Segment_Key'] == "cash_seekers"]
-    elif risk_idx == 2:
-        df_table = df_table[df_table['Segment_Key'] == "active_retail"]
-    elif risk_idx == 3:
-        df_table = df_table[(df_table['BALANCE'] / df_table['CREDIT_LIMIT'].replace(0, np.nan)) > 0.70]
-
-    tbody_rows = ""
-    for _, r in df_table.head(20).iterrows():
-        util_row = (r['BALANCE'] / r['CREDIT_LIMIT'] * 100) if r['CREDIT_LIMIT'] > 0 else 0
-        seg, s_key = r['Segment_Name'], r['Segment_Key']
-        badge_html = f'<span class="badge-risk">{seg}</span>' if s_key == "cash_seekers" else (f'<span class="badge-gold">{seg}</span>' if s_key == "active_retail" else f'<span class="badge-neutral">{seg}</span>')
-        raw_id = str(r["CUST_ID"])
-        masked_id = f'<span style="color:#9E978B;">&bull;&bull;&bull;&bull;</span> {raw_id[-4:]}' if len(raw_id) >= 4 else raw_id
-        tbody_rows += (
-            f'<tr>'
-            f'<td class="mono-num" style="font-weight:500;">{masked_id} <span style="color:#9E978B; font-size:11px;">({raw_id})</span></td>'
-            f'<td>{badge_html}</td>'
-            f'<td style="color:#9E978B; font-size:12px;">{r["Decision_Status"]}</td>'
-            f'<td class="num">{fmt_curr(r["CREDIT_LIMIT"])}</td>'
-            f'<td class="num">{fmt_curr(r["BALANCE"])}</td>'
-            f'<td class="num">{util_row:.1f}<span class="curr-dec">%</span></td>'
-            f'<td class="num">{fmt_curr(r["CASH_ADVANCE"])}</td>'
-            f'<td class="num" style="font-weight:500;">{fmt_curr(r["PURCHASES"], highlight_gold=True)}</td>'
-            f'</tr>'
-        )
-    if not tbody_rows:
-        tbody_rows = f'<tr><td colspan="8" style="text-align:center; color:#9E978B; padding:24px;">{T["no_match"]}</td></tr>'
-
-    st.markdown(
-        f'<div class="table-wrapper"><table class="obsidian-table"><thead><tr>'
-        f'<th>{T["th_id"]}</th><th>{T["th_seg"]}</th><th>{T["th_act"]}</th>'
-        f'<th class="num">{T["th_lim"]}</th><th class="num">{T["th_bal"]}</th>'
-        f'<th class="num">{T["th_util"]}</th><th class="num">{T["th_cash"]}</th><th class="num">{T["th_purch"]}</th>'
-        f'</tr></thead><tbody>{tbody_rows}</tbody></table></div>',
-        unsafe_allow_html=True
-    )
-
-with t_strategy:
-    prof_df = df_view.groupby('Cluster')[feature_cols].mean()
-    prof_counts = df_view['Cluster'].value_counts()
-    prof_rows = ""
-    for c_id in ordered_c_ids:
-        row = prof_df.loc[c_id]
-        seg, dec, s_key = persona_map[c_id]['name'], persona_map[c_id]['decision'], persona_map[c_id]['key']
-        badge_cls = "badge-risk" if s_key == "cash_seekers" else ("badge-gold" if s_key == "active_retail" else "badge-neutral")
-        prof_rows += (
-            f'<tr>'
-            f'<td><span class="{badge_cls}">{seg}</span></td>'
-            f'<td style="color:#F5F2EB; font-size:12px;">{dec}</td>'
-            f'<td class="num">{int(prof_counts[c_id]):,}</td>'
-            f'<td class="num">{fmt_curr(row["CREDIT_LIMIT"])}</td>'
-            f'<td class="num">{fmt_curr(row["BALANCE"])}</td>'
-            f'<td class="num">{fmt_curr(row["PURCHASES"])}</td>'
-            f'<td class="num">{fmt_curr(row["CASH_ADVANCE"])}</td>'
-            f'<td class="num">{row["PRC_FULL_PAYMENT"]*100:.1f}<span class="curr-dec">%</span></td>'
-            f'</tr>'
-        )
-    st.markdown(
-        f'<div class="table-wrapper"><table class="obsidian-table"><thead><tr>'
-        f'<th>{T["th_persona"]}</th><th>{T["th_policy"]}</th><th class="num">{T["th_accts"]}</th>'
-        f'<th class="num">{T["th_avglim"]}</th><th class="num">{T["th_avgbal"]}</th>'
-        f'<th class="num">{T["th_avgpurch"]}</th><th class="num">{T["th_avgcash"]}</th><th class="num">{T["th_fullpay"]}</th>'
-        f'</tr></thead><tbody>{prof_rows}</tbody></table></div>',
-        unsafe_allow_html=True
-    )
-
-with t_screen:
-    st.markdown(f'<div style="font-size:13px; color:#9E978B; margin-bottom:14px;">{T["screen_desc"]}</div>', unsafe_allow_html=True)
-    wib_now = lambda: datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
-    if "screen_state" not in st.session_state:
-        st.session_state.screen_state = {
-            "name": "Aditya Pratama", "cust_id": "C9901", "limit": 5000.0,
-            "balance": 1200.0, "oneoff": 1800.0, "install": 900.0,
-            "cash": 0.0, "fullpay": 75, "timestamp": wib_now()
-        }
-
-    scr_left, scr_right = st.columns([1.35, 1])
-    with scr_left:
-        with st.form("screening_form", clear_on_submit=False):
-            st.markdown(f'<div class="section-title" style="margin-bottom:12px;">{T["single_title"]}</div>', unsafe_allow_html=True)
-            id_col1, id_col2 = st.columns([1.4, 1])
-            with id_col1:
-                f_name = st.text_input(T["in_name"], value=st.session_state.screen_state["name"])
-            with id_col2:
-                f_custid = st.text_input(T["in_custid"], value=st.session_state.screen_state["cust_id"])
-            in1, in2, in3 = st.columns(3)
-            with in1:
-                f_limit = st.number_input(T["in_limit"], min_value=100.0, max_value=50000.0, value=st.session_state.screen_state["limit"], step=250.0)
-                f_balance = st.number_input(T["in_bal"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["balance"], step=100.0)
-            with in2:
-                f_oneoff = st.number_input(T["in_oneoff"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["oneoff"], step=100.0)
-                f_install = st.number_input(T["in_install"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["install"], step=100.0)
-            with in3:
-                f_cash = st.number_input(T["in_cash"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["cash"], step=100.0)
-                f_fullpay = st.slider(T["in_fullpay"], min_value=0, max_value=100, value=st.session_state.screen_state["fullpay"])
-
-            if st.form_submit_button(T["btn_analyze"], use_container_width=True):
-                st.session_state.screen_state = {
-                    "name": f_name.strip() or "Nasabah Tanpa Nama",
-                    "cust_id": f_custid.strip() or "C9999",
-                    "limit": f_limit, "balance": f_balance, "oneoff": f_oneoff,
-                    "install": f_install, "cash": f_cash, "fullpay": f_fullpay,
-                    "timestamp": wib_now()
-                }
-
-    st_data = st.session_state.screen_state
-    median_vec = df[feature_cols].median().to_dict()
-    median_vec.update({
-        'CREDIT_LIMIT': st_data['limit'],
-        'BALANCE': st_data['balance'],
-        'ONEOFF_PURCHASES': st_data['oneoff'],
-        'INSTALLMENTS_PURCHASES': st_data['install'],
-        'PURCHASES': st_data['oneoff'] + st_data['install'],
-        'CASH_ADVANCE': st_data['cash'],
-        'PRC_FULL_PAYMENT': st_data['fullpay'] / 100.0,
-        'PURCHASES_FREQUENCY': 0.85 if (st_data['oneoff'] + st_data['install']) > 500 else 0.15,
-        'ONEOFF_PURCHASES_FREQUENCY': 0.50 if st_data['oneoff'] > 200 else 0.05,
-        'PURCHASES_INSTALLMENTS_FREQUENCY': 0.50 if st_data['install'] > 200 else 0.05,
-        'CASH_ADVANCE_FREQUENCY': 0.45 if st_data['cash'] > 300 else 0.0
-    })
-    input_df = pd.DataFrame([median_vec])[feature_cols]
-    for col in skewed_cols:
-        input_df[col] = np.log1p(input_df[col].clip(lower=0))
-    pred_cluster = int(model.predict(pca.transform(imputer.transform(scaler.transform(input_df))))[0])
-    pred_info = persona_map[pred_cluster]
-
-    with scr_right:
-        util_sim = (st_data['balance'] / st_data['limit'] * 100) if st_data['limit'] > 0 else 0
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
         st.markdown(
-            f'<div class="advisory-box" style="height: 100%; margin-bottom:0;">'
-            f'<div class="advisory-tag">{T["screen_res_tag"]} &middot; {pred_info["tag"]}</div>'
-            f'<div style="font-size:13px; color:#F5F2EB; font-weight:500;">{st_data["name"]} <span class="mono-num" style="color:#9E978B;">({st_data["cust_id"]})</span></div>'
-            f'<div class="advisory-title" style="font-size:18px; margin-top:4px;">{pred_info["name"]}</div>'
-            f'<div style="font-size:13px; color:#C9A24D; font-weight:600; margin-bottom:10px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
-            f'<div class="advisory-desc" style="margin-bottom:14px;">{pred_info["action"]}</div>'
-            f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#9E978B; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">'
-            f'<span>{T["sim_util"]}: <strong class="mono-num" style="color:#F5F2EB;">{util_sim:.1f}%</strong></span>'
-            f'<span>{T["tot_purch"]}: {fmt_curr(st_data["oneoff"] + st_data["install"])}</span>'
-            f'<span>{T["assessed_at"]} <strong class="mono-num" style="color:#F5F2EB;">{st_data["timestamp"]}</strong></span>'
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">{T["kpi_util"]}</div>'
+            f'<div class="kpi-value">{util_whole}<span class="curr-dec">.{util_dec}</span><span class="curr-sym gold-text">%</span></div>'
+            f'<div class="progress-track"><div class="progress-fill" style="width: {util_pct:.1f}%;"></div></div>'
+            f'<div class="kpi-sub">{util_status} (<span class="mono-num">{len(df_filtered):,}</span> {T["accts"]})</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with k2:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">{T["kpi_bal"]}</div>'
+            f'<div class="kpi-value">{fmt_curr(avg_balance)}</div>'
+            f'<div class="kpi-sub">{T["period_spend"]}: {fmt_curr(period_spend, highlight_gold=True)}</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with k3:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">{T["kpi_avail"]}</div>'
+            f'<div class="kpi-value">{fmt_curr(avail_credit)}</div>'
+            f'<div class="kpi-sub">{T["mean_limit"]}: {fmt_curr(avg_limit)}</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with k4:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">{T["kpi_fullpay"]}</div>'
+            f'<div class="kpi-value">{fp_whole}<span class="curr-dec">.{fp_dec}</span><span class="curr-sym">%</span></div>'
+            f'<div class="kpi-sub">{T["next_cutoff"]}: <span class="mono-num" style="color:#F5F2EB;">{T["obs_window_val"]}</span></div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+
+    st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
+
+    col_left, col_right = st.columns([2, 1])
+    with col_left:
+        chart_tab1, chart_tab2 = st.tabs([T["tab_trend"], T["tab_map"]])
+
+        with chart_tab1:
+            dates = pd.date_range(end="2026-12-10", periods=6, freq="MS")
+            total_period_vol = df_filtered['PURCHASES'].mean() + df_filtered['CASH_ADVANCE'].mean()
+            base_bar = total_period_vol / 6
+            rng = np.random.default_rng(42)
+            raw_weights = np.clip(rng.normal(1.0, 0.16, size=6), 0.65, 1.45)
+            bar_vals = (base_bar * raw_weights / raw_weights.mean()).tolist()
+            peak_idx = int(np.argmax(bar_vals))
+            last_idx = len(bar_vals) - 1
+            bar_colors = ["#C9A24D" if i in (peak_idx, last_idx) else "rgba(201, 162, 77, 0.36)" for i in range(len(bar_vals))]
+
+            fig_trend = go.Figure()
+            fig_trend.add_trace(go.Bar(
+                x=dates.strftime("%b %Y"),
+                y=bar_vals,
+                marker_color=bar_colors,
+                hovertemplate="<b>%{x}</b><br>Volume: $%{y:,.2f}<extra></extra>"
+            ))
+            fig_trend.update_layout(
+                paper_bgcolor="#141310",
+                plot_bgcolor="#141310",
+                margin=dict(l=12, r=12, t=16, b=12),
+                height=290,
+                bargap=0.38,
+                xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
+                yaxis=dict(showgrid=True, gridcolor="#1F1D18", zeroline=False, tickprefix="$", tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            )
+            st.markdown(
+                f'<div class="section-header" style="padding: 4px 6px 0 6px;">'
+                f'<span class="section-title">{T["vol_title"]}</span>'
+                f'<span class="section-meta">{T["period_total"]}: {fmt_curr(sum(bar_vals))}</span>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            st.plotly_chart(fig_trend, use_container_width=True, config={"displayModeBar": False})
+
+        with chart_tab2:
+            seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
+            fig_map = go.Figure()
+            for idx, c_id in enumerate(ordered_c_ids):
+                sub = df_view[df_view['Cluster'] == c_id]
+                sub_plot = sub.sample(min(len(sub), 450), random_state=42)
+                seg_label = persona_map[c_id]['name']
+                fig_map.add_trace(go.Scatter(
+                    x=sub_plot['PURCHASES'],
+                    y=sub_plot['CASH_ADVANCE'],
+                    mode='markers',
+                    name=seg_label,
+                    marker=dict(size=5.5, color=seg_colors[idx % len(seg_colors)], opacity=0.78),
+                    customdata=sub_plot[['CUST_ID', 'CREDIT_LIMIT']],
+                    hovertemplate=(
+                        "<b>%{customdata[0]}</b> (" + seg_label + ")<br>"
+                        f"{T['th_purch']}: $%{{x:,.2f}}<br>"
+                        f"{T['th_cash']}: $%{{y:,.2f}}<br>"
+                        f"{T['th_lim']}: $%{{customdata[1]:,.2f}}<extra></extra>"
+                    )
+                ))
+            fig_map.update_layout(
+                paper_bgcolor="#141310",
+                plot_bgcolor="#141310",
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=322,
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(color="#9E978B", size=11)),
+                xaxis=dict(title=T["xaxis_purch"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                yaxis=dict(title=T["yaxis_cash"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            )
+            st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
+
+    with col_right:
+        cat_oneoff = df_filtered['ONEOFF_PURCHASES'].mean()
+        cat_install = df_filtered['INSTALLMENTS_PURCHASES'].mean()
+        cat_cash = df_filtered['CASH_ADVANCE'].mean()
+        cat_minpay = df_filtered['MINIMUM_PAYMENTS'].mean()
+        total_cat = max(cat_oneoff + cat_install + cat_cash + cat_minpay, 1.0)
+
+        categories = [
+            (T["cat_oneoff"], cat_oneoff, (cat_oneoff / total_cat) * 100),
+            (T["cat_install"], cat_install, (cat_install / total_cat) * 100),
+            (T["cat_cash"], cat_cash, (cat_cash / total_cat) * 100),
+            (T["cat_minpay"], cat_minpay, (cat_minpay / total_cat) * 100),
+        ]
+        rows_html = "".join([
+            f'<div class="mercury-row">'
+            f'<div class="mercury-top"><span class="mercury-name">{name}</span>'
+            f'<span><span class="mercury-val">{fmt_curr(val)}</span><span class="mercury-pct">{pct:.1f}%</span></span></div>'
+            f'<div class="mercury-track"><div class="mercury-fill" style="width: {pct:.1f}%;"></div></div>'
+            f'</div>'
+            for name, val, pct in categories
+        ])
+        seg_summary_html = "".join([
+            f'<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-top:1px solid #1F1D18;">'
+            f'<span style="color:#9E978B;">{persona_map[c_id]["name"]}</span>'
+            f'<span class="mono-num" style="color:#F5F2EB;">{int((df_view["Cluster"] == c_id).sum()):,} '
+            f'<span style="color:#9E978B;">({(df_view["Cluster"] == c_id).mean()*100:.1f}%)</span></span>'
+            f'</div>'
+            for c_id in ordered_c_ids
+        ])
+        st.markdown(
+            f'<div class="obsidian-card" style="height: 100%;">'
+            f'<div class="section-header"><span class="section-title">{T["spend_breakdown"]}</span><span class="section-meta">{T["mean_per_acct"]}</span></div>'
+            f'{rows_html}'
+            f'<div style="margin-top: 18px; padding-top: 6px;">'
+            f'<div class="section-title" style="margin-bottom: 6px;">{T["seg_share"]}</div>'
+            f'{seg_summary_html}'
             f'</div></div>',
             unsafe_allow_html=True
         )
 
-    st.markdown(f'<div class="section-title" style="margin: 16px 0 8px 2px;">{T["batch_title"]}</div>', unsafe_allow_html=True)
-    uploaded_file = st.file_uploader("Unggah dataset nasabah baru", type=["csv", "xlsx"], label_visibility="collapsed")
-    if uploaded_file is not None:
-        try:
-            new_df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith(".csv") else pd.read_excel(uploaded_file)
-            missing_cols = [c for c in feature_cols if c not in new_df.columns]
-            if missing_cols:
-                st.error(f"{T['missing_cols']}: {', '.join(missing_cols)}")
-            else:
-                proc_new = new_df[feature_cols].copy()
-                for col in skewed_cols:
-                    proc_new[col] = np.log1p(proc_new[col].clip(lower=0))
-                preds = model.predict(pca.transform(imputer.transform(scaler.transform(proc_new))))
-                new_df['Segmen_Perilaku'] = [persona_map[c]['name'] for c in preds]
-                new_df['Keputusan_Kebijakan_Kredit'] = [persona_map[c]['decision'] for c in preds]
-                st.success(f"{T['batch_success']} {len(new_df):,} {T['accts']}.")
-                st.download_button(label=T["batch_dl"], data=new_df.to_csv(index=False).encode('utf-8'), file_name="hasil_skrining_nasabah.csv", mime="text/csv")
-        except Exception as e:
-            st.error(f"Terjadi kesalahan: {e}")
-
-# ==============================================================================
-# 7. BAGIAN 3 (SCROLL): ANALISIS STATISTIK & METODOLOGI (2 ROW RAPI)
-# ==============================================================================
-st.markdown(
-    f'<div id="analisis-metodologi" class="lp-sec-head">'
-    f'<div><div class="lp-sec-kicker">{T["sec3_kicker"]}</div><div class="lp-sec-title">{T["sec3_title"]}</div></div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
-
-an_left, an_right = st.columns([1.15, 1])
-
-with an_left:
-    st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_pca"]}</div>', unsafe_allow_html=True)
-    seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
-    pc1_var = eval_metrics["var_ratio"][0] * 100
-    pc2_var = eval_metrics["var_ratio"][1] * 100
-
-    fig_pca = go.Figure()
-    for idx, c_id in enumerate(ordered_c_ids):
-        sub = df_view[df_view['Cluster'] == c_id]
-        sub_plot = sub.sample(min(len(sub), 500), random_state=42)
-        seg_label = persona_map[c_id]['name']
-        fig_pca.add_trace(go.Scatter(
-            x=sub_plot['PC1'],
-            y=sub_plot['PC2'],
-            mode='markers',
-            name=seg_label,
-            marker=dict(size=5, color=seg_colors[idx % len(seg_colors)], opacity=0.78),
-            customdata=sub_plot[['CUST_ID', 'PURCHASES', 'CASH_ADVANCE']],
-            hovertemplate=(
-                "<b>%{customdata[0]}</b> (" + seg_label + ")<br>"
-                "PC1: %{x:.2f} | PC2: %{y:.2f}<br>"
-                f"{T['th_purch']}: $%{{customdata[1]:,.2f}}<br>"
-                f"{T['th_cash']}: $%{{customdata[2]:,.2f}}<extra></extra>"
-            )
-        ))
-    fig_pca.update_layout(
-        paper_bgcolor="#141310",
-        plot_bgcolor="#141310",
-        margin=dict(l=12, r=12, t=12, b=12),
-        height=330,
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
-        xaxis=dict(title=f"PC1 ({pc1_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-        yaxis=dict(title=f"PC2 ({pc2_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-        hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+# ------------------------------------------------------------------------------
+# TAB 2: DIREKTORI & SKRINING
+# ------------------------------------------------------------------------------
+with main_tab2:
+    df_filtered_tab2 = (
+        df_view[df_view['Segment_Name'] == st.session_state.active_segment].copy()
+        if st.session_state.active_segment != T["all_segments"]
+        else df_view.copy()
     )
-    st.plotly_chart(fig_pca, use_container_width=True, config={"displayModeBar": False})
 
-with an_right:
-    ev_tab1, ev_tab2 = st.tabs([T["an_chart_eval"], T["an_chart_var"]])
-    with ev_tab1:
-        fig_eval = make_subplots(specs=[[{"secondary_y": True}]])
-        fig_eval.add_trace(
-            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["inertias"], name="Inertia (WCSS)", mode="lines+markers", line=dict(color="#C9A24D", width=2.5), marker=dict(size=7, color="#C9A24D")),
-            secondary_y=False
+    t_ledger, t_strategy, t_screen = st.tabs([T["tab_dir"], T["tab_strat"], T["tab_screen"]])
+
+    with t_ledger:
+        s_col1, s_col2, s_col3 = st.columns([2, 1.2, 1])
+        with s_col1:
+            search_id = st.text_input("Cari Akun", placeholder=T["search_ph"], label_visibility="collapsed")
+        with s_col2:
+            risk_idx = st.selectbox("Filter Status", range(len(T["filter_opts"])), format_func=lambda i: T["filter_opts"][i], label_visibility="collapsed")
+        with s_col3:
+            export_cols = ['CUST_ID', 'Segment_Name', 'Decision_Status', 'CREDIT_LIMIT', 'BALANCE', 'PURCHASES', 'CASH_ADVANCE', 'PRC_FULL_PAYMENT']
+            csv_bytes = df_filtered_tab2[export_cols].to_csv(index=False).encode('utf-8')
+            st.download_button(label=f'{T["export_btn"]} ({len(df_filtered_tab2):,})', data=csv_bytes, file_name="nasabah_kartu_kredit.csv", mime="text/csv", use_container_width=True)
+
+        df_table = df_filtered_tab2.copy()
+        if search_id.strip():
+            df_table = df_table[df_table['CUST_ID'].str.contains(search_id.strip(), case=False, na=False)]
+        if risk_idx == 1:
+            df_table = df_table[df_table['Segment_Key'] == "cash_seekers"]
+        elif risk_idx == 2:
+            df_table = df_table[df_table['Segment_Key'] == "active_retail"]
+        elif risk_idx == 3:
+            df_table = df_table[(df_table['BALANCE'] / df_table['CREDIT_LIMIT'].replace(0, np.nan)) > 0.70]
+
+        tbody_rows = ""
+        for _, r in df_table.head(20).iterrows():
+            util_row = (r['BALANCE'] / r['CREDIT_LIMIT'] * 100) if r['CREDIT_LIMIT'] > 0 else 0
+            seg, s_key = r['Segment_Name'], r['Segment_Key']
+            badge_html = f'<span class="badge-risk">{seg}</span>' if s_key == "cash_seekers" else (f'<span class="badge-gold">{seg}</span>' if s_key == "active_retail" else f'<span class="badge-neutral">{seg}</span>')
+            raw_id = str(r["CUST_ID"])
+            masked_id = f'<span style="color:#9E978B;">&bull;&bull;&bull;&bull;</span> {raw_id[-4:]}' if len(raw_id) >= 4 else raw_id
+            tbody_rows += (
+                f'<tr>'
+                f'<td class="mono-num" style="font-weight:500;">{masked_id} <span style="color:#9E978B; font-size:11px;">({raw_id})</span></td>'
+                f'<td>{badge_html}</td>'
+                f'<td style="color:#9E978B; font-size:12px;">{r["Decision_Status"]}</td>'
+                f'<td class="num">{fmt_curr(r["CREDIT_LIMIT"])}</td>'
+                f'<td class="num">{fmt_curr(r["BALANCE"])}</td>'
+                f'<td class="num">{util_row:.1f}<span class="curr-dec">%</span></td>'
+                f'<td class="num">{fmt_curr(r["CASH_ADVANCE"])}</td>'
+                f'<td class="num" style="font-weight:500;">{fmt_curr(r["PURCHASES"], highlight_gold=True)}</td>'
+                f'</tr>'
+            )
+        if not tbody_rows:
+            tbody_rows = f'<tr><td colspan="8" style="text-align:center; color:#9E978B; padding:24px;">{T["no_match"]}</td></tr>'
+
+        st.markdown(
+            f'<div class="table-wrapper"><table class="obsidian-table"><thead><tr>'
+            f'<th>{T["th_id"]}</th><th>{T["th_seg"]}</th><th>{T["th_act"]}</th>'
+            f'<th class="num">{T["th_lim"]}</th><th class="num">{T["th_bal"]}</th>'
+            f'<th class="num">{T["th_util"]}</th><th class="num">{T["th_cash"]}</th><th class="num">{T["th_purch"]}</th>'
+            f'</tr></thead><tbody>{tbody_rows}</tbody></table></div>',
+            unsafe_allow_html=True
         )
-        fig_eval.add_trace(
-            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Skor Silhouette", mode="lines+markers", line=dict(color="#F5F2EB", width=2, dash="dot"), marker=dict(size=6, color="#F5F2EB")),
-            secondary_y=True
+
+    with t_strategy:
+        prof_df = df_view.groupby('Cluster')[feature_cols].mean()
+        prof_counts = df_view['Cluster'].value_counts()
+        prof_rows = ""
+        for c_id in ordered_c_ids:
+            row = prof_df.loc[c_id]
+            seg, dec, s_key = persona_map[c_id]['name'], persona_map[c_id]['decision'], persona_map[c_id]['key']
+            badge_cls = "badge-risk" if s_key == "cash_seekers" else ("badge-gold" if s_key == "active_retail" else "badge-neutral")
+            prof_rows += (
+                f'<tr>'
+                f'<td><span class="{badge_cls}">{seg}</span></td>'
+                f'<td style="color:#F5F2EB; font-size:12px;">{dec}</td>'
+                f'<td class="num">{int(prof_counts[c_id]):,}</td>'
+                f'<td class="num">{fmt_curr(row["CREDIT_LIMIT"])}</td>'
+                f'<td class="num">{fmt_curr(row["BALANCE"])}</td>'
+                f'<td class="num">{fmt_curr(row["PURCHASES"])}</td>'
+                f'<td class="num">{fmt_curr(row["CASH_ADVANCE"])}</td>'
+                f'<td class="num">{row["PRC_FULL_PAYMENT"]*100:.1f}<span class="curr-dec">%</span></td>'
+                f'</tr>'
+            )
+        st.markdown(
+            f'<div class="table-wrapper"><table class="obsidian-table"><thead><tr>'
+            f'<th>{T["th_persona"]}</th><th>{T["th_policy"]}</th><th class="num">{T["th_accts"]}</th>'
+            f'<th class="num">{T["th_avglim"]}</th><th class="num">{T["th_avgbal"]}</th>'
+            f'<th class="num">{T["th_avgpurch"]}</th><th class="num">{T["th_avgcash"]}</th><th class="num">{T["th_fullpay"]}</th>'
+            f'</tr></thead><tbody>{prof_rows}</tbody></table></div>',
+            unsafe_allow_html=True
         )
-        fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C9A24D")
-        fig_eval.update_layout(
+
+    with t_screen:
+        st.markdown(f'<div style="font-size:13px; color:#9E978B; margin-bottom:14px;">{T["screen_desc"]}</div>', unsafe_allow_html=True)
+        wib_now = lambda: datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S WIB")
+        if "screen_state" not in st.session_state:
+            st.session_state.screen_state = {
+                "name": "Aditya Pratama", "cust_id": "C9901", "limit": 5000.0,
+                "balance": 1200.0, "oneoff": 1800.0, "install": 900.0,
+                "cash": 0.0, "fullpay": 75, "timestamp": wib_now()
+            }
+
+        scr_left, scr_right = st.columns([1.35, 1])
+        with scr_left:
+            with st.form("screening_form", clear_on_submit=False):
+                st.markdown(f'<div class="section-title" style="margin-bottom:12px;">{T["single_title"]}</div>', unsafe_allow_html=True)
+                id_col1, id_col2 = st.columns([1.4, 1])
+                with id_col1:
+                    f_name = st.text_input(T["in_name"], value=st.session_state.screen_state["name"])
+                with id_col2:
+                    f_custid = st.text_input(T["in_custid"], value=st.session_state.screen_state["cust_id"])
+                in1, in2, in3 = st.columns(3)
+                with in1:
+                    f_limit = st.number_input(T["in_limit"], min_value=100.0, max_value=50000.0, value=st.session_state.screen_state["limit"], step=250.0)
+                    f_balance = st.number_input(T["in_bal"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["balance"], step=100.0)
+                with in2:
+                    f_oneoff = st.number_input(T["in_oneoff"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["oneoff"], step=100.0)
+                    f_install = st.number_input(T["in_install"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["install"], step=100.0)
+                with in3:
+                    f_cash = st.number_input(T["in_cash"], min_value=0.0, max_value=50000.0, value=st.session_state.screen_state["cash"], step=100.0)
+                    f_fullpay = st.slider(T["in_fullpay"], min_value=0, max_value=100, value=st.session_state.screen_state["fullpay"])
+
+                if st.form_submit_button(T["btn_analyze"], use_container_width=True):
+                    st.session_state.screen_state = {
+                        "name": f_name.strip() or "Nasabah Tanpa Nama",
+                        "cust_id": f_custid.strip() or "C9999",
+                        "limit": f_limit, "balance": f_balance, "oneoff": f_oneoff,
+                        "install": f_install, "cash": f_cash, "fullpay": f_fullpay,
+                        "timestamp": wib_now()
+                    }
+
+        st_data = st.session_state.screen_state
+        median_vec = df[feature_cols].median().to_dict()
+        median_vec.update({
+            'CREDIT_LIMIT': st_data['limit'],
+            'BALANCE': st_data['balance'],
+            'ONEOFF_PURCHASES': st_data['oneoff'],
+            'INSTALLMENTS_PURCHASES': st_data['install'],
+            'PURCHASES': st_data['oneoff'] + st_data['install'],
+            'CASH_ADVANCE': st_data['cash'],
+            'PRC_FULL_PAYMENT': st_data['fullpay'] / 100.0,
+            'PURCHASES_FREQUENCY': 0.85 if (st_data['oneoff'] + st_data['install']) > 500 else 0.15,
+            'ONEOFF_PURCHASES_FREQUENCY': 0.50 if st_data['oneoff'] > 200 else 0.05,
+            'PURCHASES_INSTALLMENTS_FREQUENCY': 0.50 if st_data['install'] > 200 else 0.05,
+            'CASH_ADVANCE_FREQUENCY': 0.45 if st_data['cash'] > 300 else 0.0
+        })
+        input_df = pd.DataFrame([median_vec])[feature_cols]
+        for col in skewed_cols:
+            input_df[col] = np.log1p(input_df[col].clip(lower=0))
+        pred_cluster = int(model.predict(pca.transform(imputer.transform(scaler.transform(input_df))))[0])
+        pred_info = persona_map[pred_cluster]
+
+        with scr_right:
+            util_sim = (st_data['balance'] / st_data['limit'] * 100) if st_data['limit'] > 0 else 0
+            st.markdown(
+                f'<div class="advisory-box" style="height: 100%; margin-bottom:0;">'
+                f'<div class="advisory-tag">{T["screen_res_tag"]} &middot; {pred_info["tag"]}</div>'
+                f'<div style="font-size:13px; color:#F5F2EB; font-weight:500;">{st_data["name"]} <span class="mono-num" style="color:#9E978B;">({st_data["cust_id"]})</span></div>'
+                f'<div class="advisory-title" style="font-size:18px; margin-top:4px;">{pred_info["name"]}</div>'
+                f'<div style="font-size:13px; color:#C9A24D; font-weight:600; margin-bottom:10px;">{T["policy_dec"]}: {pred_info["decision"]}</div>'
+                f'<div class="advisory-desc" style="margin-bottom:14px;">{pred_info["action"]}</div>'
+                f'<div style="border-top:1px solid #26231D; padding-top:10px; font-size:12px; color:#9E978B; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">'
+                f'<span>{T["sim_util"]}: <strong class="mono-num" style="color:#F5F2EB;">{util_sim:.1f}%</strong></span>'
+                f'<span>{T["tot_purch"]}: {fmt_curr(st_data["oneoff"] + st_data["install"])}</span>'
+                f'<span>{T["assessed_at"]} <strong class="mono-num" style="color:#F5F2EB;">{st_data["timestamp"]}</strong></span>'
+                f'</div></div>',
+                unsafe_allow_html=True
+            )
+
+        st.markdown(f'<div class="section-title" style="margin: 16px 0 8px 2px;">{T["batch_title"]}</div>', unsafe_allow_html=True)
+        uploaded_file = st.file_uploader("Unggah dataset nasabah baru", type=["csv", "xlsx"], label_visibility="collapsed")
+        if uploaded_file is not None:
+            try:
+                new_df = pd.read_csv(uploaded_file) if uploaded_file.name.endswith(".csv") else pd.read_excel(uploaded_file)
+                missing_cols = [c for c in feature_cols if c not in new_df.columns]
+                if missing_cols:
+                    st.error(f"{T['missing_cols']}: {', '.join(missing_cols)}")
+                else:
+                    proc_new = new_df[feature_cols].copy()
+                    for col in skewed_cols:
+                        proc_new[col] = np.log1p(proc_new[col].clip(lower=0))
+                    preds = model.predict(pca.transform(imputer.transform(scaler.transform(proc_new))))
+                    new_df['Segmen_Perilaku'] = [persona_map[c]['name'] for c in preds]
+                    new_df['Keputusan_Kebijakan_Kredit'] = [persona_map[c]['decision'] for c in preds]
+                    st.success(f"{T['batch_success']} {len(new_df):,} {T['accts']}.")
+                    st.download_button(label=T["batch_dl"], data=new_df.to_csv(index=False).encode('utf-8'), file_name="hasil_skrining_nasabah.csv", mime="text/csv")
+            except Exception as e:
+                st.error(f"Terjadi kesalahan: {e}")
+
+# ------------------------------------------------------------------------------
+# TAB 3: ANALISIS & METODOLOGI
+# ------------------------------------------------------------------------------
+with main_tab3:
+    an_left, an_right = st.columns([1.15, 1])
+
+    with an_left:
+        st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_pca"]}</div>', unsafe_allow_html=True)
+        seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
+        pc1_var = eval_metrics["var_ratio"][0] * 100
+        pc2_var = eval_metrics["var_ratio"][1] * 100
+
+        fig_pca = go.Figure()
+        for idx, c_id in enumerate(ordered_c_ids):
+            sub = df_view[df_view['Cluster'] == c_id]
+            sub_plot = sub.sample(min(len(sub), 500), random_state=42)
+            seg_label = persona_map[c_id]['name']
+            fig_pca.add_trace(go.Scatter(
+                x=sub_plot['PC1'],
+                y=sub_plot['PC2'],
+                mode='markers',
+                name=seg_label,
+                marker=dict(size=5, color=seg_colors[idx % len(seg_colors)], opacity=0.78),
+                customdata=sub_plot[['CUST_ID', 'PURCHASES', 'CASH_ADVANCE']],
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b> (" + seg_label + ")<br>"
+                    "PC1: %{x:.2f} | PC2: %{y:.2f}<br>"
+                    f"{T['th_purch']}: $%{{customdata[1]:,.2f}}<br>"
+                    f"{T['th_cash']}: $%{{customdata[2]:,.2f}}<extra></extra>"
+                )
+            ))
+        fig_pca.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
             margin=dict(l=12, r=12, t=12, b=12),
-            height=292,
+            height=330,
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
-            xaxis=dict(title="Jumlah Klaster (K)", dtick=1, showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            yaxis=dict(title="Inertia (WCSS)", title_font=dict(color="#C9A24D", size=11), showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            yaxis2=dict(title="Skor Silhouette", title_font=dict(color="#F5F2EB", size=11), showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            xaxis=dict(title=f"PC1 ({pc1_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            yaxis=dict(title=f"PC2 ({pc2_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
-        st.plotly_chart(fig_eval, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_pca, use_container_width=True, config={"displayModeBar": False})
 
-    with ev_tab2:
-        n_comp_plot = 10
-        comp_labels = [f"PC{i+1}" for i in range(n_comp_plot)]
-        ind_var = [v * 100 for v in eval_metrics["var_ratio"][:n_comp_plot]]
-        cum_var = [v * 100 for v in eval_metrics["cum_var"][:n_comp_plot]]
-        bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(201, 162, 77, 0.28)" for i in range(n_comp_plot)]
+    with an_right:
+        ev_tab1, ev_tab2 = st.tabs([T["an_chart_eval"], T["an_chart_var"]])
+        with ev_tab1:
+            fig_eval = make_subplots(specs=[[{"secondary_y": True}]])
+            fig_eval.add_trace(
+                go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["inertias"], name="Inertia (WCSS)", mode="lines+markers", line=dict(color="#C9A24D", width=2.5), marker=dict(size=7, color="#C9A24D")),
+                secondary_y=False
+            )
+            fig_eval.add_trace(
+                go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Skor Silhouette", mode="lines+markers", line=dict(color="#F5F2EB", width=2, dash="dot"), marker=dict(size=6, color="#F5F2EB")),
+                secondary_y=True
+            )
+            fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C9A24D")
+            fig_eval.update_layout(
+                paper_bgcolor="#141310",
+                plot_bgcolor="#141310",
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=292,
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
+                xaxis=dict(title="Jumlah Klaster (K)", dtick=1, showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                yaxis=dict(title="Inertia (WCSS)", title_font=dict(color="#C9A24D", size=11), showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                yaxis2=dict(title="Skor Silhouette", title_font=dict(color="#F5F2EB", size=11), showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            )
+            st.plotly_chart(fig_eval, use_container_width=True, config={"displayModeBar": False})
 
-        fig_var = go.Figure()
-        fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Varians Individu (%)", marker_color=bar_cols_var))
-        fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Varians Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=6, color="#F5F2EB")))
-        fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#C9A24D")
-        fig_var.update_layout(
-            paper_bgcolor="#141310",
-            plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=12, b=12),
-            height=292,
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
-            xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            yaxis=dict(title="Varians Dijelaskan (%)", showgrid=True, gridcolor="#1F1D18", range=[0, 105], tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
-        )
-        st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
+        with ev_tab2:
+            n_comp_plot = 10
+            comp_labels = [f"PC{i+1}" for i in range(n_comp_plot)]
+            ind_var = [v * 100 for v in eval_metrics["var_ratio"][:n_comp_plot]]
+            cum_var = [v * 100 for v in eval_metrics["cum_var"][:n_comp_plot]]
+            bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(201, 162, 77, 0.28)" for i in range(n_comp_plot)]
 
-st.markdown(
-    f'<div class="analysis-grid">'
-    f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s1_num"]}</div><div class="analysis-step-title">{T["an_s1_title"]}</div><div class="analysis-step-body">{T["an_s1_body"]}</div></div>'
-    f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s2_num"]}</div><div class="analysis-step-title">{T["an_s2_title"]}</div><div class="analysis-step-body">{T["an_s2_body"]}</div></div>'
-    f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s3_num"]}</div><div class="analysis-step-title">{T["an_s3_title"]}</div><div class="analysis-step-body">{T["an_s3_body"]}</div></div>'
-    f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s4_num"]}</div><div class="analysis-step-title">{T["an_s4_title"]}</div><div class="analysis-step-body">{T["an_s4_body"]}</div></div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
+            fig_var = go.Figure()
+            fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Varians Individu (%)", marker_color=bar_cols_var))
+            fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Varians Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=6, color="#F5F2EB")))
+            fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#C9A24D")
+            fig_var.update_layout(
+                paper_bgcolor="#141310",
+                plot_bgcolor="#141310",
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=292,
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
+                xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                yaxis=dict(title="Varians Dijelaskan (%)", showgrid=True, gridcolor="#1F1D18", range=[0, 105], tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            )
+            st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
+
+    st.markdown(
+        f'<div class="analysis-grid">'
+        f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s1_num"]}</div><div class="analysis-step-title">{T["an_s1_title"]}</div><div class="analysis-step-body">{T["an_s1_body"]}</div></div>'
+        f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s2_num"]}</div><div class="analysis-step-title">{T["an_s2_title"]}</div><div class="analysis-step-body">{T["an_s2_body"]}</div></div>'
+        f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s3_num"]}</div><div class="analysis-step-title">{T["an_s3_title"]}</div><div class="analysis-step-body">{T["an_s3_body"]}</div></div>'
+        f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s4_num"]}</div><div class="analysis-step-title">{T["an_s4_title"]}</div><div class="analysis-step-body">{T["an_s4_body"]}</div></div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
