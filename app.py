@@ -92,104 +92,6 @@ html, body, [class*="css"], .stApp {
     color: #F5F2EB;
 }
 
-/* Kartu Kredit Segmen (4 Kolom dengan Hover Lift & Shimmer) */
-@keyframes floatSubtle {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
-}
-
-.cc-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
-}
-.cc-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    padding: 16px 18px;
-    background: linear-gradient(135deg, #1B1812 0%, #11100D 58%, #1F190E 100%);
-    border: 1px solid #2A251C;
-    min-height: 164px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-}
-.cc-card::after {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -75%;
-    width: 50%;
-    height: 200%;
-    background: linear-gradient(90deg, transparent, rgba(201, 162, 77, 0.14), transparent);
-    transform: rotate(24deg);
-    transition: left 0.55s ease;
-    pointer-events: none;
-}
-.cc-card:hover {
-    border-color: #C9A24D;
-    transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-}
-.cc-card:hover::after {
-    left: 135%;
-}
-.cc-card-active {
-    background: linear-gradient(135deg, #282114 0%, #15130E 55%, #2D2312 100%);
-    border: 1.5px solid #C9A24D;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 162, 77, 0.25);
-    animation: floatSubtle 4.2s ease-in-out infinite;
-}
-.cc-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-.cc-chip {
-    width: 28px;
-    height: 20px;
-    border-radius: 4px;
-    border: 1px solid rgba(201, 162, 77, 0.55);
-    background: linear-gradient(135deg, rgba(201, 162, 77, 0.28), rgba(201, 162, 77, 0.06));
-}
-.cc-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    color: #F5F2EB;
-    margin-top: 10px;
-}
-.cc-persona {
-    font-size: 13px;
-    font-weight: 600;
-    color: #F5F2EB;
-    margin-top: 2px;
-}
-.cc-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    border-top: 1px solid rgba(245, 242, 235, 0.08);
-    padding-top: 10px;
-    margin-top: 10px;
-}
-.cc-meta-lbl {
-    font-size: 9.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #9E978B;
-}
-.cc-meta-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #F5F2EB;
-}
-
 .obsidian-card {
     background-color: #141310;
     border: 1px solid #26231D;
@@ -511,8 +413,8 @@ def fmt_curr(value, highlight_gold=False):
 # 2. KAMUS TEKS BAHASA INDONESIA
 # ==============================================================================
 T = {
-    "sec1_kicker": "01 · PORTOFOLIO & KARTU SEGMEN",
-    "sec1_title": "Kartu Segmen Nasabah & Ringkasan KPI",
+    "sec1_kicker": "01 · PORTOFOLIO & RINGKASAN",
+    "sec1_title": "Ringkasan KPI Portofolio",
     "sec2_kicker": "02 · POLA TRANSAKSI & OPERASIONAL",
     "sec2_title": "Tren Pengeluaran, Direktori Akun & Skrining Kredit",
     "sec3_kicker": "03 · VALIDASI MODEL UNSUPERVISED",
@@ -532,9 +434,6 @@ T = {
     "kpi_fullpay": "Kedisiplinan Bayar Penuh",
     "next_cutoff": "Jendela Observasi",
     "obs_window_val": "6 Bulan",
-    "cc_limit_lbl": "Limit Rata-rata",
-    "cc_util_lbl": "Utilisasi",
-    "cc_active_badge": "AKTIF",
     "tab_trend": "TREN PENGELUARAN (6 BULAN)",
     "tab_map": "PETA BELANJA RITEL VS. TARIK TUNAI",
     "vol_title": "Volume Transaksi &middot; 6 Bulan",
@@ -654,7 +553,7 @@ def build_production_model(df_in):
     labels = model.fit_predict(X_pca)
 
     agglo = AgglomerativeClustering(n_clusters=4, linkage='ward')
-    labels_agg = agglo.fit_predict(X_pca)
+    _ = agglo.fit_predict(X_pca)
 
     df_labeled = df_in.copy()
     df_labeled['Cluster'] = labels
@@ -761,7 +660,6 @@ hero_html = f"""
     overflow: hidden;
   }}
 
-  /* Navbar pill */
   .nav {{
     display: flex;
     justify-content: space-between;
@@ -835,7 +733,6 @@ hero_html = f"""
     50% {{ transform: scale(1.45); opacity: 0.45; }}
   }}
 
-  /* Hero Stage */
   .hero {{
     position: relative;
     border-radius: 16px;
@@ -919,7 +816,6 @@ hero_html = f"""
     color: #8C8578;
   }}
 
-  /* Right Stage: Floating 3D Flip Card + Orbiting Tag */
   .stage {{
     position: relative;
     display: flex;
@@ -1081,9 +977,9 @@ hero_html = f"""
 </head>
 <body id="rootBody">
   <div class="nav">
-    <div class="brand"><span class="dot"></span>CARD ATLAS &middot; 6M</div>
+    <div class="brand"><span class="dot"></span>INTELIJEN KARTU KREDIT &middot; 6M</div>
     <div class="nav-mid">
-      <span onclick="scrollParent('kartu-kpi')">Kartu &amp; KPI</span>
+      <span onclick="scrollParent('ringkasan-kpi')">Ringkasan KPI</span>
       <span onclick="scrollParent('telemetri-operasional')">Telemetri</span>
       <span onclick="scrollParent('telemetri-operasional')">Skrining</span>
       <span onclick="scrollParent('analisis-metodologi')">Analisis PCA</span>
@@ -1103,7 +999,7 @@ hero_html = f"""
         <strong>log1p + Z-Score + KNNImputer + PCA + K-Means</strong>. Arahkan kursor atau klik kartu di samping untuk membalik &amp; mengganti persona.
       </div>
       <div class="cta-row">
-        <button class="btn-gold" onclick="scrollParent('kartu-kpi')">Eksplorasi Portofolio &darr;</button>
+        <button class="btn-gold" onclick="scrollParent('ringkasan-kpi')">Eksplorasi Portofolio &darr;</button>
         <button class="btn-ghost" onclick="nextPersona()">Ganti Kartu Segmen &#8635;</button>
         <button class="btn-ghost" onclick="flipCard()">Balik Kartu &#8644;</button>
       </div>
@@ -1227,10 +1123,10 @@ hero_html = f"""
 components.html(hero_html, height=430, scrolling=False)
 
 # ==============================================================================
-# 5. BAGIAN 1 (SCROLL): KARTU SEGMEN & RINGKASAN KPI
+# 5. BAGIAN 1 (SCROLL): FILTER SEGMEN & RINGKASAN KPI
 # ==============================================================================
 st.markdown(
-    f'<div id="kartu-kpi" class="lp-sec-head">'
+    f'<div id="ringkasan-kpi" class="lp-sec-head">'
     f'<div><div class="lp-sec-kicker">{T["sec1_kicker"]}</div><div class="lp-sec-title">{T["sec1_title"]}</div></div>'
     f'</div>',
     unsafe_allow_html=True
@@ -1238,7 +1134,7 @@ st.markdown(
 
 sel_col1, sel_col2 = st.columns([2.4, 1.6])
 with sel_col1:
-    st.markdown('<div class="section-title" style="padding-top:8px;">PILIH SEGMEN UNTUK MENYARING KARTU, KPI &amp; GRAFIK</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title" style="padding-top:8px;">PILIH SEGMEN UNTUK MENYARING KPI, GRAFIK &amp; DIREKTORI</div>', unsafe_allow_html=True)
 with sel_col2:
     selected_segment = st.selectbox(
         "Segmen Nasabah",
@@ -1247,39 +1143,6 @@ with sel_col2:
         label_visibility="collapsed"
     )
     st.session_state.active_segment = selected_segment
-
-cc_cards_html = ""
-for idx, c_id in enumerate(ordered_c_ids):
-    sub_c = df_view[df_view['Cluster'] == c_id]
-    c_lim = sub_c['CREDIT_LIMIT'].mean()
-    c_bal = sub_c['BALANCE'].mean()
-    c_util = min((c_bal / c_lim) * 100, 100.0) if c_lim > 0 else 0.0
-    p_info = persona_map[c_id]
-    is_active = (selected_segment == p_info['name'])
-    active_cls = " cc-card-active" if is_active else ""
-
-    if p_info['key'] == "cash_seekers":
-        badge = f'<span class="badge-risk">{p_info["tag"]}</span>'
-    elif p_info['key'] == "active_retail":
-        badge = f'<span class="badge-gold">{p_info["tag"]}</span>'
-    else:
-        badge = f'<span class="badge-neutral">{p_info["tag"]}</span>'
-
-    active_tag = f'<span class="badge-gold">{T["cc_active_badge"]}</span>' if is_active else ""
-    masked_pan = f"&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {4001 + idx}"
-
-    cc_cards_html += (
-        f'<div class="cc-card{active_cls}">'
-        f'<div class="cc-top"><div style="display:flex; align-items:center; gap:8px;"><div class="cc-chip"></div>{badge}</div>{active_tag}</div>'
-        f'<div><div class="cc-num">{masked_pan}</div><div class="cc-persona">{p_info["name"]}</div></div>'
-        f'<div class="cc-bottom">'
-        f'<div><div class="cc-meta-lbl">{T["cc_limit_lbl"]}</div><div class="cc-meta-val" style="color:#C9A24D;">${c_lim:,.0f}</div></div>'
-        f'<div style="text-align:right;"><div class="cc-meta-lbl">{T["cc_util_lbl"]}</div><div class="cc-meta-val">{c_util:.1f}%</div></div>'
-        f'</div>'
-        f'</div>'
-    )
-
-st.markdown(f'<div class="cc-grid">{cc_cards_html}</div>', unsafe_allow_html=True)
 
 if selected_segment != T["all_segments"]:
     df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
