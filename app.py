@@ -44,6 +44,8 @@ html, body, [class*="css"], .stApp {
 .block-container {
     padding-top: 1.25rem !important;
     padding-bottom: 3.5rem !important;
+    padding-left: 2.2rem !important;
+    padding-right: 2.2rem !important;
     max-width: 1360px !important;
 }
 
@@ -308,7 +310,8 @@ div[data-testid="stPlotlyChart"] {
     background-color: #141310 !important;
     border: 1px solid #26231D !important;
     border-radius: 8px !important;
-    padding: 10px 12px !important;
+    padding: 12px 14px !important;
+    overflow: hidden !important;
 }
 div[data-testid="stForm"] {
     background-color: #141310 !important;
@@ -484,6 +487,13 @@ T = {
     "an_s4_num": "TAHAP 04 · IMPLIKASI KEBIJAKAN",
     "an_s4_title": "4 Persona & Strategi Risiko",
     "an_s4_body": "Memetakan tiap klaster ke strategi kebijakan kredit: tahan/batasi tarik tunai pada risiko tinggi, naikkan limit otomatis pada ritel aktif, tawarkan cicilan 0%, dan aktivasi nasabah pasif."
+}
+
+SHORT_LEGEND = {
+    "cash_seekers": "Tarik Tunai",
+    "active_retail": "Ritel Aktif",
+    "installment_shoppers": "Cicilan Rutin",
+    "dormant": "Pasif / Dormant"
 }
 
 # ==============================================================================
@@ -1183,8 +1193,8 @@ with main_tab1:
             fig_trend.update_layout(
                 paper_bgcolor="#141310",
                 plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=16, b=12),
-                height=290,
+                margin=dict(l=16, r=16, t=18, b=16),
+                height=310,
                 bargap=0.38,
                 xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
                 yaxis=dict(showgrid=True, gridcolor="#1F1D18", zeroline=False, tickprefix="$", tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
@@ -1206,11 +1216,12 @@ with main_tab1:
                 sub = df_view[df_view['Cluster'] == c_id]
                 sub_plot = sub.sample(min(len(sub), 450), random_state=42)
                 seg_label = persona_map[c_id]['name']
+                leg_label = SHORT_LEGEND.get(persona_map[c_id]['key'], seg_label)
                 fig_map.add_trace(go.Scatter(
                     x=sub_plot['PURCHASES'],
                     y=sub_plot['CASH_ADVANCE'],
                     mode='markers',
-                    name=seg_label,
+                    name=leg_label,
                     marker=dict(size=5.5, color=seg_colors[idx % len(seg_colors)], opacity=0.78),
                     customdata=sub_plot[['CUST_ID', 'CREDIT_LIMIT']],
                     hovertemplate=(
@@ -1223,9 +1234,16 @@ with main_tab1:
             fig_map.update_layout(
                 paper_bgcolor="#141310",
                 plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=12, b=12),
-                height=322,
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(color="#9E978B", size=11)),
+                margin=dict(l=16, r=120, t=22, b=16),
+                height=345,
+                legend=dict(
+                    orientation="v",
+                    yanchor="top",
+                    y=0.98,
+                    xanchor="left",
+                    x=1.02,
+                    font=dict(color="#9E978B", size=11, family="Plus Jakarta Sans")
+                ),
                 xaxis=dict(title=T["xaxis_purch"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
                 yaxis=dict(title=T["yaxis_cash"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
                 hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
@@ -1463,10 +1481,9 @@ with main_tab2:
                 st.error(f"Terjadi kesalahan: {e}")
 
 # ------------------------------------------------------------------------------
-# TAB 3: ANALISIS & METODOLOGI (MULAI DARI EDA -> PCA -> K-MEANS)
+# TAB 3: ANALISIS & METODOLOGI
 # ------------------------------------------------------------------------------
 with main_tab3:
-    # --- Sub-bagian A: Ringkasan Diagnostik EDA ---
     st.markdown(f'<div class="section-title" style="margin-bottom:10px;">{T["eda_sec_title"]}</div>', unsafe_allow_html=True)
     e1, e2, e3, e4 = st.columns(4)
     with e1:
@@ -1508,8 +1525,7 @@ with main_tab3:
 
     st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
-    # --- Sub-bagian B: Visualisasi EDA (Distribusi Fitur & Korelasi Pearson) ---
-    eda_left, eda_right = st.columns([1.15, 1])
+    eda_left, eda_right = st.columns([1.1, 1.15])
     with eda_left:
         eda_t1, eda_t2 = st.tabs([T["eda_tab_dist"], T["eda_tab_corr"]])
         with eda_t1:
@@ -1535,8 +1551,8 @@ with main_tab3:
             fig_hist.update_layout(
                 paper_bgcolor="#141310",
                 plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=12, b=12),
-                height=265,
+                margin=dict(l=16, r=16, t=16, b=16),
+                height=280,
                 xaxis=dict(title=f"{pick_feat} ({use_log_eda}) · Skew awal: {skew_val:.2f}", showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
                 yaxis=dict(title="Frekuensi Akun", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
                 hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
@@ -1560,15 +1576,14 @@ with main_tab3:
             fig_corr.update_layout(
                 paper_bgcolor="#141310",
                 plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=12, b=12),
-                height=315,
+                margin=dict(l=16, r=16, t=16, b=16),
+                height=330,
                 xaxis=dict(tickangle=-35, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
                 yaxis=dict(tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
                 hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
             )
             st.plotly_chart(fig_corr, use_container_width=True, config={"displayModeBar": False})
 
-    # --- Sub-bagian C: Proyeksi PCA ---
     with eda_right:
         st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_pca"]}</div>', unsafe_allow_html=True)
         seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
@@ -1580,11 +1595,12 @@ with main_tab3:
             sub = df_view[df_view['Cluster'] == c_id]
             sub_plot = sub.sample(min(len(sub), 500), random_state=42)
             seg_label = persona_map[c_id]['name']
+            leg_label = SHORT_LEGEND.get(persona_map[c_id]['key'], seg_label)
             fig_pca.add_trace(go.Scatter(
                 x=sub_plot['PC1'],
                 y=sub_plot['PC2'],
                 mode='markers',
-                name=seg_label,
+                name=leg_label,
                 marker=dict(size=5, color=seg_colors[idx % len(seg_colors)], opacity=0.78),
                 customdata=sub_plot[['CUST_ID', 'PURCHASES', 'CASH_ADVANCE']],
                 hovertemplate=(
@@ -1597,9 +1613,16 @@ with main_tab3:
         fig_pca.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=12, b=12),
-            height=330,
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
+            margin=dict(l=16, r=120, t=22, b=16),
+            height=345,
+            legend=dict(
+                orientation="v",
+                yanchor="top",
+                y=0.98,
+                xanchor="left",
+                x=1.02,
+                font=dict(color="#9E978B", size=11, family="Plus Jakarta Sans")
+            ),
             xaxis=dict(title=f"PC1 ({pc1_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             yaxis=dict(title=f"PC2 ({pc2_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
@@ -1608,7 +1631,6 @@ with main_tab3:
 
     st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
-    # --- Sub-bagian D: Evaluasi Elbow & Silhouette serta Varians PCA ---
     ev_col1, ev_col2 = st.columns(2)
     with ev_col1:
         st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_eval"]}</div>', unsafe_allow_html=True)
@@ -1618,19 +1640,19 @@ with main_tab3:
             secondary_y=False
         )
         fig_eval.add_trace(
-            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Skor Silhouette", mode="lines+markers", line=dict(color="#F5F2EB", width=2, dash="dot"), marker=dict(size=6, color="#F5F2EB")),
+            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Silhouette", mode="lines+markers", line=dict(color="#F5F2EB", width=2, dash="dot"), marker=dict(size=6, color="#F5F2EB")),
             secondary_y=True
         )
         fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C9A24D")
         fig_eval.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=12, b=12),
-            height=292,
+            margin=dict(l=16, r=16, t=42, b=16),
+            height=305,
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
             xaxis=dict(title="Jumlah Klaster (K)", dtick=1, showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             yaxis=dict(title="Inertia (WCSS)", title_font=dict(color="#C9A24D", size=11), showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            yaxis2=dict(title="Skor Silhouette", title_font=dict(color="#F5F2EB", size=11), showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            yaxis2=dict(title="Silhouette", title_font=dict(color="#F5F2EB", size=11), showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_eval, use_container_width=True, config={"displayModeBar": False})
@@ -1644,14 +1666,14 @@ with main_tab3:
         bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(201, 162, 77, 0.28)" for i in range(n_comp_plot)]
 
         fig_var = go.Figure()
-        fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Varians Individu (%)", marker_color=bar_cols_var))
-        fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Varians Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=6, color="#F5F2EB")))
+        fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Individu (%)", marker_color=bar_cols_var))
+        fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=6, color="#F5F2EB")))
         fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#C9A24D")
         fig_var.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=12, b=12),
-            height=292,
+            margin=dict(l=16, r=16, t=42, b=16),
+            height=305,
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
             xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             yaxis=dict(title="Varians Dijelaskan (%)", showgrid=True, gridcolor="#1F1D18", range=[0, 105], tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
@@ -1659,7 +1681,6 @@ with main_tab3:
         )
         st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
 
-    # --- Sub-bagian E: 4 Kartu Metodologi ---
     st.markdown(
         f'<div class="analysis-grid">'
         f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s1_num"]}</div><div class="analysis-step-title">{T["an_s1_title"]}</div><div class="analysis-step-body">{T["an_s1_body"]}</div></div>'
