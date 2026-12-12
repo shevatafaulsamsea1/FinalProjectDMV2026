@@ -6,9 +6,10 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from datetime import datetime, timezone, timedelta
 from sklearn.preprocessing import StandardScaler
+from sklearn.impute import KNNImputer
 from sklearn.decomposition import PCA
-from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_score
+from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.metrics import silhouette_score, davies_bouldin_score, calinski_harabasz_score
 
 # ==============================================================================
 # 1. KONFIGURASI HALAMAN & SISTEM TIPOGRAFI (PLUS JAKARTA SANS + JETBRAINS MONO)
@@ -358,40 +359,40 @@ table.obsidian-table tbody td {
     border-radius: 4px;
 }
 
-/* Analysis Step Cards */
+/* Row 2: 4 Tahapan Analisis Sejajar 1 Baris */
 .analysis-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 14px;
 }
 .analysis-step {
     background-color: #141310;
     border: 1px solid #26231D;
     border-radius: 8px;
-    padding: 16px 20px;
+    padding: 14px 16px;
 }
 .analysis-step:hover {
     border-color: #4A3E24;
 }
 .analysis-step-num {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     color: #C9A24D;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 .analysis-step-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: #F5F2EB;
     margin-bottom: 6px;
 }
 .analysis-step-body {
-    font-size: 12.5px;
+    font-size: 12px;
     color: #9E978B;
-    line-height: 1.55;
+    line-height: 1.5;
 }
 
 div[data-testid="stPlotlyChart"] {
@@ -458,6 +459,7 @@ button[data-baseweb="tab"] {
     color: #8C8578 !important;
     background-color: transparent !important;
     padding: 8px 14px !important;
+    white-space: nowrap !important;
 }
 button[data-baseweb="tab"]:hover {
     color: #F5F2EB !important;
@@ -572,35 +574,22 @@ T = {
     "batch_success": "Berhasil memproses skrining untuk",
     "batch_dl": "Unduh Hasil Skrining (.csv)",
     "missing_cols": "Kolom wajib berikut tidak ditemukan",
-    # Tab Analisis Statistik
-    "an_banner_tag": "UNSUPERVISED MACHINE LEARNING & STUDI EMPIRIS",
-    "an_banner_title": "Arsitektur Segmentasi Perilaku Nasabah & Pemodelan Risiko Kredit",
-    "an_banner_desc": "Alur kerja statistik menyeluruh pada 8.950 akun kartu kredit aktif dengan 17 variabel transaksi. Menggabungkan imputasi median tahan outlier, stabilisasi skewness log1p, Principal Component Analysis (PCA), dan klasterisasi K-Means yang divalidasi silang dengan Agglomerative Hierarchical Clustering.",
-    "an_m1_lbl": "Dataset & Fitur",
-    "an_m1_val": "8.950 × 17",
-    "an_m1_sub": "Imputasi median pada 314 data kosong",
-    "an_m2_lbl": "Stabilisasi Skewness",
-    "an_m2_sub": "Transformasi log1p (skewness > 1,0)",
-    "an_m3_lbl": "Varians PCA Terjaga",
-    "an_m3_sub": "7 Komponen Utama (ambang batas ≥ 85%)",
-    "an_m4_lbl": "Topologi Klaster Optimal",
-    "an_m4_val": "K = 4",
-    "an_m4_sub": "Divalidasi via Elbow & Silhouette Index",
+    # Tab Analisis Statistik (2 Row: Row 1 = Grafik, Row 2 = 4 Kartu Tahapan)
     "an_chart_pca": "PROYEKSI RUANG LATEN PCA (PC1 VS PC2)",
-    "an_chart_eval": "KURVA OPTIMASI KLASTER (ELBOW & SILHOUETTE K=2..8)",
-    "an_chart_var": "PROPORSIONAL & KUMULATIF VARIANS PCA",
-    "an_s1_num": "TAHAP 01 · PEMBERSIHAN & IMPUTASI DATA",
-    "an_s1_title": "Pra-pemrosesan Tahan Outlier",
-    "an_s1_body": "Menghapus kolom identitas <code>CUST_ID</code>. Nilai hilang pada <code>MINIMUM_PAYMENTS</code> (313 akun; 3,5%) dan <code>CREDIT_LIMIT</code> (1 akun) diimputasi menggunakan <strong>Median</strong> dibandingkan rata-rata agar tidak terdistorsi oleh nasabah dengan transaksi ekstrem.",
-    "an_s2_num": "TAHAP 02 · NORMALISASI DISTRIBUSI",
-    "an_s2_title": "Transformasi Log1p & Standardisasi Z-Score",
-    "an_s2_body": "Variabel transaksi finansial memiliki kemencengan kanan ekstrem. Sebanyak 13 fitur dengan skewness > 1,0 dikompresi dengan <code>log(1 + x)</code> lalu distandardisasi ke skala Z-Score (μ = 0, σ = 1) agar metrik jarak Euclidean memberikan bobot seimbang.",
-    "an_s3_num": "TAHAP 03 · REDUKSI DIMENSI",
-    "an_s3_title": "Ekstraksi Ortogonal PCA (7 Komponen Utama)",
-    "an_s3_body": "Multikolinearitas antara nilai transaksi, frekuensi belanja, dan saldo tagihan diatasi menggunakan PCA. Sebanyak 7 komponen utama mempertahankan <strong>86,4% total varians data</strong>, di mana PC1 (39,9%) merepresentasikan intensitas belanja dan PC2 (21,8%) memisahkan belanja ritel dari tarik tunai.",
-    "an_s4_num": "TAHAP 04 · TEMUAN EMPIRIS & KEBIJAKAN",
-    "an_s4_title": "Kesimpulan Utama & Implikasi Kebijakan Kredit",
-    "an_s4_body": "<strong>Pemburu Tarik Tunai (30,8%)</strong> menunjukkan tekanan likuiditas tinggi dengan rasio bayar penuh hanya <strong>3,0%</strong> sehingga perlu pembatasan tarik tunai. Sebaliknya, <strong>Pembelanja Ritel Aktif (29,6%)</strong> dan <strong>Pembelanja Cicilan Rutin (22,4%)</strong> menjadi penopang utama profitabilitas dengan rasio pelunasan penuh hingga <strong>30,0%</strong>."
+    "an_chart_eval": "ELBOW & SILHOUETTE (K=2..8)",
+    "an_chart_var": "VARIANS PCA",
+    "an_s1_num": "TAHAP 01 · PRA-PEMROSESAN",
+    "an_s1_title": "Log1p, Z-Score & KNN Imputer",
+    "an_s1_body": "Menghapus <code>CUST_ID</code>, mengompresi 13 fitur berskewness &gt; 1 dengan <code>log1p</code>, menstandardisasi skala <em>Z-Score</em>, lalu mengimputasi nilai hilang pada <code>MINIMUM_PAYMENTS</code> (313 baris) dan <code>CREDIT_LIMIT</code> (1 baris) menggunakan <strong>KNNImputer (k=5)</strong>.",
+    "an_s2_num": "TAHAP 02 · REDUKSI DIMENSI",
+    "an_s2_title": "Principal Component Analysis (PCA)",
+    "an_s2_body": "Mereduksi 17 fitur menjadi komponen ortogonal dengan ambang varians kumulatif <strong>&ge; 85%</strong> untuk mengatasi multikolinearitas antarvariabel transaksi serta memproyeksikan ruang fitur ke bidang PC1 dan PC2.",
+    "an_s3_num": "TAHAP 03 · SELEKSI K & EVALUASI",
+    "an_s3_title": "Elbow, Silhouette & Agglomerative",
+    "an_s3_body": "Evaluasi rentang <strong>K = 2..8</strong> menetapkan <strong>K = 4</strong> sebagai titik siku optimal. <strong>K-Means</strong> juga dibandingkan dengan <em>Agglomerative Clustering</em> (Ward) memakai <em>Silhouette</em>, <em>Davies-Bouldin</em>, dan <em>Calinski-Harabasz</em>.",
+    "an_s4_num": "TAHAP 04 · IMPLIKASI KEBIJAKAN",
+    "an_s4_title": "4 Persona & Strategi Risiko",
+    "an_s4_body": "<strong>Pemburu Tarik Tunai (30,8%)</strong> ditahan limit &amp; dibatasi tarik tunainya; <strong>Pembelanja Ritel Aktif (29,6%)</strong> layak kenaikan limit otomatis; <strong>Cicilan Rutin (22,4%)</strong> ditawari cicilan 0%; <strong>Pasif / Dormant (17,1%)</strong> diberi promo aktivasi."
 }
 
 # ==============================================================================
@@ -630,11 +619,13 @@ def build_production_model(df_in):
     for col in skewed_cols:
         df_proc[col] = np.log1p(df_proc[col])
 
-    # 2. Standardisasi Z-Score
+    # 2. Standardisasi Z-Score + KNNImputer (k=5) sesuai alur fp_dmv-2.py
     scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(df_proc)
+    X_scaled_raw = scaler.fit_transform(df_proc)
+    imputer = KNNImputer(n_neighbors=5)
+    X_scaled = imputer.fit_transform(X_scaled_raw)
 
-    # 3. Reduksi Dimensi PCA (>= 85% varians -> 7 komponen utama)
+    # 3. Reduksi Dimensi PCA (>= 85% varians)
     pca_full = PCA(random_state=42).fit(X_scaled)
     pca = PCA(n_components=0.85, random_state=42)
     X_pca = pca.fit_transform(X_scaled)
@@ -652,6 +643,10 @@ def build_production_model(df_in):
     # 5. Pemodelan K-Means Final (k=4, n_init=10, random_state=42)
     model = KMeans(n_clusters=4, init='k-means++', n_init=10, random_state=42)
     labels = model.fit_predict(X_pca)
+
+    # 6. Perbandingan metrik internal dengan Agglomerative Clustering (Ward)
+    agglo = AgglomerativeClustering(n_clusters=4, linkage='ward')
+    labels_agg = agglo.fit_predict(X_pca)
 
     df_labeled = df_in.copy()
     df_labeled['Cluster'] = labels
@@ -712,12 +707,18 @@ def build_production_model(df_in):
         "sil_scores": sil_scores,
         "var_ratio": pca_full.explained_variance_ratio_.tolist(),
         "cum_var": np.cumsum(pca_full.explained_variance_ratio_).tolist(),
-        "n_pca": int(pca.n_components_)
+        "n_pca": int(pca.n_components_),
+        "km_sil": float(silhouette_score(X_pca, labels, sample_size=2500, random_state=42)),
+        "agg_sil": float(silhouette_score(X_pca, labels_agg, sample_size=2500, random_state=42)),
+        "km_dbi": float(davies_bouldin_score(X_pca, labels)),
+        "agg_dbi": float(davies_bouldin_score(X_pca, labels_agg)),
+        "km_ch": float(calinski_harabasz_score(X_pca, labels)),
+        "agg_ch": float(calinski_harabasz_score(X_pca, labels_agg))
     }
 
-    return df_labeled, skewed_cols, scaler, pca, model, persona_map, eval_metrics
+    return df_labeled, skewed_cols, scaler, imputer, pca, model, persona_map, eval_metrics
 
-df_view, skewed_cols, scaler, pca, model, persona_map, eval_metrics = build_production_model(df)
+df_view, skewed_cols, scaler, imputer, pca, model, persona_map, eval_metrics = build_production_model(df)
 
 # ==============================================================================
 # 4. HEADER & TAB NAVIGASI UTAMA
@@ -1200,7 +1201,7 @@ with main_tab_dash:
         input_df = pd.DataFrame([median_vec])[feature_cols]
         for col in skewed_cols:
             input_df[col] = np.log1p(input_df[col].clip(lower=0))
-        input_scaled = scaler.transform(input_df)
+        input_scaled = imputer.transform(scaler.transform(input_df))
         input_pca = pca.transform(input_scaled)
         pred_cluster = int(model.predict(input_pca)[0])
         pred_info = persona_map[pred_cluster]
@@ -1240,10 +1241,10 @@ with main_tab_dash:
                 if missing_cols:
                     st.error(f"{T['missing_cols']}: {', '.join(missing_cols)}")
                 else:
-                    proc_new = new_df[feature_cols].fillna(df[feature_cols].median()).copy()
+                    proc_new = new_df[feature_cols].copy()
                     for col in skewed_cols:
                         proc_new[col] = np.log1p(proc_new[col].clip(lower=0))
-                    scaled_new = scaler.transform(proc_new)
+                    scaled_new = imputer.transform(scaler.transform(proc_new))
                     pca_new = pca.transform(scaled_new)
                     preds = model.predict(pca_new)
                     new_df['Segmen_Perilaku'] = [persona_map[c]['name'] for c in preds]
@@ -1261,61 +1262,10 @@ with main_tab_dash:
                 st.error(f"Terjadi kesalahan: {e}")
 
 # ==============================================================================
-# TAB 2: ANALISIS STATISTIK & METODOLOGI
+# TAB 2: ANALISIS STATISTIK & METODOLOGI (2 ROW RAPI)
 # ==============================================================================
 with main_tab_analysis:
-    st.markdown(
-        f'<div class="advisory-box">'
-        f'<div class="advisory-tag">{T["an_banner_tag"]}</div>'
-        f'<div class="advisory-title" style="font-size:17px;">{T["an_banner_title"]}</div>'
-        f'<div class="advisory-desc">{T["an_banner_desc"]}</div>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-
-    # 4 Kartu Ringkasan Pipeline
-    m1, m2, m3, m4 = st.columns(4)
-    cum_var_7 = eval_metrics["cum_var"][eval_metrics["n_pca"] - 1] * 100
-    with m1:
-        st.markdown(
-            f'<div class="obsidian-card">'
-            f'<div class="kpi-label">{T["an_m1_lbl"]}</div>'
-            f'<div class="kpi-value" style="font-size:24px;">{T["an_m1_val"]}</div>'
-            f'<div class="kpi-sub">{T["an_m1_sub"]}</div>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    with m2:
-        st.markdown(
-            f'<div class="obsidian-card">'
-            f'<div class="kpi-label">{T["an_m2_lbl"]}</div>'
-            f'<div class="kpi-value" style="font-size:24px;">{len(skewed_cols)} Fitur</div>'
-            f'<div class="kpi-sub">{T["an_m2_sub"]}</div>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    with m3:
-        st.markdown(
-            f'<div class="obsidian-card">'
-            f'<div class="kpi-label">{T["an_m3_lbl"]}</div>'
-            f'<div class="kpi-value gold-text" style="font-size:24px;">{cum_var_7:.1f}%</div>'
-            f'<div class="kpi-sub">{T["an_m3_sub"]}</div>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    with m4:
-        st.markdown(
-            f'<div class="obsidian-card">'
-            f'<div class="kpi-label">{T["an_m4_lbl"]}</div>'
-            f'<div class="kpi-value" style="font-size:24px;">{T["an_m4_val"]}</div>'
-            f'<div class="kpi-sub">{T["an_m4_sub"]}</div>'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-
-    st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
-
-    # Grafik Interaktif: Kiri = Proyeksi PCA, Kanan = Kurva Elbow/Silhouette & Varians
+    # ROW 1: 2 Grafik Utama Sejajar (Kiri: Proyeksi PCA | Kanan: Evaluasi K & Varians PCA)
     an_left, an_right = st.columns([1.15, 1])
 
     with an_left:
@@ -1350,14 +1300,14 @@ with main_tab_analysis:
         fig_pca.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
-            margin=dict(l=12, r=12, t=14, b=12),
-            height=350,
+            margin=dict(l=12, r=12, t=12, b=12),
+            height=330,
             legend=dict(
                 orientation="h",
                 yanchor="bottom",
                 y=1.02,
-                xanchor="right",
-                x=1,
+                xanchor="left",
+                x=0,
                 font=dict(color="#9E978B", size=10.5, family="Plus Jakarta Sans")
             ),
             xaxis=dict(
@@ -1415,15 +1365,15 @@ with main_tab_analysis:
             fig_eval.update_layout(
                 paper_bgcolor="#141310",
                 plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=14, b=12),
-                height=312,
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=292,
                 legend=dict(
                     orientation="h",
                     yanchor="bottom",
                     y=1.02,
-                    xanchor="right",
-                    x=1,
-                    font=dict(color="#9E978B", size=11)
+                    xanchor="left",
+                    x=0,
+                    font=dict(color="#9E978B", size=10.5)
                 ),
                 xaxis=dict(
                     title="Jumlah Klaster (K)",
@@ -1479,15 +1429,15 @@ with main_tab_analysis:
             fig_var.update_layout(
                 paper_bgcolor="#141310",
                 plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=14, b=12),
-                height=312,
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=292,
                 legend=dict(
                     orientation="h",
                     yanchor="bottom",
                     y=1.02,
-                    xanchor="right",
-                    x=1,
-                    font=dict(color="#9E978B", size=11)
+                    xanchor="left",
+                    x=0,
+                    font=dict(color="#9E978B", size=10.5)
                 ),
                 xaxis=dict(
                     showgrid=False,
@@ -1509,9 +1459,7 @@ with main_tab_analysis:
             )
             st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
 
-    st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
-
-    # 4 Kartu Metodologi & Temuan Empiris
+    # ROW 2: 4 Tahapan Analisis Sejajar 1 Baris
     st.markdown(
         f'<div class="analysis-grid">'
         f'<div class="analysis-step">'
