@@ -139,6 +139,86 @@ div[data-testid="stExpander"] summary svg {
     border-color: #4A3E24;
 }
 
+/* Kartu Kredit Digital Interaktif */
+.cc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.cc-card {
+    position: relative;
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #1B1812 0%, #11100D 58%, #1F190E 100%);
+    border: 1px solid #2A251C;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.cc-card:hover {
+    border-color: #6B572B;
+    transform: translateY(-2px);
+}
+.cc-card-active {
+    background: linear-gradient(135deg, #262014 0%, #15130E 55%, #2B2212 100%);
+    border: 1.5px solid #C9A24D;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(201, 162, 77, 0.25);
+}
+.cc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.cc-chip {
+    width: 30px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 162, 77, 0.55);
+    background: linear-gradient(135deg, rgba(201, 162, 77, 0.28), rgba(201, 162, 77, 0.06));
+}
+.cc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #F5F2EB;
+    margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.cc-persona {
+    font-size: 13px;
+    font-weight: 600;
+    color: #F5F2EB;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cc-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(245, 242, 235, 0.08);
+    padding-top: 10px;
+    margin-top: 12px;
+}
+.cc-meta-lbl {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9E978B;
+}
+.cc-meta-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #F5F2EB;
+    font-variant-numeric: tabular-nums;
+}
+
 .advisory-box {
     background-color: #141310;
     border: 1px solid #4A3E24;
@@ -518,6 +598,10 @@ T = {
     "kpi_fullpay": "Kedisiplinan Bayar Penuh",
     "next_cutoff": "Jendela Observasi",
     "obs_window_val": "6 Bulan",
+    "cc_section": "KARTU PORTOFOLIO PER SEGMEN (PILIH UNTUK FOKUS)",
+    "cc_limit_lbl": "Limit Rata-rata",
+    "cc_util_lbl": "Utilisasi",
+    "cc_active_badge": "AKTIF",
     "tab_trend": "TREN PENGELUARAN (6 BULAN)",
     "tab_map": "PETA BELANJA RITEL VS. TARIK TUNAI",
     "vol_title": "Volume Transaksi &middot; 6 Bulan",
@@ -574,7 +658,6 @@ T = {
     "batch_success": "Berhasil memproses skrining untuk",
     "batch_dl": "Unduh Hasil Skrining (.csv)",
     "missing_cols": "Kolom wajib berikut tidak ditemukan",
-    # Tab Analisis Statistik (2 Row: Row 1 = Grafik, Row 2 = 4 Kartu Tahapan)
     "an_chart_pca": "PROYEKSI RUANG LATEN PCA (PC1 VS PC2)",
     "an_chart_eval": "ELBOW & SILHOUETTE (K=2..8)",
     "an_chart_var": "VARIANS PCA",
@@ -727,6 +810,23 @@ df_view['Segment_Key'] = df_view['Cluster'].map(lambda c: persona_map[c]['key'])
 df_view['Segment_Name'] = df_view['Cluster'].map(lambda c: persona_map[c]['name'])
 df_view['Decision_Status'] = df_view['Cluster'].map(lambda c: persona_map[c]['decision'])
 ordered_c_ids = sorted(persona_map.keys())
+segment_options = [T["all_segments"]] + [persona_map[c]['name'] for c in ordered_c_ids]
+
+if "active_segment" not in st.session_state:
+    st.session_state.active_segment = T["all_segments"]
+
+def on_top_segment_change():
+    st.session_state.active_segment = st.session_state.main_segment_selector
+    st.session_state.cc_card_selector = st.session_state.main_segment_selector
+
+def on_card_segment_change():
+    st.session_state.active_segment = st.session_state.cc_card_selector
+    st.session_state.main_segment_selector = st.session_state.cc_card_selector
+
+if "main_segment_selector" not in st.session_state:
+    st.session_state.main_segment_selector = st.session_state.active_segment
+if "cc_card_selector" not in st.session_state:
+    st.session_state.cc_card_selector = st.session_state.active_segment
 
 st.markdown(
     f'<div style="padding-top: 2px;">'
@@ -760,8 +860,15 @@ with main_tab_dash:
                 unsafe_allow_html=True
             )
     with ctrl_right:
-        segment_options = [T["all_segments"]] + [persona_map[c]['name'] for c in ordered_c_ids]
-        selected_segment = st.selectbox("Segmen Nasabah", segment_options, label_visibility="collapsed")
+        st.selectbox(
+            "Segmen Nasabah",
+            segment_options,
+            key="main_segment_selector",
+            on_change=on_top_segment_change,
+            label_visibility="collapsed"
+        )
+
+    selected_segment = st.session_state.active_segment
 
     if selected_segment != T["all_segments"]:
         df_filtered = df_view[df_view['Segment_Name'] == selected_segment].copy()
@@ -834,6 +941,58 @@ with main_tab_dash:
         )
 
     st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+
+    # KARTU KREDIT VISUAL PER SEGMEN
+    cc_header_l, cc_header_r = st.columns([2.4, 1.6])
+    with cc_header_l:
+        st.markdown(f'<div class="section-title" style="padding-top:6px;">{T["cc_section"]}</div>', unsafe_allow_html=True)
+    with cc_header_r:
+        st.selectbox(
+            "Fokus Kartu Segmen",
+            segment_options,
+            key="cc_card_selector",
+            on_change=on_card_segment_change,
+            label_visibility="collapsed"
+        )
+
+    cc_cards_html = ""
+    for idx, c_id in enumerate(ordered_c_ids):
+        sub_c = df_view[df_view['Cluster'] == c_id]
+        c_lim = sub_c['CREDIT_LIMIT'].mean()
+        c_bal = sub_c['BALANCE'].mean()
+        c_util = min((c_bal / c_lim) * 100, 100.0) if c_lim > 0 else 0.0
+        p_info = persona_map[c_id]
+        is_active = (selected_segment == p_info['name'])
+        active_cls = " cc-card-active" if is_active else ""
+
+        if p_info['key'] == "cash_seekers":
+            badge = f'<span class="badge-risk">{p_info["tag"]}</span>'
+        elif p_info['key'] == "active_retail":
+            badge = f'<span class="badge-gold">{p_info["tag"]}</span>'
+        else:
+            badge = f'<span class="badge-neutral">{p_info["tag"]}</span>'
+
+        active_tag = f' <span class="badge-gold" style="margin-left:4px;">{T["cc_active_badge"]}</span>' if is_active else ""
+        masked_pan = f"&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {4001 + idx}"
+
+        cc_cards_html += (
+            f'<div class="cc-card{active_cls}">'
+            f'<div class="cc-top">'
+            f'<div style="display:flex; align-items:center; gap:8px;"><div class="cc-chip"></div>{badge}</div>'
+            f'{active_tag}'
+            f'</div>'
+            f'<div>'
+            f'<div class="cc-num">{masked_pan}</div>'
+            f'<div class="cc-persona">{p_info["name"]}</div>'
+            f'</div>'
+            f'<div class="cc-bottom">'
+            f'<div><div class="cc-meta-lbl">{T["cc_limit_lbl"]}</div><div class="cc-meta-val" style="color:#C9A24D;">${c_lim:,.0f}</div></div>'
+            f'<div style="text-align:right;"><div class="cc-meta-lbl">{T["cc_util_lbl"]}</div><div class="cc-meta-val">{c_util:.1f}%</div></div>'
+            f'</div>'
+            f'</div>'
+        )
+
+    st.markdown(f'<div class="cc-grid">{cc_cards_html}</div>', unsafe_allow_html=True)
 
     # BARIS 2 — GRID TERPISAH (2:1)
     col_left, col_right = st.columns([2, 1])
