@@ -348,7 +348,6 @@ label[data-testid="stWidgetLabel"] p {
     color: #F5F2EB !important;
 }
 
-/* Tab utama atas lebih tegas */
 div[data-testid="stTabs"] > div[data-baseweb="tab-list"] {
     gap: 24px;
     margin-bottom: 14px;
@@ -467,6 +466,9 @@ T = {
     "batch_success": "Berhasil memproses skrining untuk",
     "batch_dl": "Unduh Hasil Skrining (.csv)",
     "missing_cols": "Kolom wajib berikut tidak ditemukan",
+    "eda_sec_title": "EXPLORATORY DATA ANALYSIS (EDA) & DISTRIBUSI FITUR",
+    "eda_tab_dist": "DISTRIBUSI FITUR (EDA)",
+    "eda_tab_corr": "MATRIKS KORELASI PEARSON",
     "an_chart_pca": "PROYEKSI RUANG LATEN PCA (PC1 VS PC2)",
     "an_chart_eval": "ELBOW & SILHOUETTE (K=2..8)",
     "an_chart_var": "VARIANS PCA",
@@ -475,7 +477,7 @@ T = {
     "an_s1_body": "Menghapus <code>CUST_ID</code>, mengompresi fitur berskewness &gt; 1 dengan <code>log1p</code>, menstandardisasi skala <em>Z-Score</em>, dan mengimputasi nilai hilang menggunakan <strong>KNNImputer (k=5)</strong>.",
     "an_s2_num": "TAHAP 02 · REDUKSI DIMENSI",
     "an_s2_title": "Principal Component Analysis (PCA)",
-    "an_s2_body": "Mereduksi 17 fitur menjadi komponen ortogonal dengan ambang varians kumulatif <strong>&ge; 85%</strong> untuk mengatasi multikolinearitas dan memproyeksikan ruang ke PC1 &amp; PC2.",
+    "an_s2_body": "Mereduksi fitur menjadi komponen ortogonal dengan ambang varians kumulatif <strong>&ge; 85%</strong> untuk mengatasi multikolinearitas dan memproyeksikan ruang ke PC1 &amp; PC2.",
     "an_s3_num": "TAHAP 03 · SELEKSI K & EVALUASI",
     "an_s3_title": "Elbow, Silhouette & Agglomerative",
     "an_s3_body": "Evaluasi rentang <strong>K = 2..8</strong> menetapkan <strong>K = 4</strong> sebagai titik siku optimal. <strong>K-Means</strong> juga dibandingkan dengan <em>Agglomerative Clustering</em> (Ward).",
@@ -504,10 +506,12 @@ feature_cols = [c for c in df.columns if c not in NON_FEATURE_COLS]
 
 @st.cache_resource
 def build_production_model(df_in):
+    raw_missing = int(df_in[feature_cols].isna().sum().sum())
     df_proc = df_in[feature_cols].copy()
-    skewed_cols = df_proc.columns[df_proc.skew() > 1].tolist()
+    skew_before = df_proc.skew()
+    skewed_cols = skew_before[skew_before > 1].index.tolist()
     for col in skewed_cols:
-        df_proc[col] = np.log1p(df_proc[col])
+        df_proc[col] = np.log1p(df_proc[col].clip(lower=0))
 
     scaler = StandardScaler()
     X_scaled_raw = scaler.fit_transform(df_proc)
@@ -586,7 +590,10 @@ def build_production_model(df_in):
         "sil_scores": sil_scores,
         "var_ratio": pca_full.explained_variance_ratio_.tolist(),
         "cum_var": np.cumsum(pca_full.explained_variance_ratio_).tolist(),
-        "n_pca": int(pca.n_components_)
+        "n_pca": int(pca.n_components_),
+        "raw_missing": raw_missing,
+        "n_skewed": len(skewed_cols),
+        "skew_map": skew_before.to_dict()
     }
 
     return df_labeled, skewed_cols, scaler, imputer, pca, model, persona_map, eval_metrics
@@ -1456,12 +1463,113 @@ with main_tab2:
                 st.error(f"Terjadi kesalahan: {e}")
 
 # ------------------------------------------------------------------------------
-# TAB 3: ANALISIS & METODOLOGI
+# TAB 3: ANALISIS & METODOLOGI (MULAI DARI EDA -> PCA -> K-MEANS)
 # ------------------------------------------------------------------------------
 with main_tab3:
-    an_left, an_right = st.columns([1.15, 1])
+    # --- Sub-bagian A: Ringkasan Diagnostik EDA ---
+    st.markdown(f'<div class="section-title" style="margin-bottom:10px;">{T["eda_sec_title"]}</div>', unsafe_allow_html=True)
+    e1, e2, e3, e4 = st.columns(4)
+    with e1:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">TOTAL BARIS &amp; FITUR</div>'
+            f'<div class="kpi-value"><span class="mono-num">{len(df_view):,}</span> <span style="font-size:15px; color:#9E978B;">/ {len(feature_cols)} fitur</span></div>'
+            f'<div class="kpi-sub">Dataset pemegang kartu 6 bulan</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with e2:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">MISSING VALUE AWAL</div>'
+            f'<div class="kpi-value"><span class="mono-num">{eval_metrics["raw_missing"]:,}</span></div>'
+            f'<div class="kpi-sub">Diimputasi dengan <span class="mono-num" style="color:#C9A24D;">KNNImputer (k=5)</span></div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with e3:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">FITUR SKEWNESS &gt; 1</div>'
+            f'<div class="kpi-value"><span class="mono-num">{eval_metrics["n_skewed"]}</span> <span style="font-size:15px; color:#9E978B;">/ {len(feature_cols)} fitur</span></div>'
+            f'<div class="kpi-sub">Dikompresi pakai transformasi <span class="mono-num" style="color:#C9A24D;">log1p</span></div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with e4:
+        st.markdown(
+            f'<div class="obsidian-card">'
+            f'<div class="kpi-label">KOMPONEN PCA (&ge;85% VAR)</div>'
+            f'<div class="kpi-value"><span class="mono-num">{eval_metrics["n_pca"]}</span> <span style="font-size:15px; color:#9E978B;">komponen</span></div>'
+            f'<div class="kpi-sub">Klaster optimal terpilih: <span class="mono-num" style="color:#C9A24D;">K = 4</span></div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
 
-    with an_left:
+    st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+
+    # --- Sub-bagian B: Visualisasi EDA (Distribusi Fitur & Korelasi Pearson) ---
+    eda_left, eda_right = st.columns([1.15, 1])
+    with eda_left:
+        eda_t1, eda_t2 = st.tabs([T["eda_tab_dist"], T["eda_tab_corr"]])
+        with eda_t1:
+            eda_col_sel, eda_scale_sel = st.columns([1.4, 1])
+            with eda_col_sel:
+                default_eda_cols = [c for c in ['BALANCE', 'PURCHASES', 'CASH_ADVANCE', 'CREDIT_LIMIT', 'PRC_FULL_PAYMENT'] if c in feature_cols]
+                pick_feat = st.selectbox("Pilih Fitur EDA", default_eda_cols or feature_cols, label_visibility="collapsed")
+            with eda_scale_sel:
+                use_log_eda = st.selectbox("Skala", ["Transformasi log1p", "Nilai Asli"], label_visibility="collapsed")
+
+            series_raw = df_view[pick_feat].dropna().clip(lower=0)
+            series_plot = np.log1p(series_raw) if use_log_eda == "Transformasi log1p" else series_raw
+            skew_val = eval_metrics["skew_map"].get(pick_feat, 0.0)
+
+            fig_hist = go.Figure()
+            fig_hist.add_trace(go.Histogram(
+                x=series_plot,
+                nbinsx=35,
+                marker_color="#C9A24D",
+                opacity=0.85,
+                hovertemplate="Rentang: %{x}<br>Jumlah Akun: %{y}<extra></extra>"
+            ))
+            fig_hist.update_layout(
+                paper_bgcolor="#141310",
+                plot_bgcolor="#141310",
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=265,
+                xaxis=dict(title=f"{pick_feat} ({use_log_eda}) · Skew awal: {skew_val:.2f}", showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                yaxis=dict(title="Frekuensi Akun", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            )
+            st.plotly_chart(fig_hist, use_container_width=True, config={"displayModeBar": False})
+
+        with eda_t2:
+            corr_candidates = [c for c in ['BALANCE', 'PURCHASES', 'ONEOFF_PURCHASES', 'INSTALLMENTS_PURCHASES', 'CASH_ADVANCE', 'CREDIT_LIMIT', 'PAYMENTS', 'MINIMUM_PAYMENTS', 'PRC_FULL_PAYMENT'] if c in feature_cols]
+            corr_mat = df_view[corr_candidates].corr(numeric_only=True)
+            short_lbls = [c.replace("_PURCHASES", "_PURCH").replace("INSTALLMENTS", "INST").replace("MINIMUM_PAYMENTS", "MIN_PAY").replace("PRC_FULL_PAYMENT", "FULL_PAY") for c in corr_candidates]
+
+            fig_corr = go.Figure(data=go.Heatmap(
+                z=corr_mat.values,
+                x=short_lbls,
+                y=short_lbls,
+                colorscale=[[0.0, "#141310"], [0.5, "#3A311E"], [1.0, "#C9A24D"]],
+                zmin=-0.2,
+                zmax=1.0,
+                hovertemplate="<b>%{y}</b> vs <b>%{x}</b><br>Korelasi r: %{z:.2f}<extra></extra>"
+            ))
+            fig_corr.update_layout(
+                paper_bgcolor="#141310",
+                plot_bgcolor="#141310",
+                margin=dict(l=12, r=12, t=12, b=12),
+                height=315,
+                xaxis=dict(tickangle=-35, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
+                yaxis=dict(tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            )
+            st.plotly_chart(fig_corr, use_container_width=True, config={"displayModeBar": False})
+
+    # --- Sub-bagian C: Proyeksi PCA ---
+    with eda_right:
         st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_pca"]}</div>', unsafe_allow_html=True)
         seg_colors = ["#C9A24D", "#F5F2EB", "#8C7338", "#5C5343"]
         pc1_var = eval_metrics["var_ratio"][0] * 100
@@ -1498,55 +1606,60 @@ with main_tab3:
         )
         st.plotly_chart(fig_pca, use_container_width=True, config={"displayModeBar": False})
 
-    with an_right:
-        ev_tab1, ev_tab2 = st.tabs([T["an_chart_eval"], T["an_chart_var"]])
-        with ev_tab1:
-            fig_eval = make_subplots(specs=[[{"secondary_y": True}]])
-            fig_eval.add_trace(
-                go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["inertias"], name="Inertia (WCSS)", mode="lines+markers", line=dict(color="#C9A24D", width=2.5), marker=dict(size=7, color="#C9A24D")),
-                secondary_y=False
-            )
-            fig_eval.add_trace(
-                go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Skor Silhouette", mode="lines+markers", line=dict(color="#F5F2EB", width=2, dash="dot"), marker=dict(size=6, color="#F5F2EB")),
-                secondary_y=True
-            )
-            fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C9A24D")
-            fig_eval.update_layout(
-                paper_bgcolor="#141310",
-                plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=12, b=12),
-                height=292,
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
-                xaxis=dict(title="Jumlah Klaster (K)", dtick=1, showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                yaxis=dict(title="Inertia (WCSS)", title_font=dict(color="#C9A24D", size=11), showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                yaxis2=dict(title="Skor Silhouette", title_font=dict(color="#F5F2EB", size=11), showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
-            )
-            st.plotly_chart(fig_eval, use_container_width=True, config={"displayModeBar": False})
+    st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
-        with ev_tab2:
-            n_comp_plot = 10
-            comp_labels = [f"PC{i+1}" for i in range(n_comp_plot)]
-            ind_var = [v * 100 for v in eval_metrics["var_ratio"][:n_comp_plot]]
-            cum_var = [v * 100 for v in eval_metrics["cum_var"][:n_comp_plot]]
-            bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(201, 162, 77, 0.28)" for i in range(n_comp_plot)]
+    # --- Sub-bagian D: Evaluasi Elbow & Silhouette serta Varians PCA ---
+    ev_col1, ev_col2 = st.columns(2)
+    with ev_col1:
+        st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_eval"]}</div>', unsafe_allow_html=True)
+        fig_eval = make_subplots(specs=[[{"secondary_y": True}]])
+        fig_eval.add_trace(
+            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["inertias"], name="Inertia (WCSS)", mode="lines+markers", line=dict(color="#C9A24D", width=2.5), marker=dict(size=7, color="#C9A24D")),
+            secondary_y=False
+        )
+        fig_eval.add_trace(
+            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Skor Silhouette", mode="lines+markers", line=dict(color="#F5F2EB", width=2, dash="dot"), marker=dict(size=6, color="#F5F2EB")),
+            secondary_y=True
+        )
+        fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C9A24D")
+        fig_eval.update_layout(
+            paper_bgcolor="#141310",
+            plot_bgcolor="#141310",
+            margin=dict(l=12, r=12, t=12, b=12),
+            height=292,
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
+            xaxis=dict(title="Jumlah Klaster (K)", dtick=1, showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            yaxis=dict(title="Inertia (WCSS)", title_font=dict(color="#C9A24D", size=11), showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            yaxis2=dict(title="Skor Silhouette", title_font=dict(color="#F5F2EB", size=11), showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+        )
+        st.plotly_chart(fig_eval, use_container_width=True, config={"displayModeBar": False})
 
-            fig_var = go.Figure()
-            fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Varians Individu (%)", marker_color=bar_cols_var))
-            fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Varians Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=6, color="#F5F2EB")))
-            fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#C9A24D")
-            fig_var.update_layout(
-                paper_bgcolor="#141310",
-                plot_bgcolor="#141310",
-                margin=dict(l=12, r=12, t=12, b=12),
-                height=292,
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
-                xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                yaxis=dict(title="Varians Dijelaskan (%)", showgrid=True, gridcolor="#1F1D18", range=[0, 105], tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
-            )
-            st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
+    with ev_col2:
+        st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["an_chart_var"]}</div>', unsafe_allow_html=True)
+        n_comp_plot = min(10, len(eval_metrics["var_ratio"]))
+        comp_labels = [f"PC{i+1}" for i in range(n_comp_plot)]
+        ind_var = [v * 100 for v in eval_metrics["var_ratio"][:n_comp_plot]]
+        cum_var = [v * 100 for v in eval_metrics["cum_var"][:n_comp_plot]]
+        bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(201, 162, 77, 0.28)" for i in range(n_comp_plot)]
 
+        fig_var = go.Figure()
+        fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Varians Individu (%)", marker_color=bar_cols_var))
+        fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Varians Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=6, color="#F5F2EB")))
+        fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#C9A24D")
+        fig_var.update_layout(
+            paper_bgcolor="#141310",
+            plot_bgcolor="#141310",
+            margin=dict(l=12, r=12, t=12, b=12),
+            height=292,
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10.5)),
+            xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            yaxis=dict(title="Varians Dijelaskan (%)", showgrid=True, gridcolor="#1F1D18", range=[0, 105], tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#C9A24D", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+        )
+        st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
+
+    # --- Sub-bagian E: 4 Kartu Metodologi ---
     st.markdown(
         f'<div class="analysis-grid">'
         f'<div class="analysis-step"><div class="analysis-step-num">{T["an_s1_num"]}</div><div class="analysis-step-title">{T["an_s1_title"]}</div><div class="analysis-step-body">{T["an_s1_body"]}</div></div>'
