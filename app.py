@@ -502,8 +502,8 @@ SHORT_LEGEND = {
 KEY_COLORS = {
     "cash_seekers": "#E07A5F",
     "active_retail": "#C9A24D",
-    "installment_shoppers": "#F5F2EB",
-    "dormant": "#6E6557"
+    "installment_shoppers": "#2D6A73",  # Ganti dari #F5F2EB biar angka putih kontras
+    "dormant": "#6E6557",
 }
 
 # ==============================================================================
