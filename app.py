@@ -14,7 +14,7 @@ from sklearn.cluster import KMeans, AgglomerativeClustering
 from sklearn.metrics import silhouette_score
 
 # ==============================================================================
-# 1. KONFIGURASI HALAMAN & SISTEM TIPOGRAFI (OBSIDIAN, GOLD & MAROON ACCENT)
+# 1. KONFIGURASI HALAMAN & SISTEM TIPOGRAFI (OBSIDIAN & BRUSHED GOLD)
 # ==============================================================================
 st.set_page_config(
     page_title="Intelijen Penggunaan & Risiko Kartu Kredit",
@@ -68,9 +68,6 @@ html, body, [class*="css"], .stApp {
 .gold-text {
     color: #C9A24D;
 }
-.maroon-text {
-    color: #D95362;
-}
 
 .obsidian-card {
     background-color: #141310;
@@ -80,11 +77,8 @@ html, body, [class*="css"], .stApp {
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .obsidian-card:hover {
-    border-color: #5C282E;
+    border-color: #4A3E24;
     transform: translateY(-2px);
-}
-.obsidian-card.maroon-accent {
-    border-top: 2px solid #8E2430;
 }
 
 .advisory-box {
@@ -96,9 +90,8 @@ html, body, [class*="css"], .stApp {
     margin-bottom: 16px;
 }
 .advisory-box.risk-mode {
-    background: linear-gradient(90deg, rgba(123, 36, 43, 0.22) 0%, #141310 65%);
-    border-color: #5C2229;
-    border-left: 3px solid #C43C4B;
+    border-color: #5C3A28;
+    border-left: 3px solid #E07A5F;
 }
 .advisory-tag {
     font-size: 11px;
@@ -109,7 +102,7 @@ html, body, [class*="css"], .stApp {
     margin-bottom: 4px;
 }
 .advisory-box.risk-mode .advisory-tag {
-    color: #E36473;
+    color: #E07A5F;
 }
 .advisory-title {
     font-size: 15px;
@@ -155,9 +148,6 @@ html, body, [class*="css"], .stApp {
 .progress-fill {
     height: 100%;
     background-color: #C9A24D;
-}
-.progress-fill.maroon-fill {
-    background: linear-gradient(90deg, #8E2430, #C43C4B);
 }
 
 .section-header {
@@ -215,9 +205,6 @@ html, body, [class*="css"], .stApp {
 .mercury-fill {
     height: 100%;
     background-color: #C9A24D;
-}
-.mercury-fill.maroon-bar {
-    background-color: #A82E3C;
 }
 
 .table-wrapper {
@@ -285,9 +272,9 @@ table.obsidian-table tbody td {
     padding: 2px 8px;
     font-size: 11px;
     font-weight: 600;
-    color: #EB6E7C;
-    background-color: #261215;
-    border: 1px solid #7B242B;
+    color: #E07A5F;
+    background-color: #211612;
+    border: 1px solid #5C3A28;
     border-radius: 4px;
 }
 
@@ -300,20 +287,19 @@ table.obsidian-table tbody td {
 .analysis-step {
     background-color: #141310;
     border: 1px solid #26231D;
-    border-top: 2px solid #6E2027;
     border-radius: 8px;
     padding: 14px 16px;
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .analysis-step:hover {
-    border-color: #8E2430;
+    border-color: #4A3E24;
     transform: translateY(-2px);
 }
 .analysis-step-num {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     font-weight: 600;
-    color: #D95362;
+    color: #C9A24D;
     margin-bottom: 4px;
 }
 .analysis-step-title {
@@ -360,17 +346,16 @@ label[data-testid="stWidgetLabel"] p {
 }
 
 .stDownloadButton button, .stButton button, div[data-testid="stFormSubmitButton"] button {
-    background: linear-gradient(135deg, #241215 0%, #1C1912 100%) !important;
+    background-color: #1C1912 !important;
     color: #C9A24D !important;
-    border: 1px solid #6E242B !important;
+    border: 1px solid #4A3E24 !important;
     border-radius: 6px !important;
     font-size: 12px !important;
     font-weight: 600 !important;
 }
 .stDownloadButton button:hover, .stButton button:hover, div[data-testid="stFormSubmitButton"] button:hover {
-    background: linear-gradient(135deg, #38181D 0%, #2A2418 100%) !important;
+    background-color: #2A2418 !important;
     border-color: #C9A24D !important;
-    color: #F5F2EB !important;
 }
 
 div[data-testid="stTabs"] > div[data-baseweb="tab-list"] {
@@ -392,7 +377,7 @@ button[data-baseweb="tab"][aria-selected="true"] p {
     color: #C9A24D !important;
 }
 div[data-baseweb="tab-highlight"] {
-    background: linear-gradient(90deg, #9E2A33, #C9A24D) !important;
+    background-color: #C9A24D !important;
     height: 2.5px !important;
 }
 div[data-baseweb="tab-border"] {
@@ -522,7 +507,7 @@ SHORT_LEGEND = {
 }
 
 KEY_COLORS = {
-    "cash_seekers": "#C43C4B",          # Maroon Crimson (Risiko Tinggi)
+    "cash_seekers": "#E07A5F",          # Warm Terracotta (Risiko Tinggi)
     "active_retail": "#C9A24D",         # Brushed Gold (Pertumbuhan)
     "installment_shoppers": "#2D6A73",  # Deep Teal (Kontras dengan teks putih)
     "dormant": "#6E6557"                # Warm Taupe
@@ -682,7 +667,7 @@ if "active_segment" not in st.session_state:
     st.session_state.active_segment = T["all_segments"]
 
 # ==============================================================================
-# 4. INTERACTIVE MOTION HERO (3D TILT + CLICK TO FLIP + MAROON RISK MODE)
+# 4. INTERACTIVE MOTION HERO (3D TILT + CLICK TO FLIP)
 # ==============================================================================
 cards_payload = []
 for idx, c_id in enumerate(ordered_c_ids):
@@ -691,7 +676,6 @@ for idx, c_id in enumerate(ordered_c_ids):
     c_bal = float(sub_c['BALANCE'].mean())
     c_util = min((c_bal / c_lim) * 100, 100.0) if c_lim > 0 else 0.0
     cards_payload.append({
-        "key": persona_map[c_id]['key'],
         "name": persona_map[c_id]['name'],
         "tag": persona_map[c_id]['tag'],
         "decision": persona_map[c_id]['decision'],
@@ -724,7 +708,7 @@ hero_html = f"""
     align-items: center;
     padding: 10px 18px;
     background: #141310;
-    border: 1px solid #381B1F;
+    border: 1px solid #26231D;
     border-radius: 999px;
     margin-bottom: 16px;
   }}
@@ -740,15 +724,15 @@ hero_html = f"""
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #C43C4B, #C9A24D);
-    box-shadow: 0 0 10px rgba(196, 60, 75, 0.85);
+    background: #C9A24D;
+    box-shadow: 0 0 10px rgba(201, 162, 77, 0.75);
   }}
   .motion-btn {{
     display: flex;
     align-items: center;
     gap: 7px;
-    background: #1E1315;
-    border: 1px solid #6E242B;
+    background: #1C1912;
+    border: 1px solid #4A3E24;
     color: #C9A24D;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -759,14 +743,13 @@ hero_html = f"""
     transition: all 0.18s ease;
   }}
   .motion-btn:hover {{
-    background: #2E171B;
-    color: #F5F2EB;
+    background: #2A2418;
   }}
   .pulse {{
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #C43C4B;
+    background: #C9A24D;
     animation: pulseAnim 1.6s infinite;
   }}
   .paused .pulse {{
@@ -784,9 +767,8 @@ hero_html = f"""
     padding: 30px 34px;
     background:
       radial-gradient(circle at 78% 35%, rgba(201, 162, 77, 0.15), transparent 52%),
-      radial-gradient(circle at 14% 88%, rgba(142, 36, 48, 0.24), transparent 48%),
       #141310;
-    border: 1px solid #362224;
+    border: 1px solid #26231D;
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     gap: 28px;
@@ -797,7 +779,7 @@ hero_html = f"""
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
-    color: #E36473;
+    color: #C9A24D;
     margin-bottom: 10px;
   }}
   h1 {{
@@ -824,7 +806,7 @@ hero_html = f"""
     flex-wrap: wrap;
   }}
   .btn-gold {{
-    background: linear-gradient(135deg, #C9A24D 0%, #B38A36 100%);
+    background: #C9A24D;
     color: #0C0B09;
     border: none;
     border-radius: 999px;
@@ -838,9 +820,9 @@ hero_html = f"""
     transform: translateY(-2px);
   }}
   .btn-ghost {{
-    background: #211215;
+    background: #1C1912;
     color: #F5F2EB;
-    border: 1px solid #6E242B;
+    border: 1px solid #4A3E24;
     border-radius: 999px;
     padding: 8px 15px;
     font-size: 12px;
@@ -880,9 +862,9 @@ hero_html = f"""
     position: absolute;
     top: 4px;
     right: 12px;
-    background: #211215;
-    border: 1px solid #7B242B;
-    color: #F5F2EB;
+    background: #1C1912;
+    border: 1px solid #4A3E24;
+    color: #C9A24D;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     padding: 6px 11px;
@@ -896,7 +878,7 @@ hero_html = f"""
     bottom: 4px;
     left: 14px;
     background: #141310;
-    border: 1px solid #3A2225;
+    border: 1px solid #26231D;
     color: #9E978B;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -928,17 +910,12 @@ hero_html = f"""
     border: 1px solid #6B572B;
     box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
     overflow: hidden;
-    transition: background 0.35s ease, border-color 0.35s ease;
   }}
   .front {{
     background: linear-gradient(135deg, #2D2414 0%, #14120E 52%, #261E11 100%);
   }}
-  .front.maroon-card {{
-    background: linear-gradient(135deg, #47161C 0%, #171011 54%, #331216 100%);
-    border-color: #9E2A33;
-  }}
   .back {{
-    background: linear-gradient(135deg, #1F1214 0%, #0F0E0B 100%);
+    background: linear-gradient(135deg, #1E1A12 0%, #0F0E0B 100%);
     transform: rotateY(180deg);
   }}
   .glare {{
@@ -965,11 +942,6 @@ hero_html = f"""
     padding: 3px 9px;
     border-radius: 4px;
     letter-spacing: 0.06em;
-  }}
-  .tag-pill.maroon-pill {{
-    color: #F5F2EB;
-    background: rgba(123, 36, 43, 0.85);
-    border-color: #C43C4B;
   }}
   .pan {{
     font-family: 'JetBrains Mono', monospace;
@@ -1005,12 +977,12 @@ hero_html = f"""
     height: 36px;
     margin: 0 -22px;
     background: #080706;
-    border-top: 1px solid #5C2229;
-    border-bottom: 1px solid #5C2229;
+    border-top: 1px solid #3A311D;
+    border-bottom: 1px solid #3A311D;
   }}
   .cvv-strip {{
-    background: #211315;
-    border: 1px solid #5C2229;
+    background: #1C1912;
+    border: 1px solid #3A311D;
     border-radius: 6px;
     padding: 8px 12px;
     display: flex;
@@ -1048,7 +1020,7 @@ hero_html = f"""
       <div class="orbit-tag" id="orbitShare">PORSI: 31.1%</div>
       <div class="float-wrap">
         <div class="card-3d" id="card3d" onclick="flipCard()">
-          <div class="face front" id="frontFace">
+          <div class="face front">
             <div class="glare" id="glare"></div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div class="chip"></div>
@@ -1069,7 +1041,7 @@ hero_html = f"""
             <div class="magstripe"></div>
             <div class="cvv-strip">
               <span style="color:#9E978B;">KEBIJAKAN SEGMEN</span>
-              <span style="color:#E36473; font-weight:700;" id="cCvv">CVV 810</span>
+              <span style="color:#C9A24D; font-weight:700;" id="cCvv">CVV 810</span>
             </div>
             <div style="font-size:12px; color:#F5F2EB; font-weight:600;" id="cDecision">Tahan Limit &amp; Batasi Tarik Tunai</div>
             <div style="font-size:10.5px; color:#9E978B;">Klik kartu untuk kembali ke tampilan depan</div>
@@ -1089,16 +1061,10 @@ hero_html = f"""
   const cardEl = document.getElementById('card3d');
   const stageEl = document.getElementById('stage');
   const glareEl = document.getElementById('glare');
-  const frontEl = document.getElementById('frontFace');
-  const tagEl = document.getElementById('cTag');
 
   function renderCard() {{
     const c = cards[idx];
-    const isRisk = c.key === 'cash_seekers';
-    frontEl.classList.toggle('maroon-card', isRisk);
-    tagEl.classList.toggle('maroon-pill', isRisk);
-
-    tagEl.textContent = c.tag;
+    document.getElementById('cTag').textContent = c.tag;
     document.getElementById('cPan').textContent = c.pan;
     document.getElementById('cName').textContent = c.name;
     document.getElementById('cLimit').textContent = c.limit;
@@ -1207,15 +1173,14 @@ with main_tab1:
     util_status = T["util_high"] if util_pct > 65 else T["util_ok"]
     util_whole, util_dec = f"{util_pct:.1f}".split(".")
     fp_whole, fp_dec = f"{full_pay_rate:.1f}".split(".")
-    fill_cls = "progress-fill maroon-fill" if util_pct > 55 else "progress-fill"
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
         st.markdown(
-            f'<div class="obsidian-card maroon-accent">'
+            f'<div class="obsidian-card">'
             f'<div class="kpi-label">{T["kpi_util"]}</div>'
-            f'<div class="kpi-value">{util_whole}<span class="curr-dec">.{util_dec}</span><span class="curr-sym maroon-text">%</span></div>'
-            f'<div class="progress-track"><div class="{fill_cls}" style="width: {util_pct:.1f}%;"></div></div>'
+            f'<div class="kpi-value">{util_whole}<span class="curr-dec">.{util_dec}</span><span class="curr-sym">%</span></div>'
+            f'<div class="progress-track"><div class="progress-fill" style="width: {util_pct:.1f}%;"></div></div>'
             f'<div class="kpi-sub">{util_status} (<span class="mono-num">{len(df_filtered):,}</span> {T["accts"]})</div>'
             f'</div>',
             unsafe_allow_html=True
@@ -1262,11 +1227,7 @@ with main_tab1:
             raw_weights = np.clip(rng.normal(1.0, 0.16, size=6), 0.65, 1.45)
             bar_vals = (base_bar * raw_weights / raw_weights.mean()).tolist()
             peak_idx = int(np.argmax(bar_vals))
-            last_idx = len(bar_vals) - 1
-            bar_colors = [
-                "#C9A24D" if i == peak_idx else ("#A82E3C" if i == last_idx else "rgba(201, 162, 77, 0.34)")
-                for i in range(len(bar_vals))
-            ]
+            bar_colors = ["#C9A24D" if i == peak_idx else "rgba(201, 162, 77, 0.34)" for i in range(len(bar_vals))]
 
             fig_trend = go.Figure()
             fig_trend.add_trace(go.Bar(
@@ -1283,7 +1244,7 @@ with main_tab1:
                 bargap=0.38,
                 xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
                 yaxis=dict(showgrid=True, gridcolor="#1F1D18", zeroline=False, tickprefix="$", tickfont=dict(color="#9E978B", size=11, family="JetBrains Mono")),
-                hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
             )
             st.markdown(
                 f'<div class="section-header" style="padding: 4px 6px 0 6px;">'
@@ -1307,7 +1268,7 @@ with main_tab1:
                     y=sub_plot['CASH_ADVANCE'],
                     mode='markers',
                     name=leg_label,
-                    marker=dict(size=5.5, color=KEY_COLORS[s_key], opacity=0.82),
+                    marker=dict(size=5.5, color=KEY_COLORS[s_key], opacity=0.80),
                     customdata=sub_plot[['CUST_ID', 'CREDIT_LIMIT']],
                     hovertemplate=(
                         "<b>%{customdata[0]}</b> (" + seg_label + ")<br>"
@@ -1331,7 +1292,7 @@ with main_tab1:
                 ),
                 xaxis=dict(title=T["xaxis_purch"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
                 yaxis=dict(title=T["yaxis_cash"], showgrid=True, gridcolor="#1F1D18", tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
             )
             st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
 
@@ -1343,22 +1304,22 @@ with main_tab1:
         total_cat = max(cat_oneoff + cat_install + cat_cash + cat_minpay, 1.0)
 
         categories = [
-            (T["cat_oneoff"], cat_oneoff, (cat_oneoff / total_cat) * 100, False),
-            (T["cat_install"], cat_install, (cat_install / total_cat) * 100, False),
-            (T["cat_cash"], cat_cash, (cat_cash / total_cat) * 100, True),
-            (T["cat_minpay"], cat_minpay, (cat_minpay / total_cat) * 100, False),
+            (T["cat_oneoff"], cat_oneoff, (cat_oneoff / total_cat) * 100),
+            (T["cat_install"], cat_install, (cat_install / total_cat) * 100),
+            (T["cat_cash"], cat_cash, (cat_cash / total_cat) * 100),
+            (T["cat_minpay"], cat_minpay, (cat_minpay / total_cat) * 100),
         ]
         rows_html = "".join([
             f'<div class="mercury-row">'
             f'<div class="mercury-top"><span class="mercury-name">{name}</span>'
             f'<span><span class="mercury-val">{fmt_curr(val)}</span><span class="mercury-pct">{pct:.1f}%</span></span></div>'
-            f'<div class="mercury-track"><div class="mercury-fill {"maroon-bar" if is_maroon else ""}" style="width: {pct:.1f}%;"></div></div>'
+            f'<div class="mercury-track"><div class="mercury-fill" style="width: {pct:.1f}%;"></div></div>'
             f'</div>'
-            for name, val, pct, is_maroon in categories
+            for name, val, pct in categories
         ])
         seg_summary_html = "".join([
             f'<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-top:1px solid #1F1D18;">'
-            f'<span style="color:{"#E36473" if persona_map[c_id]["key"] == "cash_seekers" else "#9E978B"};">{persona_map[c_id]["name"]}</span>'
+            f'<span style="color:#9E978B;">{persona_map[c_id]["name"]}</span>'
             f'<span class="mono-num" style="color:#F5F2EB;">{int((df_view["Cluster"] == c_id).sum()):,} '
             f'<span style="color:#9E978B;">({(df_view["Cluster"] == c_id).mean()*100:.1f}%)</span></span>'
             f'</div>'
@@ -1398,8 +1359,8 @@ with main_tab1:
     with port_left:
         st.markdown(f'<div class="section-title" style="margin-bottom:8px;">{T["risk_map_title"]}</div>', unsafe_allow_html=True)
         fig_risk = go.Figure()
-        fig_risk.add_vline(x=float(df_view['PURCHASES'].mean()), line_width=1, line_dash="dash", line_color="#4A272B")
-        fig_risk.add_hline(y=float(df_view['CASH_ADVANCE'].mean()), line_width=1, line_dash="dash", line_color="#4A272B")
+        fig_risk.add_vline(x=float(df_view['PURCHASES'].mean()), line_width=1, line_dash="dash", line_color="#3A311D")
+        fig_risk.add_hline(y=float(df_view['CASH_ADVANCE'].mean()), line_width=1, line_dash="dash", line_color="#3A311D")
 
         for _, sr in seg_stats_df.iterrows():
             fig_risk.add_trace(go.Scatter(
@@ -1407,7 +1368,7 @@ with main_tab1:
                 y=[sr["avg_cash"]],
                 mode="markers",
                 name=sr["short"],
-                marker=dict(size=max(26, sr["share"] * 1.35), color=sr["color"], opacity=0.94, line=dict(width=1.5, color="#141310")),
+                marker=dict(size=max(26, sr["share"] * 1.35), color=sr["color"], opacity=0.92, line=dict(width=1.5, color="#141310")),
                 hovertemplate=(
                     f"<b>{sr['name']}</b><br>"
                     f"Porsi: {sr['share']:.2f}% ({sr['count']:,} akun)<br>"
@@ -1441,7 +1402,7 @@ with main_tab1:
             height=355,
             xaxis=dict(title="Rata-Rata Total Belanja / PURCHASES (USD)", range=[-300, max(seg_stats_df["avg_purch"].max() * 1.25, 3100)], showgrid=True, gridcolor="#1F1D18", zeroline=False, tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             yaxis=dict(title="Rata-Rata Tarik Tunai / CASH_ADVANCE (USD)", range=[-420, max(seg_stats_df["avg_cash"].max() * 1.28, 2800)], showgrid=True, gridcolor="#1F1D18", zeroline=False, tickprefix="$", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_risk, use_container_width=True, config={"displayModeBar": False})
 
@@ -1469,7 +1430,7 @@ with main_tab1:
             margin=dict(l=12, r=12, t=16, b=54),
             height=355,
             legend=dict(orientation="h", yanchor="top", y=-0.04, xanchor="center", x=0.5, font=dict(color="#9E978B", size=10.5, family="Plus Jakarta Sans")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_donut, use_container_width=True, config={"displayModeBar": False})
 
@@ -1629,7 +1590,7 @@ with main_tab2:
         with scr_right:
             util_sim = (st_data['balance'] / st_data['limit'] * 100) if st_data['limit'] > 0 else 0
             scr_box_cls = "advisory-box risk-mode" if pred_info["key"] == "cash_seekers" else "advisory-box"
-            dec_color = "#E36473" if pred_info["key"] == "cash_seekers" else "#C9A24D"
+            dec_color = "#E07A5F" if pred_info["key"] == "cash_seekers" else "#C9A24D"
             st.markdown(
                 f'<div class="{scr_box_cls}" style="height: 100%; margin-bottom:0;">'
                 f'<div class="advisory-tag">{T["screen_res_tag"]} &middot; {pred_info["tag"]}</div>'
@@ -1673,7 +1634,7 @@ with main_tab3:
     e1, e2, e3, e4 = st.columns(4)
     with e1:
         st.markdown(
-            f'<div class="obsidian-card maroon-accent">'
+            f'<div class="obsidian-card">'
             f'<div class="kpi-label">TOTAL BARIS &amp; FITUR</div>'
             f'<div class="kpi-value"><span class="mono-num">{len(df_view):,}</span> <span style="font-size:15px; color:#9E978B;">/ {len(feature_cols)} fitur</span></div>'
             f'<div class="kpi-sub">Dataset pemegang kartu 6 bulan</div>'
@@ -1686,7 +1647,7 @@ with main_tab3:
             f'<div class="obsidian-card">'
             f'<div class="kpi-label">MISSING VALUE AWAL</div>'
             f'<div class="kpi-value"><span class="mono-num">{eval_metrics["raw_missing"]:,}</span></div>'
-            f'<div class="kpi-sub">{na_sub} &middot; <span class="mono-num" style="color:#E36473;">KNNImputer (k=5)</span></div>'
+            f'<div class="kpi-sub">{na_sub} &middot; <span class="mono-num" style="color:#C9A24D;">KNNImputer (k=5)</span></div>'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -1701,10 +1662,10 @@ with main_tab3:
         )
     with e4:
         st.markdown(
-            f'<div class="obsidian-card maroon-accent">'
+            f'<div class="obsidian-card">'
             f'<div class="kpi-label">KOMPONEN PCA (&ge;85% VAR)</div>'
             f'<div class="kpi-value"><span class="mono-num">{eval_metrics["n_pca"]}</span> <span style="font-size:15px; color:#9E978B;">komponen</span></div>'
-            f'<div class="kpi-sub">Klaster optimal terpilih: <span class="mono-num" style="color:#E36473;">K = 4</span></div>'
+            f'<div class="kpi-sub">Klaster optimal terpilih: <span class="mono-num" style="color:#C9A24D;">K = 4</span></div>'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -1731,9 +1692,7 @@ with main_tab3:
                 x=series_plot,
                 nbinsx=35,
                 marker_color="#C9A24D",
-                marker_line_color="#6E2027",
-                marker_line_width=0.6,
-                opacity=0.88,
+                opacity=0.85,
                 hovertemplate="Rentang: %{x}<br>Jumlah Akun: %{y}<extra></extra>"
             ))
             fig_hist.update_layout(
@@ -1743,7 +1702,7 @@ with main_tab3:
                 height=280,
                 xaxis=dict(title=f"{pick_feat} ({use_log_eda}) · Skew awal: {skew_val:.2f}", showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
                 yaxis=dict(title="Frekuensi Akun", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-                hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
             )
             st.plotly_chart(fig_hist, use_container_width=True, config={"displayModeBar": False})
 
@@ -1756,7 +1715,7 @@ with main_tab3:
                 z=corr_mat.values,
                 x=short_lbls,
                 y=short_lbls,
-                colorscale=[[0.0, "#141310"], [0.45, "#5C1B22"], [1.0, "#C9A24D"]],
+                colorscale=[[0.0, "#141310"], [0.5, "#4A3E24"], [1.0, "#C9A24D"]],
                 zmin=-0.2,
                 zmax=1.0,
                 hovertemplate="<b>%{y}</b> vs <b>%{x}</b><br>Korelasi r: %{z:.2f}<extra></extra>"
@@ -1768,7 +1727,7 @@ with main_tab3:
                 height=330,
                 xaxis=dict(tickangle=-35, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
                 yaxis=dict(tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
-                hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+                hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
             )
             st.plotly_chart(fig_corr, use_container_width=True, config={"displayModeBar": False})
 
@@ -1813,7 +1772,7 @@ with main_tab3:
             ),
             xaxis=dict(title=f"PC1 ({pc1_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             yaxis=dict(title=f"PC2 ({pc2_var:.1f}% Varians)", showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_pca, use_container_width=True, config={"displayModeBar": False})
 
@@ -1828,10 +1787,10 @@ with main_tab3:
             secondary_y=False
         )
         fig_eval.add_trace(
-            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Silhouette", mode="lines+markers", line=dict(color="#E36473", width=2, dash="dot"), marker=dict(size=5, color="#E36473")),
+            go.Scatter(x=eval_metrics["k_range"], y=eval_metrics["sil_scores"], name="Silhouette", mode="lines+markers", line=dict(color="#E07A5F", width=2, dash="dot"), marker=dict(size=5, color="#E07A5F")),
             secondary_y=True
         )
-        fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C43C4B")
+        fig_eval.add_vline(x=4, line_width=1.5, line_dash="dash", line_color="#C9A24D")
         fig_eval.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
@@ -1840,8 +1799,8 @@ with main_tab3:
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10)),
             xaxis=dict(title="Jumlah Klaster (K)", dtick=1, showgrid=False, tickfont=dict(color="#9E978B", size=10, family="JetBrains Mono")),
             yaxis=dict(title="Inertia", title_font=dict(color="#C9A24D", size=10.5), showgrid=True, gridcolor="#1F1D18", tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
-            yaxis2=dict(title="Silhouette", title_font=dict(color="#E36473", size=10.5), showgrid=False, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            yaxis2=dict(title="Silhouette", title_font=dict(color="#E07A5F", size=10.5), showgrid=False, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_eval, use_container_width=True, config={"displayModeBar": False})
 
@@ -1851,12 +1810,12 @@ with main_tab3:
         comp_labels = [f"PC{i+1}" for i in range(n_comp_plot)]
         ind_var = [v * 100 for v in eval_metrics["var_ratio"][:n_comp_plot]]
         cum_var = [v * 100 for v in eval_metrics["cum_var"][:n_comp_plot]]
-        bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(142, 36, 48, 0.35)" for i in range(n_comp_plot)]
+        bar_cols_var = ["#C9A24D" if i < eval_metrics["n_pca"] else "rgba(201, 162, 77, 0.25)" for i in range(n_comp_plot)]
 
         fig_var = go.Figure()
         fig_var.add_trace(go.Bar(x=comp_labels, y=ind_var, name="Individu (%)", marker_color=bar_cols_var))
         fig_var.add_trace(go.Scatter(x=comp_labels, y=cum_var, name="Kumulatif (%)", mode="lines+markers", line=dict(color="#F5F2EB", width=2), marker=dict(size=5, color="#F5F2EB")))
-        fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#C43C4B")
+        fig_var.add_hline(y=85, line_width=1.2, line_dash="dash", line_color="#E07A5F")
         fig_var.update_layout(
             paper_bgcolor="#141310",
             plot_bgcolor="#141310",
@@ -1865,7 +1824,7 @@ with main_tab3:
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10)),
             xaxis=dict(showgrid=False, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
             yaxis=dict(title="Varians (%)", showgrid=True, gridcolor="#1F1D18", range=[0, 105], tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_var, use_container_width=True, config={"displayModeBar": False})
 
@@ -1886,7 +1845,7 @@ with main_tab3:
             x=top_ld["PC2"],
             name="PC2: Saldo & Limit",
             orientation="h",
-            marker_color="#C43C4B",
+            marker_color="#E07A5F",
             hovertemplate="<b>%{y}</b><br>PC2 Loading: %{x:.3f}<extra></extra>"
         ))
         fig_load.add_vline(x=0, line_width=1.2, line_color="#5C5343")
@@ -1899,7 +1858,7 @@ with main_tab3:
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(color="#9E978B", size=10)),
             xaxis=dict(title="Loading Factor", showgrid=True, gridcolor="#1F1D18", zeroline=False, tickfont=dict(color="#9E978B", size=9.5, family="JetBrains Mono")),
             yaxis=dict(showgrid=False, tickfont=dict(color="#F5F2EB", size=9.5, family="JetBrains Mono")),
-            hoverlabel=dict(bgcolor="#141310", bordercolor="#8E2430", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
+            hoverlabel=dict(bgcolor="#141310", bordercolor="#4A3E24", font=dict(color="#F5F2EB", family="JetBrains Mono", size=12))
         )
         st.plotly_chart(fig_load, use_container_width=True, config={"displayModeBar": False})
 
